@@ -4834,7 +4834,7 @@ GMTXT+="\n"+GM4;GXTXT+="\n"+GX4;VXTXT+="\n"+VX5;RMTXT+="\n"+RM3;/*BB*/GMTXT+="\n
 var TFNG=["True","False","Not Given"];
 var KIND={vocab:"Kosakata",grammar:"Tata bahasa",reading:"Reading mini",makna:"Kartu makna"};
 var KDESC={makna:"Arti dalam bahasa Indonesia, pilih kata Inggrisnya. 7 fase bertema, 7 kartu per sesi.",vocab:"Pilihan kata, kolokasi, phrasal verb, sinonim, dan bentuk kata. 25 soal per sesi.",grammar:"Tenses, kondisional, pasif, modal, inversi, klausa relatif, dan lainnya. 25 soal per sesi.",reading:"Lima bacaan pendek, masing-masing lima soal (True/False/Not Given dan pilihan ganda). 25 soal per sesi."};
-var QI=[0,1,3,7,14,30];
+var QI=[3,14,30,60,3650]; /* indeks = box: salah 3 hari; benar 14, 30, 60 hari, lalu selesai */
 var SESS=25,RSESS=5;
 function D0(){return "2026-01-01"}
 RP=RP.concat(RP2).concat(RP3)/*BB*/.concat(RP4)/*/BB*/;
@@ -4974,7 +4974,8 @@ function pickItems(kind,lv){
   }
   var due=[],fresh=[],rest=[];
   pool.forEach(function(x){var r=qget(x.id);if(!r)fresh.push(x);else if(r.due<=t)due.push(x);else rest.push(x)});
-  return shuf(due).concat(shuf(fresh),shuf(rest)).slice(0,SESS);
+  due=shuf(due); /* paling banyak 9 soal ulangan per sesi, sisanya soal baru */
+  return due.slice(0,9).concat(shuf(fresh),due.slice(9),shuf(rest)).slice(0,SESS);
 }
 function ssSave(){if(!qs||qs.done){delete S.ss;return}S.ss={sid:qs.sid,kind:qs.kind,ids:qs.items.map(function(x){return x.id}),i:qs.i,res:qs.res,picked:qs.picked,ok:qs.ok,perm:qs.perm,timed:!!qs.timed,end:qs.end||0,t:Date.now()}}
 function ssLoad(){var s=S.ss;if(!s||!s.ids)return null;var items=s.ids.map(function(id){return BID[id]}).filter(Boolean);if(items.length!==s.ids.length||s.i>=items.length)return null;
@@ -4993,7 +4994,7 @@ function answer(idx){
   var it=qs.items[qs.i],ok=qs.perm[idx]===it.a,r=qget(it.id)||{box:0,due:today(),n:0,c:0};
   qs.picked=idx;qs.ok=ok;
   r.n++;
-  if(ok){r.c++;r.box=Math.min(5,r.box+1);r.due=addDays(today(),QI[r.box])}else{r.box=0;r.due=today()}
+  if(ok){r.c++;r.box=Math.min(4,r.box+1);r.due=addDays(today(),QI[r.box])}else{r.box=0;r.due=addDays(today(),QI[0])}
   qset(it.id,r);
   qs.res.push({id:it.id,ok:ok});
   var dd=day();dd.quiz=(dd.quiz||0)+1;
@@ -5223,7 +5224,7 @@ function bindSoal(){
   if($("ssDrop"))$("ssDrop").onclick=function(){var b=$("ssDrop");if(b.dataset.armed){delete S.ss;save();render()}else{b.dataset.armed="1";b.textContent="Yakin buang?"}};
 }
 
-window.JI={qSpeech:qSpeech,speakable:speakable,bid:function(i){return BID[i]},all:function(){return BANK},gm:gm,gx:gx,vx:vxm,set:function(ids){qs.items=ids.map(function(i){return BID[i]}).concat(qs.items.slice(ids.length));qs.perm=makePerm(qs.items[0]);render()}};
+window.JI={qget:qget,qset:qset,pick:pickItems,today:today,S:function(){return S},save:save,qSpeech:qSpeech,speakable:speakable,bid:function(i){return BID[i]},all:function(){return BANK},gm:gm,gx:gx,vx:vxm,set:function(ids){qs.items=ids.map(function(i){return BID[i]}).concat(qs.items.slice(ids.length));qs.perm=makePerm(qs.items[0]);render()}};
 /* ===== Listening: 8 set bergaya IELTS, audio MP3 neural dengan cadangan suara perangkat ===== */
 var LSETS=[];try{LSETS=JSON.parse(document.getElementById("lsdata").textContent)}catch(e){}
 var LSID={};LSETS.forEach(function(x){LSID[x.id]=x});
