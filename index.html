@@ -83,7 +83,8 @@ main{padding:28px max(20px,env(safe-area-inset-left,0px)) 56px;flex:1}
   function wk(start){return Math.max(1,Math.min(12,Math.floor(diff(start,ymd(new Date()))/7)+1))}
   function set(id,v,ok){var e=document.getElementById(id);e.textContent=v;if(ok)e.className="ok"}
   var t=ymd(new Date());
-  var I=load("jalur-ielts-v1");
+  var PF=load("jalur-ielts-v1-pf"),pc=PF&&PF.cur&&(PF.list||[]).some(function(p){return p.id===PF.cur})?PF.cur:"";
+  var I=load("jalur-ielts-v1"+(pc?"@"+pc:""));
   var ion=function(k){var d=I&&I.daily&&I.daily[k];return !!(d&&(d.reviewed>0||d.quiz>0||d.done||d.writing>0||d.speaking>0))};
   set("iStreak",streak(ion));set("iToday",ion(t)?"sudah":"belum",ion(t));set("iWeek",wk("2026-11-05"));
   if(I&&I.target)document.getElementById("iSub").textContent="IELTS Academic, target band "+I.target;

@@ -820,6 +820,8 @@ select.rtsel{width:auto;max-width:100%;display:inline-block;min-height:40px;marg
 .chflash .face{min-height:200px;align-items:stretch;text-align:left;justify-content:flex-start}
 /* gerak dikurangi: hormati preferensi sistem sepenuhnya */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.pftop{display:inline-block;margin-left:10px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:600;vertical-align:middle;color:var(--muted)}.pftop[hidden]{display:none}
+.pfl{list-style:none;margin:0 0 12px;padding:0}.pfl li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}.pfl li b{flex:1;min-width:120px}
 </style>
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -827,7 +829,7 @@ select.rtsel{width:auto;max-width:100%;display:inline-block;min-height:40px;marg
 <body>
 <header class="top"><div class="in">
   <div class="appsw" role="navigation" aria-label="Pindah aplikasi"><a href="./">Beranda</a><a href="jlpt/">JLPT N5</a></div>
-  <div><h1>IELTS</h1><div class="sub">IELTS Academic, target band <span id="tgtTop">7</span> &middot; 5 Nov 2026 &ndash; 27 Jan 2027 &middot; dari B1-B2 menuju C1</div></div>
+  <div><h1>IELTS<span id="pfTop" class="pftop" hidden></span></h1><div class="sub">IELTS Academic, target band <span id="tgtTop">7</span> &middot; 5 Nov 2026 &ndash; 27 Jan 2027 &middot; dari B1-B2 menuju C1</div></div>
   <div class="wkbox"><div class="wkt"><span id="wkLbl">Minggu</span><b id="wkNum">--</b></div><div class="seg12" id="wkSeg" aria-hidden="true"></div><button type="button" class="sync" id="sync" aria-label="Status cadangan. Buka tab Sinkron">Belum dicadangkan</button></div>
 </div></header>
 <div class="wrap">
@@ -981,7 +983,15 @@ var PLAN=[ // index = getDay(): 0 Minggu
  {d:"Kamis",f:"Speaking",t:"15 menit rekam jawaban Part 2, 10 menit dengar ulang dan catat kesalahan.",m:25},
  {d:"Jumat",f:"Writing Task 1",t:"20 menit deskripsi grafik atau diagram, 20 menit cek dan perbaiki.",m:40},
  {d:"Sabtu",f:"Campuran",t:"Satu bagian IELTS sesuai kelemahan, plus 20 menit podcast. Minggu 9-12: tes penuh.",m:60}];
-var START="2026-11-05",END="2027-01-27",NEW_PER_DAY=25,INTERVALS=[0,1,2,4,8,16,32],LS="jalur-ielts-v1";
+var START="2026-11-05",END="2027-01-27",NEW_PER_DAY=25,INTERVALS=[0,1,2,4,8,16,32],LS0="jalur-ielts-v1",LS=LS0;
+/* Profil: beberapa orang di satu akun Google. Profil utama (id "") memakai kunci lama; profil lain memakai LS0+"@"+id dan file Drive sendiri. */
+var PF={list:[{id:"",n:"Saya"}],del:[],u:0,cur:""};
+try{var _pf=JSON.parse(localStorage.getItem(LS0+"-pf")||"null");if(_pf&&Array.isArray(_pf.list)){PF.list=_pf.list;PF.del=_pf.del||[];PF.u=_pf.u||0;PF.cur=_pf.cur||""}}catch(e){}
+if(!PF.list.some(function(p){return p.id===""}))PF.list.unshift({id:"",n:"Saya"});
+if(!PF.list.some(function(p){return p.id===PF.cur}))PF.cur="";
+if(PF.cur)LS=LS0+"@"+PF.cur;
+function pfSave(){try{localStorage.setItem(LS0+"-pf",JSON.stringify(PF))}catch(e){}}
+function pfName(id){var p=PF.list.filter(function(x){return x.id===(id===undefined?PF.cur:id)})[0];return p?p.n:"Saya"}
 var TABS=[["hari","Hari ini"],["kata","Kosakata"],["soal","Soal"],["salah","Kesalahan"],["atur","Sinkron"]];
 var ERR={Reading:["True/False/Not Given","Matching headings","Kosakata tidak paham","Kehabisan waktu","Salah baca soal"],Listening:["Angka atau nama tidak tertangkap","Aksen","Hilang fokus","Salah ejaan","Terkecoh distraktor"],Writing:["Tata bahasa","Kosakata kurang variatif","Struktur paragraf","Tidak menjawab soal","Kurang dari 250 kata","Ejaan dan tanda baca"],Speaking:["Jeda terlalu lama","Pengucapan","Tata bahasa","Jawaban terlalu pendek","Kosakata terbatas"]};
 
@@ -1048,10 +1058,10 @@ document.addEventListener("click",function(e){var sb=e.target.closest&&e.target.
 
 var S=load();
 function load(){var o=null;try{var r=localStorage.getItem(LS);if(r)o=Object.assign(def(),JSON.parse(r))}catch(e){}if(!o)return def();if(o.vv!==2){o.cards={};o.vv=2}try{return normQ(o)}catch(e){return o}}
-var GCID="924794401753-r1tt2lk2qlr9sa3dj78t05idaqoucrqs.apps.googleusercontent.com",GFILE="jalur-ielts.json";
-var GD={on:false,fid:null};try{GD.on=localStorage.getItem(LS+"-gd")==="1"}catch(e){}
+var GCID="924794401753-r1tt2lk2qlr9sa3dj78t05idaqoucrqs.apps.googleusercontent.com",GFILE=PF.cur?"jalur-ielts@"+PF.cur+".json":"jalur-ielts.json",GPF="jalur-ielts-profil.json";
+var GD={on:false,fid:null};try{GD.on=localStorage.getItem(LS0+"-gd")==="1"}catch(e){}
 var gTok=null,gExp=0,gClient=null,gWait=[],GERR="";
-try{var _gt=JSON.parse(localStorage.getItem(LS+"-gt")||"null");if(_gt&&_gt.e>Date.now()){gTok=_gt.t;gExp=_gt.e}}catch(e){}
+try{var _gt=JSON.parse(localStorage.getItem(LS0+"-gt")||"null");if(_gt&&_gt.e>Date.now()){gTok=_gt.t;gExp=_gt.e}}catch(e){}
 function gHas(){return !!(gTok&&Date.now()<gExp)}
 function gInit(){
   if(gClient)return true;
@@ -1059,7 +1069,7 @@ function gInit(){
   gClient=google.accounts.oauth2.initTokenClient({client_id:GCID,scope:"https://www.googleapis.com/auth/drive.appdata",
     callback:function(r){var w=gWait;gWait=[];
       if(r&&r.access_token&&google.accounts.oauth2.hasGrantedAllScopes&&!google.accounts.oauth2.hasGrantedAllScopes(r,"https://www.googleapis.com/auth/drive.appdata")){w.forEach(function(x){x[1](new Error("izin Drive tidak diberikan"))})}
-      else if(r&&r.access_token){gTok=r.access_token;gExp=Date.now()+(r.expires_in||3600)*1000-60000;GD.on=true;try{localStorage.setItem(LS+"-gt",JSON.stringify({t:gTok,e:gExp}))}catch(e){}try{localStorage.setItem(LS+"-gd","1")}catch(e){}w.forEach(function(x){x[0](gTok)})}
+      else if(r&&r.access_token){gTok=r.access_token;gExp=Date.now()+(r.expires_in||3600)*1000-60000;GD.on=true;try{localStorage.setItem(LS0+"-gt",JSON.stringify({t:gTok,e:gExp}))}catch(e){}try{localStorage.setItem(LS0+"-gd","1")}catch(e){}w.forEach(function(x){x[0](gTok)})}
       else w.forEach(function(x){x[1](new Error(r&&r.error||"auth"))})},
     error_callback:function(e){var w=gWait;gWait=[];w.forEach(function(x){x[1](new Error(e&&e.type||"popup"))})}});
   return true;
@@ -1072,16 +1082,46 @@ function gToken(interactive){
 }
 function gf(url,o){
   return gToken(false).then(function(t){o=o||{};o.headers=Object.assign({Authorization:"Bearer "+t},o.headers||{});return fetch(url,o)})
-    .then(function(r){if(r.status===401){gTok=null;gExp=0;try{localStorage.removeItem(LS+"-gt")}catch(e){}}if(!r.ok)return r.text().then(function(t){var m="";try{m=JSON.parse(t).error.message||""}catch(e){}throw new Error("http "+r.status+(m?" - "+m:""))});return r});
+    .then(function(r){if(r.status===401){gTok=null;gExp=0;try{localStorage.removeItem(LS0+"-gt")}catch(e){}}if(!r.ok)return r.text().then(function(t){var m="";try{m=JSON.parse(t).error.message||""}catch(e){}throw new Error("http "+r.status+(m?" - "+m:""))});return r});
 }
 function gFind(){
   if(GD.fid)return Promise.resolve(GD.fid);
   return gf("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&q="+encodeURIComponent("name='"+GFILE+"'")).then(function(r){return r.json()}).then(function(j){GD.fid=j.files&&j.files[0]?j.files[0].id:null;return GD.fid});
 }
-function gCreate(txt){
+function gCreate(txt,name){name=name||GFILE;
   var b="jalurb"+Date.now();
-  var body="--"+b+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+JSON.stringify({name:GFILE,parents:["appDataFolder"]})+"\r\n--"+b+"\r\nContent-Type: application/json\r\n\r\n"+txt+"\r\n--"+b+"--";
-  return gf("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+b},body:body}).then(function(r){return r.json()}).then(function(j){GD.fid=j.id});
+  var body="--"+b+"\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"+JSON.stringify({name:name,parents:["appDataFolder"]})+"\r\n--"+b+"\r\nContent-Type: application/json\r\n\r\n"+txt+"\r\n--"+b+"--";
+  return gf("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+b},body:body}).then(function(r){return r.json()}).then(function(j){if(name===GFILE)GD.fid=j.id;return j.id});
+}
+function gIdOf(name){return gf("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&q="+encodeURIComponent("name='"+name+"'")).then(function(r){return r.json()}).then(function(j){return j.files&&j.files[0]?j.files[0].id:null})}
+function pfCore(P){return JSON.stringify({list:P.list,del:P.del||[],u:P.u||0})}
+/* Daftar profil disimpan di Drive juga, supaya perangkat lain tahu profil yang ada. Gabungan: semua id, nama dari versi terbaru, id terhapus dibuang. */
+function pfSync(){
+  if(!syncOn()||!gHas())return Promise.resolve();
+  var fid=null,mine=pfCore(PF);
+  return gIdOf(GPF).then(function(id){fid=id;if(!id)return null;return gf("https://www.googleapis.com/drive/v3/files/"+id+"?alt=media").then(function(r){return r.json()})}).then(function(R){
+    if(R&&Array.isArray(R.list)){
+      var newer=(R.u||0)>(PF.u||0),del={},by={},order=[];
+      (PF.del||[]).concat(R.del||[]).forEach(function(i){if(i)del[i]=1});
+      (newer?R.list.concat(PF.list):PF.list.concat(R.list)).forEach(function(p){if(p&&typeof p.id==="string"&&!by.hasOwnProperty(p.id)){by[p.id]=p;order.push(p.id)}});
+      PF.list=order.filter(function(i){return !del[i]}).map(function(i){return{id:i,n:String(by[i].n||"Profil").slice(0,30)}});
+      if(!PF.list.some(function(p){return p.id===""}))PF.list.unshift({id:"",n:"Saya"});
+      PF.del=Object.keys(del);PF.u=Math.max(PF.u||0,R.u||0);
+    }
+    var now=pfCore(PF);
+    if(now!==mine){pfSave();if(!PF.list.some(function(p){return p.id===PF.cur})){PF.cur="";pfSave();location.reload();return}render()}
+    if(!R||pfCore(R)!==now){var txt=now;return fid?gf("https://www.googleapis.com/upload/drive/v3/files/"+fid+"?uploadType=media",{method:"PATCH",headers:{"Content-Type":"application/json"},body:txt}):gCreate(txt,GPF)}
+  });
+}
+function pfUse(id){var go=function(){PF.cur=id;pfSave();location.reload()};flush().then(go,go)}
+function pfAdd(n){var id="p"+Date.now().toString(36);PF.list.push({id:id,n:n});PF.u=Date.now();pfSave();return pfSync().catch(function(){}).then(function(){pfUse(id)})}
+function pfRename(n){PF.list.forEach(function(p){if(p.id===PF.cur)p.n=n});PF.u=Date.now();pfSave();return pfSync().catch(function(){})}
+function pfDel(id){
+  if(!id||id===PF.cur)return Promise.resolve();
+  PF.list=PF.list.filter(function(p){return p.id!==id});PF.del=(PF.del||[]).concat([id]);PF.u=Date.now();pfSave();
+  try{var pre=LS0+"@"+id,ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k===pre||k.indexOf(pre+"-")===0)ks.push(k)}ks.forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+  var drop=syncOn()&&gHas()?gIdOf("jalur-ielts@"+id+".json").then(function(fid){if(fid)return gf("https://www.googleapis.com/drive/v3/files/"+fid,{method:"DELETE"})}):Promise.resolve();
+  return drop.catch(function(){}).then(function(){return pfSync().catch(function(){})});
 }
 function driveCall(body){
   if(body.action==="get"){
@@ -1095,7 +1135,7 @@ function driveCall(body){
   }).then(function(){return{ok:true}});
 }
 function gLogin(){return gToken(true).then(function(){GD.fid=null;return pull()})}
-function gLogout(){try{if(gTok&&window.google)google.accounts.oauth2.revoke(gTok,function(){})}catch(e){}gTok=null;gExp=0;GD.on=false;GD.fid=null;try{localStorage.removeItem(LS+"-gd");localStorage.removeItem(LS+"-gt")}catch(e){}setSync("off")}
+function gLogout(){try{if(gTok&&window.google)google.accounts.oauth2.revoke(gTok,function(){})}catch(e){}gTok=null;gExp=0;GD.on=false;GD.fid=null;try{localStorage.removeItem(LS0+"-gd");localStorage.removeItem(LS0+"-gt")}catch(e){}setSync("off")}
 try{localStorage.removeItem(LS+"-sync")}catch(e){}
 function syncOn(){return GD.on}
 var saveT=null,saving=false,dirty=false;
@@ -1123,6 +1163,7 @@ document.addEventListener("visibilitychange",function(){if(document.visibilitySt
 function pull(){
   if(!syncOn()){setSync("off");return Promise.resolve()}
   lastPull=Date.now();
+  pfSync().catch(function(){});
   setSync("busy");lastOk=false;
   return call({action:"get"}).then(function(j){
     if(j.data&&(j.updated||0)>(S.updated||0)){S=normQ(Object.assign(def(),j.data));try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(qs&&!qs.done){qs=(S.ss&&S.ss.sid===qs.sid)?ssLoad():null;if(qs&&qs.timed)startTick()}render()}
@@ -6415,7 +6456,7 @@ function tlLines(s){
 function tlSvg(ev){
   var pts=ev.slice(),W=360,y=84,n,xs,s,first=-1;
   if(pts.indexOf("Sekarang")<0)pts.push("Sekarang");
-  n=pts.length;xs=pts.map(function(_,i){return 52+i*(W-104)/(n-1)});
+  n=pts.length;if(n<2)return "";xs=pts.map(function(_,i){return 52+i*(W-104)/(n-1)});
   s='<svg viewBox="0 0 '+W+' 124" role="img" aria-label="Garis waktu"><line class="ax" x1="12" y1="'+y+'" x2="'+(W-12)+'" y2="'+y+'"/>'
    +'<line class="ar" x1="'+xs[0]+'" y1="'+y+'" x2="'+(xs[1]-17)+'" y2="'+y+'"/><path class="arh" d="M'+(xs[1]-18)+','+(y-10)+' L'+(xs[1]-5)+','+y+' L'+(xs[1]-18)+','+(y+10)+'z"/>';
   pts.forEach(function(p,i){
@@ -6531,7 +6572,7 @@ function soalQ(){
     if(it.k==="reading"&&!it.tf)rv+=optSpkRow(it,L); /* suara jawaban dan kalimat lengkap kini ada di kotak jawaban */
     var X=it.k==="grammar"?gx(it.id):null;if(X)more+=gxHtml(X);
     var V=it.k==="vocab"?vxm(it.id):null,vf=!!V;
-    if(G&&G.ev)more+='<div><h3 class="sec-t">Garis Waktu</h3><div class="tl">'+tlSvg(G.ev)+'</div></div>';
+    var tlS=G&&G.ev?tlSvg(G.ev):"";if(tlS)more+='<div><h3 class="sec-t">Garis Waktu</h3><div class="tl">'+tlS+'</div></div>';
     if(G&&!vf&&!(it.k==="grammar"&&GE[it.id])){
       more+='<div><h3 class="sec-t">Matriks Eliminasi '+num+'</h3><div class="mx"><div class="mx-r mx-th"><span>Opsi</span><span>Status</span><span>'+(it.k==="vocab"?"Arti":it.k==="reading"?"Dasar":"Bentuk")+'</span><span>'+(it.k==="grammar"?"Kenapa benar atau salah":"Alasan logis")+'</span></div>'
         +qs.perm.map(function(orig,i){var ok=orig===it.a;return '<div class="mx-r'+(ok?" ok":"")+(qs.picked===i?" pick":"")+'"><span class="o">['+L.charAt(i)+'] '+esc(it.o[orig])+'</span><span class="s" style="color:var(--'+(ok?"good":"bad")+')">'+(ok?icoOk():icoNo())+'</span><span class="f">'+esc(vf?(ok?(G.l[0]||"Jawaban benar"):V.d[orig-1].l):formOf(G,it,orig))+'</span><span class="a">'+esc(vf?(ok?V.us:V.d[orig-1].r):(ok?(it.k==="grammar"?"Jawaban yang benar. Penjelasan lengkapnya ada di bagian atas.":it.e):(G.r[orig]+(it.k==="grammar"&&G.r[orig].length<48&&G.p&&G.p.indexOf(";")<0&&G.p.length>3?" Rumus yang benar di sini: "+G.p+".":""))))+(it.k==="grammar"?'<span class="fs">'+esc(it.q).replace(/_{3,}/,'<b class="'+(ok?"fok":"fno")+'">'+esc(it.o[orig])+'</b>')+'</span>':'')+'</span></div>'}).join("")+'</div></div>';
@@ -7436,7 +7477,10 @@ function vAtur(){
     +'<label class="chk"><input type="checkbox" id="vpHuman"'+(VP.human?" checked":"")+'> Pakai rekaman penutur asli bila ada</label>'
     +'<label class="chk"><input type="checkbox" id="vpSlow"'+(VP.slow?" checked":"")+'> Putar lebih pelan</label>'
     +'<div class="row" style="margin-top:8px"><button class="btn ghost" id="vpTest">Tes suara: eloquent</button></div></div>';
-  return '<h2 class="sec-h">Cadangan</h2><div class="grid g2">'+gdUi
+  var pfUi='<div class="panel" id="pfPanel"><h2>Profil</h2><p class="small" style="margin-top:0">Satu akun Google bisa dipakai beberapa orang. Setiap profil punya progres sendiri (streak, soal, kesalahan, target band) dan disimpan sebagai file terpisah di Drive yang sama.</p><ul class="pfl">'
+    +PF.list.map(function(p){var me=p.id===PF.cur;return '<li><b>'+esc(p.n)+(me?' (aktif)':'')+'</b>'+(me?'':'<button class="btn ghost" data-pfuse="'+esc(p.id)+'">Pakai</button>')+(me||!p.id?'':'<button class="btn ghost" data-pfdel="'+esc(p.id)+'">Hapus</button>')+'</li>'}).join('')
+    +'</ul><div class="field"><label for="pfNm">Nama profil</label><input id="pfNm" type="text" maxlength="30" style="width:100%;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:10px" placeholder="Contoh: Rina"></div><div class="row" style="margin-top:8px"><button class="btn" id="pfAdd">Tambah profil baru</button><button class="btn ghost" id="pfRen">Ganti nama profil aktif</button></div><p class="small" id="pfMsg" role="status" style="margin:8px 0 0"></p></div>';
+  return '<h2 class="sec-h">Profil</h2><div class="grid g2">'+pfUi+'</div><h2 class="sec-h">Cadangan</h2><div class="grid g2">'+gdUi
    +'<div class="panel"><h2>Cadangan manual</h2><p class="small" style="margin-top:0">Unduh semua progres sebagai file, atau pulihkan dari file cadangan.</p><div class="row"><button class="btn ghost" id="bkOut">Unduh cadangan</button><label class="btn ghost danger" for="bkIn" style="display:inline-flex">Pulihkan dari file</label><input id="bkIn" type="file" accept="application/json,.json" hidden></div><p class="small" id="bkMsg" style="margin:8px 0 0" aria-live="polite"></p></div></div>'
    +'<details class="panel fold" style="margin-top:16px"><summary>Suara pelafalan <span class="small">(aksen, suara, kecepatan)</span></summary>'+vpUi.replace('<div class="panel vp"><h2>Suara pelafalan</h2>','<div class="vp">')+'</details>';
 }
@@ -7449,6 +7493,7 @@ function render(){
   var cur=tabs.querySelector('[aria-selected="true"]');if(cur&&cur.scrollIntoView)try{cur.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}
   var wk=planWeek();document.getElementById("wkLbl").textContent=wk.lbl;document.getElementById("wkNum").textContent=wk.n?wk.n+" / 12":"--";
   document.getElementById("tgtTop").textContent=S.target;
+  var pt=document.getElementById("pfTop");if(pt){pt.hidden=PF.list.length<2;pt.textContent=pfName();pt.title="Profil aktif. Ganti di tab Sinkron"}
   var sg="",q;for(q=1;q<=12;q++)sg+='<i class="'+(q<wk.n?"on":q===wk.n?"now":"")+'"></i>';document.getElementById("wkSeg").innerHTML=sg;
   var v=document.getElementById("view");
   v.innerHTML=state.tab==="hari"?vHari():state.tab==="kata"?vKata():state.tab==="soal"?vSoal():state.tab==="salah"?vSalah():state.tab==="atur"?vAtur():vHari();
@@ -7510,6 +7555,13 @@ function bind(){
   if($("gdIn")){$("gdIn").onclick=function(){$("gdMsg").textContent="Membuka jendela Google...";gLogin().then(function(){render()},function(e){$("gdMsg").textContent="Gagal masuk: "+(e&&e.message||"dibatalkan")+". Pastikan pop-up tidak diblokir dan email kamu ada di daftar Test users."})}}
   if($("gdNow")){$("gdNow").onclick=function(){$("gdMsg").textContent="Menyinkronkan...";gToken(true).then(function(){return pull()}).then(function(){return flush()}).then(function(){$("gdMsg").textContent=lastOk&&!GERR?"Selesai. Data sudah tersimpan di Google Drive.":"Gagal sinkron"+(GERR?": "+GERR:".")},function(e){$("gdMsg").textContent="Gagal: "+(e&&e.message||"")})}}
   if($("gdOut")){$("gdOut").onclick=function(){gLogout();render()}}
+  if($("pfPanel")){
+    var pfN=function(){var v=$("pfNm").value.replace(/\s+/g," ").trim().slice(0,30);if(!v){$("pfMsg").textContent="Tulis nama profil dulu.";$("pfNm").focus()}return v};
+    $("pfAdd").onclick=function(){var v=pfN();if(!v)return;if(PF.list.some(function(p){return p.n.toLowerCase()===v.toLowerCase()})){$("pfMsg").textContent="Nama itu sudah dipakai.";return}$("pfMsg").textContent="Membuat profil "+v+"...";pfAdd(v)};
+    $("pfRen").onclick=function(){var v=pfN();if(!v)return;pfRename(v).then(function(){render()})};
+    document.querySelectorAll("[data-pfuse]").forEach(function(b){b.onclick=function(){b.textContent="Membuka...";pfUse(b.dataset.pfuse)}});
+    document.querySelectorAll("[data-pfdel]").forEach(function(b){b.onclick=function(){if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Yakin hapus "+pfName(b.dataset.pfdel)+"?";return}pfDel(b.dataset.pfdel).then(function(){render()})}});
+  }
   if($("bkOut")){
     $("bkOut").onclick=function(){var b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="jalur-ielts-cadangan-"+today()+".json";document.body.appendChild(a);a.click();a.remove();bkStamp();setSync(syncOn()?"ok":"off");setTimeout(function(){URL.revokeObjectURL(a.href)},2000)};
     $("bkIn").onchange=function(){var f=$("bkIn").files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d||typeof d!=="object"||!d.cards)throw 0;var nc=Object.keys(d.cards).length,nq=d.q?Object.keys(d.q).length:0,ne=(d.errors||[]).length,m=$("bkMsg");m.innerHTML="File berisi "+nc+" kartu, "+nq+" soal dikerjakan, "+ne+" catatan kesalahan. <b>Progres di perangkat ini akan diganti.</b> ";var y=document.createElement("button");y.className="btn bad";y.type="button";y.textContent="Ya, ganti progres";var no=document.createElement("button");no.className="btn ghost";no.type="button";no.textContent="Batal";m.appendChild(document.createElement("br"));m.appendChild(y);m.appendChild(document.createTextNode(" "));m.appendChild(no);no.onclick=function(){m.textContent="Dibatalkan. Progres tidak diubah.";$("bkIn").value=""};y.onclick=function(){S=normQ(Object.assign(def(),d));save();bkStamp();render();var m2=document.getElementById("bkMsg");if(m2)m2.textContent="Cadangan dipulihkan."}}catch(e){$("bkMsg").textContent="File tidak valid. Pilih file .json hasil Unduh cadangan."}};r.readAsText(f)};
