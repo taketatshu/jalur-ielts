@@ -806,6 +806,7 @@ select.rtsel{width:auto;max-width:100%;display:inline-block;min-height:40px;marg
 .appsw a{font:600 13.5px var(--f-body);color:#F5F1E8;text-decoration:none;border:1.5px solid rgba(245,241,232,.4);background:rgba(9,18,31,.55);border-radius:999px;padding:5px 12px;min-height:32px;display:inline-flex;align-items:center}
 .appsw a:hover{border-color:#F4B400;color:#F4B400}
 .rtl:empty{display:none}
+.sechd{margin:26px 0 12px}.sechd:first-child{margin-top:4px}.sechd h2{font-size:24px;margin:0 0 2px}.sechd p{margin:0}
 @media (max-width:640px){.appsw{margin-bottom:8px;gap:6px}.appsw a{padding:5px 11px}}
 .chbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:12px}
 .chbar .seg{margin-bottom:0}
@@ -6536,7 +6537,7 @@ function soalMenu(){
       +'<div class="acc"><span>Akurasi</span><b>'+pct(st.c,st.n)+'</b></div>'+(k==="reading"?'<label class="tmr"><input type="checkbox" id="tmChk"'+(state.timed?" checked":"")+'> Berwaktu 20 menit</label>':"")
       +'<button class="btn'+(k===nextKind()?'':' ghost')+'" data-start="'+k+'"'+(st.tot?"":" disabled")+'>'+(k===nextKind()?'Mulai sesi (disarankan hari ini)':'Mulai sesi')+'</button></div></div>';
   });
-  cards+=mkCard()+rtCard()+lsCard()+pkCard()+svCards();
+  var exam=mkCard()+rtCard()+lsCard()+pkCard()+svCards();
   if(b2.n<15)hint="Mulai dari level B2 atau Campur. Setelah akurasi B2 stabil di atas 80%, pindah ke C1.";
   else if(b2.c/b2.n>=0.8)hint="Akurasi level B2 Anda "+pct(b2.c,b2.n)+". Sudah siap mencoba level C1.";
   else hint="Akurasi level B2 Anda "+pct(b2.c,b2.n)+". Perkuat B2 dulu, lalu naik ke C1.";
@@ -6544,10 +6545,13 @@ function soalMenu(){
   var hist=S.ql.slice().reverse().slice(0,8).map(function(h){return '<tr><td>'+h.d.slice(8)+'/'+h.d.slice(5,7)+'</td><td>'+(KIND[h.k]||h.k)+'</td><td class="n">'+h.c+'/'+h.n+'</td><td class="n">'+pct(h.c,h.n)+'</td></tr>'}).join("");
   var tt=qstat(null,"all"),sums='<div class="sums"><div><b>'+tt.seen+'</b><span>Dikerjakan</span></div><div><b>'+pct(tt.c,tt.n)+'</b><span>Akurasi</span></div><div><b>'+S.ql.length+'</b><span>Sesi</span></div></div>';
   var ss=S.ss&&S.ss.ids?S.ss:null,resume=ss?'<div class="panel resume"><div><h3 style="margin:0 0 4px">Sesi belum selesai: '+KIND[ss.kind]+' &middot; soal '+(ss.i+1)+' dari '+ss.ids.length+'</h3><p class="small" style="margin:0">'+ss.res.length+' soal sudah dijawab'+(ss.timed?' &middot; berwaktu':'')+'. Sesi ini ikut tersinkron, jadi bisa dilanjutkan di perangkat lain.</p></div><div class="row"><button class="btn" id="ssGo">Lanjutkan sesi</button><button class="btn ghost" id="ssDrop">Buang sesi</button></div></div>':'';
-  return resume+'<div class="panel mhead"><div><h2 style="font-size:28px;margin:0 0 4px">Latihan soal</h2><p class="small" style="margin:0 0 12px">'+BANK.length+' soal. Satu sesi berisi 25 soal, atau 7 kartu untuk Kartu makna.</p>'
+  return resume+'<div class="sechd"><h2>Format ujian</h2><p class="small">Materi buku Cambridge IELTS dan tes lengkap berwaktu. Paling dekat dengan ujian asli.</p></div>'
+    +'<div class="grid g3">'+exam+'</div>'
+    +'<div class="sechd"><h2>Latihan dasar</h2><p class="small">Bank '+BANK.length+' soal buatan Claude untuk kosakata, tata bahasa, dan bacaan pendek.</p></div>'
+    +'<div class="panel mhead"><div><p class="small" style="margin:0 0 10px">Satu sesi berisi 25 soal, atau 7 kartu untuk Kartu makna.</p>'
     +'<div class="lv" role="group" aria-label="Level">'+[["all","Campur"],["B2","B2"],["C1","C1"]].map(function(o){return '<button data-lv="'+o[0]+'" aria-pressed="'+(o[0]===lv)+'">'+o[1]+'</button>'}).join("")+'</div>'
     +'<p class="small" style="margin:12px 0 0">'+hint+'</p>'+wkTxt
-    +'<p class="small" style="margin:8px 0 0">Soal yang salah muncul lagi di sesi berikutnya dan tercatat di tab Kesalahan. Soal ditulis sendiri oleh Claude, bukan soal resmi IELTS atau Cambridge, jadi akurasinya tidak setara dengan skor band.</p></div>'+sums+'</div>'
+    +'<details class="more" style="margin-top:10px"><summary>Cara kerja</summary><p class="small" style="margin:8px 0 0">Soal yang salah muncul lagi di sesi berikutnya dan tercatat di tab Kesalahan. Soal ditulis sendiri oleh Claude, bukan soal resmi IELTS atau Cambridge, jadi akurasinya tidak setara dengan skor band.</p></details></div>'+sums+'</div>'
     +'<div class="grid g3" style="margin-top:16px">'+cards+'</div>'
     +(hist?'<div class="panel" style="margin-top:16px"><h2>Sesi terakhir</h2><div class="scroll"><table><thead><tr><th>Tgl</th><th>Jenis</th><th class="n">Benar</th><th class="n">Akurasi</th></tr></thead><tbody>'+hist+'</tbody></table></div></div>':"");
 }
