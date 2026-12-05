@@ -436,6 +436,18 @@ nav button:focus-visible{outline-offset:-3px}
 details.more{border:2px dashed var(--edge);border-radius:8px;padding:0 14px;background:var(--surface)}
 details.more>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;font-family:var(--f-display);font-size:17px}
 details.more[open]{padding-bottom:14px}
+.wnwarn{margin:10px 0 0;padding-left:20px;color:var(--warn,#e0a100)}
+.wnscs{gap:8px;flex-wrap:wrap}
+.wnbox textarea{min-height:96px;height:auto}
+.wnsc{display:flex;flex-direction:column;gap:2px;font-size:13px;font-weight:600}
+.wnsc input{width:76px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px;color:inherit;font:inherit}
+.wngrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0}
+.wngrid div{border:1px solid var(--line);border-radius:6px;padding:8px;text-align:center}
+.wngrid b{display:block;font-size:22px}
+.wngrid .lemah{border-color:var(--warn,#e0a100);border-width:2px}
+.wnhist{list-style:none;padding:0;margin:8px 0 0}
+.wnhist li{border-top:1px solid var(--line);padding:6px 0}
+.wnhist pre{white-space:pre-wrap;font:inherit;font-size:14px;margin:6px 0 0}
 .fold>summary::after,details.more>summary::after{content:"Buka";margin-left:auto;font:600 13px var(--f-mono);color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .fold[open]>summary::after,details.more[open]>summary::after{content:"Tutup"}
 .fold>summary{list-style:none}.fold>summary::-webkit-details-marker{display:none}
@@ -1392,8 +1404,8 @@ function vTulis(){
    +'<div class="row" style="margin:10px 0"><button class="btn" id="tStart">'+(T.run?"Jeda":"Mulai 40 menit")+'</button><button class="btn ghost" id="tReset">Reset</button></div>'
    +'<div class="small" style="margin-bottom:8px">Kerangka 5 menit: pendapat, alasan 1, alasan 2, contoh, kesimpulan. Sisakan 5 menit akhir untuk memeriksa.</div>'
    +'<textarea id="essay" placeholder="Tulis esai di sini..." spellcheck="true">'+esc(state.draft)+'</textarea>'
-   +'<div class="row" style="margin-top:8px"><span class="mono" id="wc">'+wc+' / 250 kata</span><button class="btn ghost" id="copyEssay" style="margin-left:auto">Salin esai + soal</button><button class="btn ghost" id="clearEssay">Kosongkan</button></div>'
-   +'<p class="small" id="copyMsg" style="margin:8px 0 0">Tempel hasil salinan ke obrolan dengan Claude untuk dinilai berdasarkan band descriptor.</p></div></div>';
+   +'<div class="row" style="margin-top:8px"><span class="mono" id="wc">'+wc+' / 250 kata</span><button class="btn" id="wnGo" type="button" style="margin-left:auto">Nilai dengan Claude</button><button class="btn ghost" id="clearEssay">Kosongkan</button></div>'
+   +wnUi(2)+'</div></div>';
 }
 function vBicara(){
   var sp=state.sp,h='<div class="panel"><div class="row" style="margin-bottom:12px">';
@@ -7081,8 +7093,8 @@ function pwTulis(){
    +'<details class="more" open style="margin:12px 0"><summary>Kerangka: kalimat pembuka per paragraf</summary><ol class="pwk">'+t.kerangka.map(function(k){return '<li><b>'+esc(k.bag)+'</b><span>'+esc(k.awal)+'</span></li>'}).join("")+'</ol><p class="small" style="margin:8px 0 0">Lanjutkan kalimat pembuka dengan isi Anda sendiri. Pola kalimatnya ada di latihan Pola Kalimat (Cambridge).</p></details>'
    +'<div class="row"><button class="btn" id="tStart" type="button">'+(T.run?"Jeda":"Mulai "+mins+" menit")+'</button><button class="btn ghost" id="tReset" type="button">Reset</button><span class="timer" id="timer" style="margin-left:auto">'+fmt(T.run||T.left?T.left:mins*60)+'</span></div>'
    +'<textarea id="pwEssay" style="margin-top:10px" placeholder="Mulai dari kalimat pembuka di kerangka..." spellcheck="true">'+esc(txt)+'</textarea>'
-   +'<div class="row" style="margin-top:8px"><span class="mono" id="pwWc">'+wc+' / '+min+' kata</span><button class="btn ghost" id="pwCopy" type="button" style="margin-left:auto">Salin jawaban + soal</button><button class="btn" id="pwDone" type="button">Tandai selesai</button></div>'
-   +'<p class="small" id="pwMsg" aria-live="polite" style="margin:8px 0 0">'+esc(state.wMsg||"Tempel hasil salinan ke obrolan dengan Claude untuk dinilai dengan band descriptor.")+'</p><p class="small" style="margin:4px 0 0">Soal '+(idx+1)+' dari '+l.length+'.</p></div>'}
+   +'<div class="row" style="margin-top:8px"><span class="mono" id="pwWc">'+wc+' / '+min+' kata</span><button class="btn ghost" id="wnGo" type="button" style="margin-left:auto">Nilai dengan Claude</button><button class="btn" id="pwDone" type="button">Tandai selesai</button></div>'
+   +'<p class="small" id="pwMsg" aria-live="polite" style="margin:8px 0 0">'+esc(state.wMsg||"")+'</p><p class="small" style="margin:4px 0 0">Soal '+(idx+1)+' dari '+l.length+'.</p>'+wnUi(t.task)+'</div>'}
 function pwBind(){
   var $=function(id){return document.getElementById(id)};
   document.querySelectorAll("[data-wsrc]").forEach(function(b){b.onclick=function(){stopTimer();T.left=0;state.wMsg=null;state.wsrc=b.dataset.wsrc;render()}});
@@ -7099,9 +7111,7 @@ function pwBind(){
     if(!w){state.wMsg="Tulis jawaban dulu sebelum menandai selesai.";render();return}
     if(wsToday("writing").some(function(x){return x.sig===sig})){state.wMsg="Jawaban ini sudah tercatat hari ini.";render();return}
     wsLog("writing",{task:t.task,words:w,sig:sig});stopTimer();T.left=0;state.wMsg="Tercatat di konsistensi hari ini: Cambridge Task "+t.task+", "+w+" kata"+(w<min?" (di bawah "+min+" kata)":"")+".";render()};
-  $("pwCopy").onclick=function(){var tx=PWD[t.id]||"",out="IELTS Academic Writing Task "+t.task+" (Cambridge "+t.book+", Test "+t.test+")\nSoal: "+t.soal+"\n\nJawaban saya ("+wCount(tx)+" kata):\n"+tx+"\n\nTolong nilai berdasarkan band descriptor IELTS Writing Task "+t.task+" dan beri 3 perbaikan terpenting, terutama pada struktur kalimat.";
-    var done=function(ok){$("pwMsg").textContent=ok?"Tersalin. Tempel ke obrolan dengan Claude.":"Gagal menyalin otomatis. Blok teks lalu salin manual."};
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(out).then(function(){done(true)},function(){done(false)});else done(false)};
+  wnBind({task:t.task,soal:t.soal+(t.img?"\n(Grafik/peta soal tidak disertakan; nilai berdasarkan teks esai.)":""),src:"Cambridge "+t.book+" Test "+t.test,getTxt:function(){return PWD[t.id]||""}});
 }
 function pbSet(){return PK.bicara.length?PK.bicara[(state.pb||0)%PK.bicara.length]:null}
 function pbFrame(k,c){return '<div class="pwfr"><b>Kerangka jawaban</b><p>'+esc(k)+'</p></div><details class="more" style="margin-top:10px"><summary>Contoh buatan, bukan dari Cambridge</summary><p class="exe" style="margin:4px 0 8px">'+esc(c)+' '+spkBtn(c,"contoh jawaban")+'</p><p class="small" style="margin:0 0 8px">Ditulis sendiri sebagai gambaran jawaban band 7. Buku Cambridge tidak memuat contoh jawaban Speaking.</p></details>'}
@@ -7139,7 +7149,7 @@ function kcBind(){var $=function(id){return document.getElementById(id)};
 function svOpen(k){state.wMsg=null;state.spMsg=null;stopTimer();T.left=0;lsStop();rtStop();state.lsv=null;state.rtv=null;state.pkv=null;state.pkq=null;if(k==="tulis"&&!state.wt)state.wt=PLAN[new Date().getDay()].f==="Writing Task 1"?"1":"2";state.sv=k;state.tab="soal";render();window.scrollTo(0,0)}
 function svView(){
   var w=state.sv==="tulis";
-  return '<div class="svhead"><button class="btn ghost" id="svBack" type="button">Kembali ke menu soal</button><h2>'+(w?'Writing':'Speaking')+'</h2></div>'+(w?wtSeg()+' '+srcSeg("w")+(state.wsrc==="cam"&&PK.tulis.length?pwTulis():(state.wt==="1"?vTulis1():vTulis())+wDoneBar()):srcSeg("s")+vBicara()+spDoneBar());
+  return '<div class="svhead"><button class="btn ghost" id="svBack" type="button">Kembali ke menu soal</button><h2>'+(w?'Writing':'Speaking')+'</h2></div>'+(w?wnPanel()+wtSeg()+' '+srcSeg("w")+(state.wsrc==="cam"&&PK.tulis.length?pwTulis():(state.wt==="1"?vTulis1():vTulis())+wDoneBar()):srcSeg("s")+vBicara()+spDoneBar());
 }
 function svCards(){
   var p=PLAN[new Date().getDay()].f,wr=/^Writing/.test(p),sk=p==="Speaking",wc=state.draft.trim()?state.draft.trim().split(/\s+/).length:0;
@@ -7302,8 +7312,8 @@ function vTulis1(){
    +'<details class="more" style="margin:12px 0"><summary>Petunjuk dan contoh overview</summary><div style="padding:4px 0 6px"><p class="small" style="margin:0 0 6px">Struktur 4 paragraf: (1) parafrase soal, (2) overview 1-2 kalimat tentang tren utama, (3) dan (4) detail dengan angka dan perbandingan. Jangan beri pendapat atau alasan.</p><ul class="w1k">'+t.keys.map(function(k){return '<li>'+esc(k)+'</li>'}).join("")+'</ul><p class="small" style="margin:8px 0 2px">Contoh overview:</p><p class="exe" style="margin:0">'+esc(t.overview)+'</p></div></details>'
    +'<div class="row"><button class="btn" id="tStart">'+(T.run?"Jeda":"Mulai 20 menit")+'</button><button class="btn ghost" id="tReset">Reset</button><span class="timer" id="timer" style="margin-left:auto">'+fmt(T.run||T.left?T.left:1200)+'</span></div>'
    +'<textarea id="essay1" style="margin-top:10px" placeholder="The graph shows..." spellcheck="true">'+esc(txt)+'</textarea>'
-   +'<div class="row" style="margin-top:8px"><span class="mono" id="wc1">'+wc+' / 150 kata</span><button class="btn ghost" id="copyEssay1" style="margin-left:auto">Salin jawaban + soal</button><button class="btn ghost" id="clearEssay1">Kosongkan</button></div>'
-   +'<p class="small" id="copyMsg1" style="margin:8px 0 0">Tempel hasil salinan ke obrolan dengan Claude untuk dinilai dengan band descriptor Task 1.</p></div>';
+   +'<div class="row" style="margin-top:8px"><span class="mono" id="wc1">'+wc+' / 150 kata</span><button class="btn" id="wnGo" type="button" style="margin-left:auto">Nilai dengan Claude</button><button class="btn ghost" id="clearEssay1">Kosongkan</button></div>'
+   +wnUi(1)+'</div>';
 }
 function w1Data(t){
   if(t.kind==="line"||t.kind==="bar")return t.x.join(", ")+"\n"+t.series.map(function(s){return s[0]+": "+s[1].join(", ")+" "+(t.unit||"")}).join("\n");
@@ -7325,10 +7335,7 @@ function w1Bind(){
   $("tStart").onclick=function(){if(T.run){stopTimer();render();return}startTimer(T.left>0?T.left:1200,function(){wDone(1,true);render()});render()};
   $("tReset").onclick=function(){stopTimer();T.left=0;render()};
   $("clearEssay1").onclick=function(){var b=$("clearEssay1");if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Yakin kosongkan?";return}delete D1[t.id];d1Save();render()};
-  $("copyEssay1").onclick=function(){var tx=D1[t.id]||"",n=tx.trim()?tx.trim().split(/\s+/).length:0,
-    out="IELTS Academic Writing Task 1\nSoal: "+t.q+"\nData:\n"+w1Data(t)+"\n\nJawaban saya ("+n+" kata):\n"+tx+"\n\nTolong nilai berdasarkan band descriptor IELTS Writing Task 1 (Task Achievement, Coherence and Cohesion, Lexical Resource, Grammatical Range and Accuracy), cek apakah overview sudah jelas dan angka sudah akurat, lalu beri 3 perbaikan terpenting.";
-    var done=function(ok){$("copyMsg1").textContent=ok?"Tersalin. Tempel ke obrolan dengan Claude.":"Gagal menyalin otomatis. Blok teks lalu salin manual."};
-    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(out).then(function(){done(true)},function(){done(false)});else done(false)};
+  wnBind({task:1,soal:t.q+"\nData:\n"+w1Data(t)+"\n(Cek juga apakah overview jelas dan angkanya akurat.)",src:"Latihan Task 1",getTxt:function(){return D1[t.id]||""}});
 }
 
 function lsMapSvg(m){
@@ -7435,6 +7442,97 @@ function vcReveal(it,L){
 /* ===== Pencatatan latihan Writing dan Speaking ke konsistensi harian ===== */
 function wsLog(kind,info){var dd=day();dd[kind]=(dd[kind]||0)+1;S.wl=S.wl||[];S.wl.push(Object.assign({d:today(),k:kind},info));if(S.wl.length>80)S.wl.splice(0,S.wl.length-80);save()}
 function wsToday(kind){var t=today();return (S.wl||[]).filter(function(x){return x.d===t&&x.k===kind})}
+function wnStop(){return " that this with from have they their there which will would more also than these those been were when what because such other into most very only about should could while them then your some many much does just like even each both being over after before where here make made using used take same well every because however although therefore moreover furthermore "}
+function wnCount(txt){txt=(txt||"").trim();return txt?txt.split(/\s+/).length:0}
+function wnParse(text){
+  var m=/nilai\s*:\s*t[ar]\s*([\d.,]+)\s*\|\s*cc\s*([\d.,]+)\s*\|\s*lr\s*([\d.,]+)\s*\|\s*gra\s*([\d.,]+)\s*\|\s*overall\s*([\d.,]+)/i.exec(text||"");
+  if(!m)return null;
+  var v=m.slice(1).map(function(x){return parseFloat(x.replace(",","."))});
+  if(v.some(function(x){return isNaN(x)||x<0||x>9||x*2!==Math.round(x*2)}))return null;
+  return {tr:v[0],cc:v[1],lr:v[2],gra:v[3],ov:v[4]};
+}
+function wnCek(task,txt){
+  txt=txt||"";var out=[],min=task===1?150:250,n=wnCount(txt);
+  if(n<min)out.push("Baru "+n+" kata; minimal "+min+" kata untuk Task "+task+".");
+  var par=txt.split(/\n+/).filter(function(p){return p.trim()}).length;
+  if(task===2&&par<4)out.push("Baru "+par+" paragraf; esai Task 2 sebaiknya 4 paragraf (pembuka, 2 isi, penutup).");
+  if(task===1&&!/\b(overall|in general)\b/i.test(txt))out.push("Belum ada kalimat gambaran umum (Overall, ...). Tanpa ini nilai Task Achievement sulit di atas 5.");
+  var c={};(txt.toLowerCase().match(/\b[a-z]{4,}\b/g)||[]).forEach(function(w){if(wnStop().indexOf(" "+w+" ")<0)c[w]=(c[w]||0)+1});
+  var rep=Object.keys(c).filter(function(w){return c[w]>4}).sort(function(a,b){return c[b]-c[a]}).slice(0,3);
+  if(rep.length)out.push("Kata diulang lebih dari 4 kali: "+rep.map(function(w){return w+" ("+c[w]+"x)"}).join(", ")+". Coba variasikan.");
+  return out;
+}
+function wnPrompt(task,soal,txt){
+  var a=task===1?"TA":"TR";
+  return "Kamu adalah penguji IELTS Academic Writing yang berpengalaman. Nilai esai berikut dengan jujur dan ketat, seperti penguji resmi; jangan memberi nilai berlebihan.\n\n"
+   +"IELTS Academic Writing Task "+task+"\nSoal: "+soal+"\n\nEsai saya ("+wnCount(txt)+" kata):\n"+txt+"\n\n"
+   +"Kriteria (bobot sama):\n"
+   +(task===1?"- TA (Task Achievement): ada gambaran umum yang jelas, ciri utama dipilih dan dibandingkan, data akurat, minimal 150 kata.\n"
+             :"- TR (Task Response): menjawab semua bagian soal, posisi jelas dan konsisten, ide dikembangkan dengan alasan dan contoh, minimal 250 kata.\n")
+   +"- CC (Coherence and Cohesion): urutan logis, paragraf jelas, kata penghubung dan rujukan dipakai dengan tepat, tidak mekanis.\n"
+   +"- LR (Lexical Resource): variasi kosakata, kolokasi tepat, kata kurang umum dipakai dengan benar, ejaan dan pembentukan kata.\n"
+   +"- GRA (Grammatical Range and Accuracy): variasi struktur kalimat (kompleks), banyak kalimat tanpa kesalahan, tanda baca.\n\n"
+   +"Jawab PERSIS dengan format ini:\n"
+   +"Baris pertama: NILAI: "+a+" x | CC x | LR x | GRA x | OVERALL x   (x kelipatan 0.5; OVERALL = rata-rata keempatnya, dibulatkan ke 0.5 terdekat)\n"
+   +"Lalu, dalam bahasa Indonesia:\n1. Satu kalimat alasan untuk setiap kriteria.\n2. Lima perbaikan terpenting, masing-masing: kalimat asli → perbaikan (alasan singkat).\n3. Satu paragraf dari esai saya yang ditulis ulang ke level band 7 (dalam bahasa Inggris).";
+}
+function wnUi(task){
+  var a=task===1?"TA":"TR",inp=function(id,lb){return '<label class="wnsc"><span>'+lb+'</span><input id="'+id+'" type="number" min="0" max="9" step="0.5" inputmode="decimal"></label>'};
+  return '<div class="wnbox"><ul class="small wnwarn" id="wnWarn" hidden></ul>'
+   +'<textarea id="wnPrompt" rows="6" readonly hidden aria-label="Prompt penilaian untuk disalin manual"></textarea>'
+   +'<p class="small" id="wnInfo" style="margin:8px 0 0">Tekan <b>Nilai dengan Claude</b>: esai dan aturan penilaian tersalin. Tempel di Claude, lalu tempel jawabannya di kotak bawah.</p>'
+   +'<details class="more wnres" style="margin:10px 0 0"><summary>Tempel hasil dari Claude</summary>'
+   +'<textarea id="wnPaste" rows="3" style="margin-top:8px" placeholder="Tempel jawaban Claude di sini (cukup baris NILAI: ...)"></textarea>'
+   +'<div class="row wnscs" style="margin-top:8px">'+inp("wnTR",a)+inp("wnCC","CC")+inp("wnLR","LR")+inp("wnGRA","GRA")+inp("wnOV","Overall")+'</div>'
+   +'<div class="row" style="margin-top:8px"><a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Buka Claude</a><button class="btn" id="wnSave" type="button" style="margin-left:auto">Simpan nilai</button></div>'
+   +'<p class="small" id="wnMsg" role="status" style="margin:8px 0 0"></p></details></div>';
+}
+function wnBind(ctx){
+  var $=function(i){return document.getElementById(i)};
+  if(!$("wnGo"))return;
+  var ids=["wnTR","wnCC","wnLR","wnGRA","wnOV"],keys=["tr","cc","lr","gra","ov"];
+  var ok=function(x){return !isNaN(x)&&x>=0&&x<=9&&x*2===Math.round(x*2)};
+  $("wnGo").onclick=function(){
+    var txt=ctx.getTxt(),w=wnCek(ctx.task,txt),p=wnPrompt(ctx.task,ctx.soal,txt),ul=$("wnWarn");
+    ul.innerHTML=w.map(function(x){return '<li>'+esc(x)+'</li>'}).join("");ul.hidden=!w.length;
+    var res=document.querySelector(".wnres");if(res)res.open=true;
+    var done=function(y){
+      $("wnPrompt").hidden=y;if(!y){$("wnPrompt").value=p;$("wnPrompt").select()}
+      $("wnInfo").innerHTML=y?"Tersalin. <b>Buka Claude</b>, tempel, lalu tempel jawaban Claude di kotak di bawah.":"Gagal menyalin otomatis. Salin manual dari kotak ini, lalu tempel di Claude.";
+    };
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(p).then(function(){done(true)},function(){done(false)});else done(false);
+  };
+  $("wnPaste").oninput=function(){
+    var v=$("wnPaste").value,p=wnParse(v);
+    if(p){ids.forEach(function(id,i){$(id).value=p[keys[i]]});$("wnMsg").textContent="Nilai terbaca. Periksa angkanya, lalu tekan Simpan nilai."}
+    else $("wnMsg").textContent=v.trim()?"Baris NILAI tidak ditemukan. Isi kelima angkanya sendiri.":"";
+  };
+  $("wnSave").onclick=function(){
+    var v=ids.map(function(id){return parseFloat(String($(id).value).replace(",","."))});
+    if(isNaN(v[4])&&v.slice(0,4).every(ok)){var m=(v[0]+v[1]+v[2]+v[3])/4;v[4]=Math.floor(m*2+0.5)/2;$("wnOV").value=v[4]}
+    if(!v.every(ok)){$("wnMsg").textContent="Isi kelima nilai (0 sampai 9, kelipatan 0,5).";return}
+    var txt=ctx.getTxt(),e={d:today(),task:ctx.task,src:ctx.src,soal:String(ctx.soal).split("\n")[0].slice(0,300),wc:wnCount(txt),txt:txt};
+    keys.forEach(function(k,i){e[k]=v[i]});
+    S.wn=S.wn||[];S.wn.push(e);save();
+    var y=window.scrollY;render();window.scrollTo(0,y);
+    var r=document.querySelector(".wnres");if(r)r.open=true;
+    if($("wnMsg"))$("wnMsg").textContent="Tersimpan: overall "+v[4]+". Lihat riwayatnya di panel Nilai Writing.";
+  };
+}
+function wnPanel(){
+  var L=(S.wn||[]),note='<p class="small" style="margin:8px 0 0">Nilai ini perkiraan AI, bisa meleset sekitar 0,5 band.</p>';
+  if(!L.length)return '<details class="more wnpanel" style="margin-bottom:12px"><summary>Nilai Writing</summary><p class="small" style="margin:0">Belum ada esai yang dinilai. Tulis esai lalu tekan Nilai dengan Claude.</p>'+note+'</details>';
+  var last=L.slice(-5),tg=+S.target||7,K=["tr","cc","lr","gra","ov"],N=["TR/TA","CC","LR","GRA","Overall"];
+  var avg=K.map(function(k){return last.reduce(function(a,e){return a+(+e[k]||0)},0)/last.length});
+  var low=0;for(var i=1;i<4;i++)if(avg[i]<avg[low])low=i;
+  var z=L[L.length-1];
+  return '<details class="more wnpanel" open style="margin-bottom:12px"><summary>Nilai Writing &middot; rata-rata '+avg[4].toFixed(1)+' (target '+tg+')</summary>'
+   +'<p class="small" style="margin:0">Rata-rata '+last.length+' esai terakhir. Nilai terakhir: overall '+z.ov+' ('+esc(z.src)+', '+esc(z.d)+').</p>'
+   +'<div class="wngrid">'+K.map(function(k,i){return '<div class="'+(i===low?'lemah':'')+'" data-wnk="'+k+'"><span class="small">'+N[i]+'</span><b>'+avg[i].toFixed(1)+'</b></div>'}).join("")+'</div>'
+   +'<p class="small" style="margin:0">Terlemah: <b>'+N[low]+'</b> ('+avg[low].toFixed(1)+', '+(avg[low]>=tg?'sudah mencapai target':'kurang '+(tg-avg[low]).toFixed(1)+' dari target')+'). Fokuskan perbaikan di sini.</p>'
+   +'<ul class="wnhist">'+L.slice().reverse().slice(0,20).map(function(e){return '<li><details><summary class="small">'+esc(e.d)+' &middot; Task '+e.task+' &middot; '+esc(e.src)+' &middot; overall <b>'+e.ov+'</b> &middot; '+e.wc+' kata</summary><p class="small" style="margin:6px 0 0">'+esc(e.soal)+'</p><pre>'+esc(e.txt||"")+'</pre></details></li>'}).join("")+'</ul>'
+   +note+'</details>';
+}
 function wCount(txt){txt=(txt||"").trim();return txt?txt.split(/\s+/).length:0}
 function wDone(task,auto){
   var txt=task===1?(D1[W1[state.w1].id]||""):state.draft,n=wCount(txt),min=task===1?150:250,sig=task+":"+txt.trim().slice(0,60);
@@ -7537,11 +7635,7 @@ function bind(){
     };
     $("tReset").onclick=function(){stopTimer();T.left=0;render()};
     $("clearEssay").onclick=function(){var b=$("clearEssay");if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Yakin kosongkan?";setTimeout(function(){if(b&&b.dataset)delete b.dataset.armed,b.textContent="Kosongkan"},4000);return}state.draft="";try{localStorage.removeItem(LS+"-draft")}catch(e){}render()};
-    $("copyEssay").onclick=function(){
-      var txt="Soal: "+WRITING[state.wp]+"\n\nEsai saya ("+(state.draft.trim()?state.draft.trim().split(/\s+/).length:0)+" kata):\n"+state.draft+"\n\nTolong nilai berdasarkan band descriptor IELTS Writing Task 2 (Task Response, Coherence, Lexical Resource, Grammar) dan beri 3 perbaikan terpenting.";
-      var done=function(ok){$("copyMsg").textContent=ok?"Tersalin. Tempel ke obrolan dengan Claude.":"Gagal menyalin otomatis. Blok teks esai lalu salin manual."};
-      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)});else done(false);
-    };
+    wnBind({task:2,soal:WRITING[state.wp],src:"Latihan Task 2",getTxt:function(){return state.draft||""}});
   }
   if($("errForm")){
     $("eS").onchange=function(){state.errSkill=$("eS").value;render()};
