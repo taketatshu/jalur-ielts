@@ -140,6 +140,47 @@
       .map(function (x) { return x[1] + ":\n" + String(b[x[0]]).trim(); }).join("\n\n");
   };
 
+  /* ---- Terjemahan: perintah untuk Claude, pembaca balasannya, dan pemotong teks untuk penerjemah Chrome ---- */
+  var TR = [["abstrak", "ABSTRAK"], ["metode", "METODE"], ["hasil", "HASIL"], ["bahas", "PEMBAHASAN"]];
+  K.trPrompt = function (paper, bagian) {
+    var b = bagian || {}, isi = { abstrak: paper && paper.abstract, metode: b.metode, hasil: b.hasil, bahas: b.bahas };
+    var p = "Terjemahkan teks paper berbahasa Inggris di bawah ke bahasa Indonesia yang baku dan mudah dipahami. " +
+      "Pertahankan angka, satuan, nama, dan istilah teknis penting (tulis istilah Inggrisnya dalam kurung pada penyebutan pertama bila perlu). " +
+      "Jangan meringkas dan jangan menambah isi. Balas HANYA dengan terjemahan, memakai penanda bagian yang sama persis seperti di bawah.\n";
+    TR.forEach(function (x) {
+      var v = String(isi[x[0]] || "").trim();
+      if (v) p += "\n=== " + x[1] + " ===\n" + v + "\n";
+    });
+    return p;
+  };
+  K.pisahTerjemahan = function (teks) {
+    if (teks == null) return null;
+    var re = /^[\s*#_]*===\s*(ABSTRAK|METODE|HASIL|PEMBAHASAN)\s*===[\s*_]*$/gim, m, pos = [];
+    var s = String(teks);
+    while ((m = re.exec(s))) pos.push({ k: m[1].toUpperCase(), a: m.index, b: re.lastIndex });
+    if (!pos.length) return null;
+    var out = { abstrak: "", metode: "", hasil: "", bahas: "" };
+    var kunci = { ABSTRAK: "abstrak", METODE: "metode", HASIL: "hasil", PEMBAHASAN: "bahas" };
+    pos.forEach(function (p, i) { out[kunci[p.k]] = s.slice(p.b, i + 1 < pos.length ? pos[i + 1].a : s.length).trim(); });
+    return out;
+  };
+  K.potongTeks = function (teks, max) {
+    var t = String(teks || "").trim();
+    if (!t) return [];
+    var out = [], cur = "";
+    t.split(/(?<=[.!?])\s+/).forEach(function (k) {
+      if (k.length > max) {
+        if (cur) { out.push(cur); cur = ""; }
+        for (var i = 0; i < k.length; i += max) out.push(k.slice(i, i + max));
+        return;
+      }
+      if (cur && cur.length + 1 + k.length > max) { out.push(cur); cur = k; }
+      else cur = cur ? cur + " " + k : k;
+    });
+    if (cur) out.push(cur);
+    return out;
+  };
+
   K.spkCek = function (penjelasan) {
     var n = K.hitungKata(penjelasan);
     return n < 60 ? ["Penjelasan baru " + n + " kata. Kurang dari 60 kata biasanya terlalu ringkas untuk dinilai kedalamannya."] : [];

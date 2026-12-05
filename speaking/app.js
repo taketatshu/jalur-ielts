@@ -93,6 +93,8 @@
     var b = p.bagian || {};
     d.bagian = { metode: b.metode || "", hasil: b.hasil || "", bahas: b.bahas || "" };
     d.bagianDari = p.bagian ? "paper" : "";
+    d.tr = null; d.lang = p.tr ? "id" : "en"; ui.trUlang = false;
+    if (p.tr) d.tr = { abstrak: p.tr.abstrak || "", metode: p.tr.metode || "", hasil: p.tr.hasil || "", bahas: p.tr.bahas || "", sumber: kunciTr(d), oleh: "claude" };
     save(); ke("baca");
   }
 
@@ -122,7 +124,7 @@
     kari.push(h("div", { class: "card" }, h("h3", {}, "Tempel sendiri"),
       ui.tempel ? tempelForm() : h("div", {}, h("p", { class: "lead" }, "Untuk paper dari mana saja, termasuk arXiv atau paper berbayar yang sudah Anda punya."), h("button", { class: "btn alt", style: "margin-top:10px", onclick: function () { ui.tempel = true; render(); } }, "Tempel judul dan abstrak"))));
     var dc = h("div", { class: "card" }, h("h3", {}, "Daftar awal (akses terbuka, CC-BY)"));
-    D.STARTER.forEach(function (p) { add(dc, kartuPaper(p, function () { pilihPaper({ id: p.id, source: "openalex", title: p.title, year: p.year, abstract: p.abstract, url: p.url, license: p.license, bagian: p.bagian }); })); });
+    D.STARTER.forEach(function (p) { add(dc, kartuPaper(p, function () { pilihPaper({ id: p.id, source: "openalex", title: p.title, year: p.year, abstract: p.abstract, url: p.url, license: p.license, bagian: p.bagian, tr: p.tr }); })); });
     kari.push(dc);
     return kari;
   }
@@ -160,17 +162,101 @@
       return h("label", { class: "f" }, b[1] + " ", h("small", {}, "(opsional)"), ta, n);
     });
     var total = SPK.hitungKata(SPK.gabungBagian(d.bagian));
-    return h("div", { class: "card" },
-      h("h2", {}, p.title),
-      h("div", { class: "row" }, h("span", { class: "chip" }, p.source === "tempel" ? "tempel sendiri" : p.source), p.year ? h("span", { class: "chip" }, p.year) : null, p.license ? h("span", { class: "chip okc" }, p.license) : null),
-      amanUrl(p.url) ? h("a", { class: "btn alt", href: p.url, target: "_blank", rel: "noopener noreferrer" }, "Buka paper lengkap (tab baru)") : null,
-      h("p", {}, p.abstract),
+    var lang = d.lang === "en" ? "en" : "id";
+    var segBhs = h("div", { class: "seg", role: "group", "aria-label": "Bahasa teks paper" }, [["id", "Indonesia"], ["en", "English (asli)"]].map(function (x) {
+      return h("button", { "aria-pressed": lang === x[0] ? "true" : "false", onclick: function () { d.lang = x[0]; save(); render(); } }, x[1]);
+    }));
+    var isi = lang === "en" ? [
+      !d.tr ? h("p", { class: "small" }, "Ingin membaca dalam bahasa Indonesia? Isi dulu bagian yang Anda perlukan di bawah, lalu pilih Indonesia di atas untuk menerjemahkan.") : null,
+      h("p", { lang: "en" }, p.abstract),
       h("h3", { style: "margin-top:18px" }, "Isi paper untuk latihan detail"),
       d.bagianDari === "paper" && total
         ? h("div", { class: "ok" }, "Kutipan bagian paper ini sudah disiapkan di bawah (lisensi CC-BY, sumber: tautan di atas). Anda boleh menambah atau menggantinya.")
         : h("p", { class: "small" }, "Abstrak sudah ringkasan, jadi detail yang menarik ada di isi paper. Klik Buka paper lengkap, salin bagian yang Anda perlukan, lalu tempel di kolom yang sesuai. Isi ini ikut dikirim ke Claude sehingga penilaian bisa menguji kedalaman penjelasan Anda."),
-      kolom,
+      kolom
+    ] : vIndonesia(d);
+    return h("div", { class: "card" },
+      h("h2", {}, p.title),
+      h("div", { class: "row" }, h("span", { class: "chip" }, p.source === "tempel" ? "tempel sendiri" : p.source), p.year ? h("span", { class: "chip" }, p.year) : null, p.license ? h("span", { class: "chip okc" }, p.license) : null),
+      h("div", { class: "row" }, amanUrl(p.url) ? h("a", { class: "btn alt", href: p.url, target: "_blank", rel: "noopener noreferrer" }, "Buka paper lengkap (tab baru)") : null, segBhs),
+      isi,
       h("div", { class: "row", style: "margin-top:14px" }, h("button", { class: "btn", onclick: function () { ke("susun"); } }, "Lanjut: susun kerangka"), h("button", { class: "lnk", onclick: function () { ke("pilih"); } }, "Ganti paper")));
+  }
+
+  /* ---- terjemahan bahasa Indonesia ---- */
+  var JUDUL_BAG = { metode: "Metode", hasil: "Hasil", bahas: "Pembahasan" };
+  function kunciTr(d) { return d.paper.abstract + "\n" + SPK.gabungBagian(d.bagian); }
+  function trUsang(d) { return !!(d.tr && d.tr.sumber !== kunciTr(d)); }
+  function vIndonesia(d) {
+    var kids = [];
+    if (d.tr && !ui.trUlang) {
+      kids.push(h("p", { lang: "id" }, d.tr.abstrak || "(abstrak belum diterjemahkan)"));
+      var ada = ["metode", "hasil", "bahas"].filter(function (k) { return String(d.tr[k] || "").trim(); });
+      if (ada.length) {
+        kids.push(h("h3", { style: "margin-top:18px" }, "Isi paper (terjemahan)"));
+        ada.forEach(function (k) { kids.push(h("h4", { style: "margin-top:12px" }, JUDUL_BAG[k]), h("p", { lang: "id" }, d.tr[k])); });
+      }
+      if (trUsang(d)) kids.push(h("div", { class: "warn", role: "status" }, "Teks bahasa Inggris berubah setelah diterjemahkan, jadi terjemahan ini mungkin tidak lengkap. Terjemahkan ulang bila perlu."));
+      kids.push(h("p", { class: "small" }, (d.tr.oleh === "chrome" ? "Terjemahan otomatis penerjemah Chrome" : "Terjemahan oleh Claude (AI)") +
+        " dari teks asli berbahasa Inggris (CC-BY bila tercantum), bisa mengandung ketidaktepatan. Penilaian tetap memakai teks Inggris aslinya. Untuk mengubah isi paper, pakai tampilan English."));
+      kids.push(h("button", { class: "lnk", onclick: function () { ui.trUlang = true; render(); } }, "Terjemahkan ulang"));
+      return kids;
+    }
+    kids.push(h("p", { class: "lead" }, d.tr ? "Terjemahkan ulang abstrak dan bagian paper yang terisi." : "Paper ini belum punya terjemahan. Abstrak dan kolom Metode, Hasil, Pembahasan yang sudah terisi (di tampilan English) akan diterjemahkan."));
+    kids.push(h("pre", { class: "k" }, "ABSTRAK (English): " + (d.paper.abstract.length > 220 ? d.paper.abstract.slice(0, 220) + "…" : d.paper.abstract)));
+    var status = h("p", { class: "small", id: "trs", role: "status" });
+    if (ui.chrome) kids.push(h("div", { class: "row" }, h("button", { class: "btn", id: "trChrome", onclick: function () { chromeTr(d, status); } }, "Terjemahkan otomatis (Chrome)"), h("span", { class: "small" }, "Di perangkat Anda, gratis. Pemakaian pertama mengunduh model bahasa.")));
+    var prm = h("textarea", { rows: 4, readonly: true, id: "trPrm", "aria-label": "Perintah terjemahan" });
+    prm.value = SPK.trPrompt(d.paper, d.bagian);
+    var salin = h("button", { class: ui.chrome ? "btn alt" : "btn", onclick: function () {
+      var ok = function () { salin.textContent = "Tersalin. Tempel ke Claude"; };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(prm.value).then(ok, function () { prm.select(); document.execCommand("copy"); ok(); });
+      else { prm.select(); document.execCommand("copy"); ok(); }
+    } }, "Terjemahkan dengan Claude (salin perintah)");
+    var bal = h("textarea", { rows: 6, id: "trBal", "aria-label": "Terjemahan dari Claude", placeholder: "Tempel terjemahan dari Claude di sini, lengkap dengan penanda === ABSTRAK === dan seterusnya." });
+    kids.push(h("div", { class: "row" }, salin), h("details", {}, h("summary", { class: "small" }, "Lihat isi perintah"), prm),
+      h("label", { class: "f" }, "Terjemahan dari Claude", bal),
+      h("div", { class: "row", style: "margin-top:10px" },
+        h("button", { class: "btn alt", onclick: function () {
+          var r = SPK.pisahTerjemahan(bal.value);
+          if (!r || !(r.abstrak || r.metode || r.hasil || r.bahas)) { status.textContent = "Penanda seperti === ABSTRAK === tidak ditemukan. Tempel seluruh balasan Claude, termasuk penandanya."; return; }
+          simpanTr(d, r, "claude");
+        } }, "Pakai terjemahan ini"),
+        d.tr ? h("button", { class: "lnk", onclick: function () { ui.trUlang = false; render(); } }, "Batal") : null),
+      status);
+    return kids;
+  }
+  function simpanTr(d, r, oleh) {
+    d.tr = { abstrak: r.abstrak || "", metode: r.metode || "", hasil: r.hasil || "", bahas: r.bahas || "", sumber: kunciTr(d), oleh: oleh };
+    d.lang = "id"; ui.trUlang = false; save(); render();
+  }
+  async function chromeTr(d, status) {
+    var tombol = $("#trChrome"); if (tombol) tombol.disabled = true;
+    try {
+      status.textContent = "Menyiapkan penerjemah…";
+      var tr = await Translator.create({ sourceLanguage: "en", targetLanguage: "id", monitor: function (m) {
+        m.addEventListener("downloadprogress", function (e) { status.textContent = "Mengunduh model bahasa: " + Math.round((e.loaded || 0) * 100) + "%"; });
+      } });
+      var src = { abstrak: d.paper.abstract, metode: d.bagian.metode, hasil: d.bagian.hasil, bahas: d.bagian.bahas }, out = {};
+      var keys = Object.keys(src);
+      for (var i = 0; i < keys.length; i++) {
+        var bag = SPK.potongTeks(src[keys[i]], 1200), hasil = [];
+        for (var j = 0; j < bag.length; j++) { status.textContent = "Menerjemahkan " + (keys[i] === "bahas" ? "pembahasan" : keys[i]) + "…"; hasil.push(await tr.translate(bag[j])); }
+        out[keys[i]] = hasil.join(" ");
+      }
+      simpanTr(d, out, "chrome");
+    } catch (e) {
+      status.textContent = "Penerjemah Chrome gagal (" + (e && e.message ? e.message : e) + "). Pakai Terjemahkan dengan Claude.";
+      if (tombol) tombol.disabled = false;
+    }
+  }
+  function cekChrome() {
+    if (!("Translator" in self)) { ui.chrome = false; return Promise.resolve(); }
+    var batas = new Promise(function (r) { setTimeout(function () { r("timeout"); }, 4000); });
+    return Promise.race([Translator.availability({ sourceLanguage: "en", targetLanguage: "id" }), batas]).then(function (a) {
+      ui.chrome = a === "available" || a === "downloadable" || a === "downloading";
+      if (ui.chrome && ui.tab === "latih" && ui.step === "baca" && dr().lang !== "en") render();
+    }, function () { ui.chrome = false; });
   }
 
   /* ---- susun ---- */
@@ -188,9 +274,11 @@
     var d = dr(); if (!d.paper) { ui.step = "pilih"; return sPilih(); }
     if (!d.form.temuan) d.form.temuan = [{}, {}, {}];
     var c = h("div", { class: "card" }, h("h2", {}, "Susun kerangka bicara"), h("p", { class: "lead" }, "Isi dengan kata-kata Anda sendiri. Hasilnya kerangka, bukan naskah untuk dibaca."));
-    var isiPaper = SPK.gabungBagian(d.bagian);
-    add(c, h("details", { open: !!isiPaper }, h("summary", { class: "small" }, isiPaper ? "Lihat isi paper (abstrak dan bagian yang ditempel)" : "Lihat abstrak"),
-      h("pre", { class: "k" }, "ABSTRAK:\n" + d.paper.abstract + (isiPaper ? "\n\n" + isiPaper : ""))));
+    var pakaiId = d.lang !== "en" && d.tr && !trUsang(d);
+    var abs = pakaiId ? d.tr.abstrak : d.paper.abstract;
+    var isiPaper = pakaiId ? SPK.gabungBagian({ metode: d.tr.metode, hasil: d.tr.hasil, bahas: d.tr.bahas }) : SPK.gabungBagian(d.bagian);
+    add(c, h("details", { open: !!isiPaper }, h("summary", { class: "small" }, (isiPaper ? "Lihat isi paper (abstrak dan bagian paper)" : "Lihat abstrak") + (pakaiId ? ", bahasa Indonesia" : "")),
+      h("pre", { class: "k", lang: pakaiId ? "id" : "en" }, "ABSTRAK:\n" + abs + (isiPaper ? "\n\n" + isiPaper : ""))));
     add(c, fld("Inti dalam satu kalimat", "inti", d)); add(c, fld("Masalah yang dibahas", "masalah", d)); add(c, fld("Tujuan paper", "tujuan", d)); add(c, fld("Metode singkat", "metode", d));
     [0, 1, 2].forEach(function (i) {
       var t = d.form.temuan[i] = d.form.temuan[i] || {};
@@ -326,5 +414,7 @@
     return kids;
   }
 
+  window.__spkCekChrome = cekChrome; // untuk tools/cek/speaking-browser.js (uji dengan penerjemah tiruan)
+  cekChrome();
   render();
 })();
