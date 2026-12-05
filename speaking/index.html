@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>html{color-scheme:light}body{margin:0}@media (prefers-color-scheme:dark){html{color-scheme:dark}}</style>
+<title>Speaking</title>
+<meta name="description" content="Latihan menjelaskan paper dan laporan kerja: pilih paper terbuka, susun kerangka bicara, dan nilai dengan Claude.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1A2B'/%3E%3Cpath d='M8 12v8M13 9v14M18 12v8M23 14v4' stroke='%23F4B400' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Tema sama dengan IELTS dan JLPT: navy #0E1A2B, ivory #F5F1E8, marigold #F4B400. */
+:root{
+  --bg:#F5F1E8; --surface:#FBF9F4; --ink:#0E1A2B; --muted:#4B5566; --line:#DCD4C3; --edge:#0E1A2B;
+  --accent:#F4B400; --accent-ink:#0E1A2B; --good:#1C8A5A; --good-bg:#DCEFE3; --bad:#CF3F3F; --bad-bg:#F8E2DF;
+  --soft:#EEE8DB; --sh:#D6CDBA; --on-bg:#0E1A2B; --on-ink:#F5F1E8; --focus:#0E1A2B;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Figtree","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#09121F; --surface:#0E1A2B; --ink:#F5F1E8; --muted:#B4BCCB; --line:#25334B; --edge:#3B4B66;
+  --good:#4FD1A0; --good-bg:#0F2F29; --bad:#FF8383; --bad-bg:#36191F;
+  --soft:#152238; --sh:#03070D; --on-bg:#F5F1E8; --on-ink:#0E1A2B; --focus:#F4B400}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;padding:0 max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3,h4{font-family:var(--f-display);margin:0;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:24px}h3{font-size:19px}h4{font-size:16px}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.small{font-size:13.5px;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+.top{position:relative;margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:calc(28px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-left,0px)) 26px;color:#F5F1E8;border-bottom:4px solid var(--accent);
+  background:linear-gradient(90deg,rgba(8,14,26,.92) 0%,rgba(8,14,26,.72) 45%,rgba(8,14,26,.35) 100%),url(../img/tokyo.jpg) center 44%/cover,#0E1A2B}
+.top .in{max-width:880px;margin:0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.top h1{font-size:36px}
+.top .sub{color:#C9D1DD;font-size:14.5px;margin-top:4px}
+.appsw{flex-basis:100%;display:flex;justify-content:flex-end;gap:8px;margin-bottom:-4px}
+.appsw a{font-weight:600;font-size:13.5px;color:#F5F1E8;text-decoration:none;border:1.5px solid rgba(245,241,232,.4);background:rgba(9,18,31,.55);border-radius:999px;padding:5px 12px;min-height:32px;display:inline-flex;align-items:center}
+.appsw a:hover{border-color:#F4B400;color:#F4B400}
+.wrap{max-width:880px;margin:0 auto;padding-top:14px}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 2px 12px;margin:0 -2px 16px;background:var(--bg);border-bottom:2px solid var(--edge)}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;min-height:44px;background:var(--surface);border:2px solid var(--edge);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;white-space:nowrap}
+nav button[aria-selected="true"]{background:var(--on-bg);color:var(--on-ink);border-color:var(--on-bg);box-shadow:3px 3px 0 var(--accent)}
+main{min-width:0}
+main>*+*{margin-top:16px}
+.card{background:var(--surface);border:2px solid var(--edge);border-radius:10px;padding:18px 20px;box-shadow:2px 2px 0 var(--sh)}
+.card>*+*{margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;background:var(--accent);color:var(--accent-ink);border:2px solid var(--edge);border-radius:8px;padding:9px 18px;font-weight:700;text-decoration:none}
+.btn:hover{filter:brightness(1.05)}
+.btn.alt{background:var(--surface);color:var(--ink)}
+.btn[disabled]{opacity:.55;cursor:default}
+.lnk{background:none;border:0;padding:6px 2px;min-height:40px;font-weight:600;color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.chip{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;padding:1px 9px;font-weight:600;font-size:12.5px;color:var(--muted)}
+.chip.okc{border-color:var(--good);color:var(--good)}
+.seg{display:inline-flex;border:2px solid var(--edge);border-radius:10px;overflow:hidden;background:var(--surface);flex-wrap:wrap}
+.seg button{border:0;background:none;padding:8px 14px;min-height:42px;font-weight:600;font-size:14px}
+.seg button+button{border-left:2px solid var(--edge)}
+.seg button[aria-pressed="true"]{background:var(--on-bg);color:var(--on-ink)}
+label.f{display:block;font-weight:600;font-size:14px;margin-top:12px}
+label.f small{font-weight:400;color:var(--muted)}
+input[type=text],textarea,select{width:100%;margin-top:4px;min-height:44px;border:2px solid var(--edge);border-radius:8px;padding:8px 10px;background:var(--surface)}
+textarea{min-height:88px;resize:vertical}
+.lead{color:var(--muted);max-width:68ch}
+.steps{display:flex;flex-wrap:wrap;gap:6px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.steps b{color:var(--ink);border-bottom:3px solid var(--accent)}
+.paper{border-top:1.5px solid var(--line);padding-top:12px}
+.paper:first-of-type{border-top:0;padding-top:0}
+.paper h4{margin:4px 0}
+.paper p.abs{color:var(--muted);font-size:14px}
+.warn{background:var(--bad-bg);border:2px solid var(--bad);border-radius:8px;padding:8px 12px;font-size:14px}
+.ok{background:var(--good-bg);border:2px solid var(--good);border-radius:8px;padding:8px 12px;font-size:14px}
+pre.k{white-space:pre-wrap;background:var(--soft);border-radius:8px;padding:12px;margin:0;font:14px/1.5 var(--f-body)}
+.big{font-family:var(--f-display);font-size:44px;font-weight:700;line-height:1}
+.timer{font-family:var(--f-display);font-size:34px;font-weight:700}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.grid3>div{padding:10px 14px}
+.grid3>div+div{border-left:2px solid var(--line)}
+.grid3 dt{font-size:13px;color:var(--muted);font-weight:600}
+.grid3 dd{margin:2px 0 0;font:700 22px var(--f-display)}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1.5px solid var(--line)}
+.hist li:first-child{border-top:0}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500}
+.chk input{width:22px;height:22px;flex:none;margin:0}
+details.les{border:2px solid var(--edge);border-radius:10px;background:var(--surface);padding:0 16px}
+details.les summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+details.les .b>*+*{margin-top:10px}
+details.les .b{padding-bottom:14px}
+@media (max-width:640px){.top h1{font-size:30px}.card{padding:16px}.grid3{grid-template-columns:1fr}.grid3>div+div{border-left:0;border-top:2px solid var(--line)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><div class="appsw" role="navigation" aria-label="Pindah aplikasi"><a href="../">Beranda</a><a href="../ielts.html">IELTS</a><a href="../jlpt/">JLPT N5</a></div><div><h1>Speaking</h1><p class="sub">Menjelaskan paper dan laporan kerja dengan runtut dan detail</p></div></div></header>
+<div class="wrap">
+  <nav id="nav" role="tablist" aria-label="Menu"></nav>
+  <main id="view" aria-live="polite"></main>
+</div>
+<script src="core.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

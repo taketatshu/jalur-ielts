@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>html{color-scheme:light}body{margin:0}@media (prefers-color-scheme:dark){html:not([data-theme="light"]){color-scheme:dark}}</style>
 <title>Jalur Belajar</title>
-<meta name="description" content="Pilih jalur belajar: IELTS Academic atau bahasa Jepang JLPT N5.">
+<meta name="description" content="Pilih jalur belajar: IELTS Academic, bahasa Jepang JLPT N5, atau latihan Speaking untuk menjelaskan paper dan laporan kerja.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1A2B'/%3E%3Cpath d='M9 22 16 9l7 13' fill='none' stroke='%23F4B400' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,7 @@ p{margin:0}
 .top h1{font-size:clamp(36px,7vw,54px)}
 .top p{color:#C9D1DD;font-size:17px;margin-top:8px;max-width:46ch}
 main{padding:28px max(20px,env(safe-area-inset-left,0px)) 56px;flex:1}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
 .app{display:flex;flex-direction:column;gap:14px;background:var(--surface);color:var(--ink);text-decoration:none;border:2px solid var(--edge);border-radius:14px;padding:24px;box-shadow:3px 3px 0 var(--sh);transition:transform .15s ease-out,box-shadow .15s ease-out}
 .app:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--accent)}
 .app-h{display:flex;align-items:center;gap:16px}
@@ -69,6 +69,12 @@ main{padding:28px max(20px,env(safe-area-inset-left,0px)) 56px;flex:1}
       <dl class="stats"><div><dt>Streak</dt><dd id="jStreak">0</dd></div><div><dt>Hari ini</dt><dd id="jToday">belum</dd></div><div><dt>Minggu</dt><dd id="jWeek">1</dd></div></dl>
       <span class="go">Buka JLPT N5 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
+    <a class="app" href="speaking/" id="aSpeaking">
+      <div class="app-h"><span class="mark" aria-hidden="true">SP</span><div><h2>Speaking</h2><p class="sub">Menjelaskan paper dan laporan kerja</p></div></div>
+      <p class="desc">Pilih paper terbuka, susun kerangka bicara, dan nilai penjelasan Anda dengan Claude, lengkap dengan pelajaran dan daftar periksa suara.</p>
+      <dl class="stats"><div><dt>Streak</dt><dd id="sStreak">0</dd></div><div><dt>Hari ini</dt><dd id="sToday">belum</dd></div><div><dt>Minggu</dt><dd id="sWeek">1</dd></div></dl>
+      <span class="go">Buka Speaking <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
   </div>
   <p class="note">Kemajuan setiap jalur tersimpan di browser ini dan tidak saling memengaruhi. Dari dalam aplikasi, tombol di pojok kanan atas membawa Anda kembali ke sini atau ke jalur lainnya.</p>
 </main>
@@ -91,6 +97,9 @@ main{padding:28px max(20px,env(safe-area-inset-left,0px)) 56px;flex:1}
   var J=load("jalur-nihongo-v1");
   var jon=function(k){var d=J&&J.daily&&J.daily[k];return !!(d&&(d.rev||d.quiz||d.kana||d.done))};
   set("jStreak",streak(jon));set("jToday",jon(t)?"sudah":"belum",jon(t));set("jWeek",J&&J.start?wk(J.start):1);
+  var P=load("jalur-speaking-v1");
+  var son=function(k){var d=P&&P.daily&&P.daily[k];return !!(d&&d.done)};
+  set("sStreak",streak(son));set("sToday",son(t)?"sudah":"belum",son(t));set("sWeek",P&&P.start?wk(P.start):1);
 })();
 </script>
 </body>
