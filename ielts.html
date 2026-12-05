@@ -436,6 +436,9 @@ nav button:focus-visible{outline-offset:-3px}
 details.more{border:2px dashed var(--edge);border-radius:8px;padding:0 14px;background:var(--surface)}
 details.more>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700;font-family:var(--f-display);font-size:17px}
 details.more[open]{padding-bottom:14px}
+.lsq li.rthd{border:0;padding-top:2px;padding-bottom:2px}
+.lsq li.rthd.h{padding-top:10px}
+.rthead{margin:4px 0 8px}
 .wnwarn{margin:10px 0 0;padding-left:20px;color:var(--warn,#e0a100)}
 .wnscs{gap:8px;flex-wrap:wrap}
 .wnbox textarea{min-height:96px;height:auto}
@@ -867,6 +870,8 @@ select.rtsel{width:auto;max-width:100%;display:inline-block;min-height:40px;marg
 <script src="cambridge/c19-pola.js"></script>
 <script src="cambridge/c18-pola.js"></script>
 <script src="cambridge/c17-pola.js"></script>
+<script src="cambridge/c20-read.js"></script>
+<script src="cambridge/c18-read.js"></script>
 <script>
 (function(){
 "use strict";
@@ -7186,7 +7191,13 @@ function vRail(){
 }
 /* ===== Reading IELTS: tes penuh 3 bacaan, 40 soal, 60 menit ===== */
 var RTS=[];try{RTS=JSON.parse(document.getElementById("rtdata").textContent)}catch(e){}
-var RTID={};RTS.forEach(function(t){var n=0;t.passages.forEach(function(p){p.from=n+1;p.groups.forEach(function(g){g.items.forEach(function(it){it.n=++n})});p.to=n});t.total=n;RTID[t.id]=t});
+RTS=RTS.concat(window.CREAD||[]);
+var RTID={};RTS.forEach(function(t){var n=0;t.passages.forEach(function(p){p.from=n+1;p.groups.forEach(function(g){g.items.forEach(function(it){if(it.t)return;it.n=++n;if(g.type==="two")it.n2=++n})});p.to=n});t.total=n;RTID[t.id]=t});
+function rtEach(t,fn){t.passages.forEach(function(p){p.groups.forEach(function(g){g.items.forEach(function(it){if(!it.t)fn(g,it,p)})})})}
+function rtMarks(g,it,ans){if(g.type!=="two")return rtOk(g,it,ans[it.n])?1:0;var sel=[ans[it.n],ans[it.n2]].filter(function(v){return v!==undefined&&v!==""}).map(Number);return it.a.filter(function(a){return sel.indexOf(a)>=0}).length}
+window.rtKunci=function(id){var n=rtKunci(id);render();return n};
+function rtScore(t,ans){var s=0;rtEach(t,function(g,it){s+=rtMarks(g,it,ans)});return s}
+function rtKunci(id){var t=RTID[id],a=state.rtAns[id]=state.rtAns[id]||{};rtEach(t,function(g,it){if(g.type==="two"){a[it.n]=String(it.a[1]);a[it.n2]=String(it.a[0])}else a[it.n]=g.type==="gap"?it.a[0]:String(it.a)});return t.total}
 var RBAND=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[0,2]];
 function rtBand(s){for(var i=0;i<RBAND.length;i++)if(s>=RBAND[i][0])return RBAND[i][1];return 0}
 function rtRec(id){return (S.rt||{})[id]||null}
@@ -7198,11 +7209,11 @@ function rtTick(){rtStop();RTT=setInterval(function(){var e=document.getElementB
 function rtOk(g,it,v){if(v===undefined||v==="")return false;if(g.type==="gap")return lsOk({a:it.a},v);return +v===it.a}
 function rtCheck(){
   var t=RTID[state.rtv],ans=state.rtAns[t.id],ok=0;
-  t.passages.forEach(function(p){p.groups.forEach(function(g){g.items.forEach(function(it){
-    if(rtOk(g,it,ans[it.n])){ok++;return}
+  rtEach(t,function(g,it){
+    var mk=rtMarks(g,it,ans);ok+=mk;if(mk===(g.type==="two"?2:1))return;
     if((ans[it.n]===undefined||ans[it.n]==="")&&!state.rtEnd)return;
     var c=g.type==="tfng"||g.type==="ynng"?"True/False/Not Given":g.type==="match"&&/heading/i.test(g.inst)?"Matching headings":(ans[it.n]===undefined||ans[it.n]==="")&&state.rtEnd?"Kehabisan waktu":"Salah baca soal";
-    S.errors.push({d:today(),s:"Reading",t:c,n:t.title+" Q"+it.n+": "+String(it.q).replace("___","...")})})})});
+    S.errors.push({d:today(),s:"Reading",t:c,n:t.title+" Q"+it.n+": "+String(it.q).replace("___","...")})});
   if(S.errors.length>100)S.errors.splice(0,S.errors.length-100);
   S.rt=S.rt||{};var r=S.rt[t.id]||{best:0,tries:0};r.best=Math.max(r.best,ok);r.last=today();r.score=ok;r.n=t.total;r.tries++;S.rt[t.id]=r;
   var dd=day();dd.quiz=(dd.quiz||0)+t.total;
@@ -7217,11 +7228,17 @@ function rtCard(){
    +'<div class="row" style="margin-top:auto"><button class="btn'+(rec?'':' ghost')+'" data-rtopen="'+nx.id+'">'+(rec?'Mulai (disarankan hari ini)':'Mulai tes')+'</button><button class="btn ghost" data-rtv="list">Semua tes</button></div></div></div>';
 }
 function rtList(){
-  return '<div class="panel lshead"><div><h2 style="margin:0 0 4px">Reading IELTS</h2><p class="small" style="margin:0">Bacaan ditulis sendiri untuk latihan dengan format IELTS Academic, bukan soal resmi. Perkiraan band memakai tabel konversi umum, bukan nilai resmi.</p></div><button class="btn ghost" id="rtBack">Kembali ke menu soal</button></div>'
+  return '<div class="panel lshead"><div><h2 style="margin:0 0 4px">Reading IELTS</h2><p class="small" style="margin:0">Reading Test 1–2 ditulis sendiri untuk latihan. Tes Cambridge diambil dari buku resmi (Cambridge University Press &amp; Assessment). Perkiraan band memakai tabel konversi umum, bukan nilai resmi.</p></div><button class="btn ghost" id="rtBack">Kembali ke menu soal</button></div>'
    +'<section class="panel lspart">'+RTS.map(function(t){var r=rtRec(t.id);
      return '<div class="lsrow"><div class="lsrt"><b>'+esc(t.title)+'</b><span class="small">'+t.passages.map(function(p){return esc(p.t)}).join(' &middot; ')+'</span></div><span class="mono lssc">'+(r?r.best+'/40 &middot; band '+rtBand(r.best).toFixed(1):'Belum')+'</span><button class="btn'+(r?' ghost':'')+'" data-rtopen="'+t.id+'">'+(r?'Ulangi':'Mulai')+'</button></div>'}).join("")+'</section>';
 }
-function rtQ(g,it,v,chk){
+function rtQ(g,it,v,chk,ans){
+  if(it.t)return '<li class="rthd'+(it.t==="h"?" h":"")+'"><span class="lsn"></span><div>'+(it.t==="h"?'<b>'+esc(it.x)+'</b>':esc(it.x))+'</div></li>';
+  if(g.type==="two"){var sel=[ans[it.n],ans[it.n2]].filter(function(x){return x!==undefined&&x!==""}).map(Number),mk=chk?rtMarks(g,it,ans):0;
+    var b2='<div class="lsq-t">'+esc(it.q)+'</div><div class="lsopts">'+it.o.map(function(o,k){var on=sel.indexOf(k)>=0;
+      return '<label class="lsopt'+(chk&&it.a.indexOf(k)>=0?" right":"")+(chk&&on&&it.a.indexOf(k)<0?" wrong":"")+'"><input type="checkbox" value="'+k+'" data-rtt="'+it.n+'"'+(on?" checked":"")+(chk?" disabled":"")+'><span><b>'+"ABCDEFGH".charAt(k)+'</b> '+esc(o)+'</span></label>'}).join("")+'</div>';
+    if(chk)b2+='<div class="lsres '+(mk===2?"ok":"no")+'">'+(mk===2?icoOk():icoNo())+'<span>'+mk+'/2 benar. Jawaban: <b>'+it.a.map(function(a){return "ABCDEFGH".charAt(a)}).join(", ")+'</b></span></div>';
+    return '<li class="'+(chk?(mk===2?"ok":"no"):"")+'"><span class="lsn">'+it.n+'–'+it.n2+'</span><div>'+b2+'</div></li>'}
   var ok=chk&&rtOk(g,it,v),cls=chk?(ok?" ok":" no"):"",body;
   if(g.type==="gap")body='<div class="lsq-t">'+lsGap({q:it.q},it.n-1,v,chk,chk?(ok?" ok":" no"):"").replace(/id="lsA\d+" data-lsi="\d+"/,'id="rtA'+it.n+'" data-rti="'+it.n+'"')+'</div>';
   else if(g.type==="match")body='<div class="lsq-t">'+esc(it.q)+' <select class="rtsel" data-rti="'+it.n+'"'+(chk?" disabled":"")+' aria-label="Jawaban nomor '+it.n+'"><option value="">Pilih...</option>'+g.opts.map(function(o,k){return '<option value="'+k+'"'+(v!==undefined&&v!==""&&+v===k?" selected":"")+'>'+esc(o)+'</option>'}).join("")+'</select></div>';
@@ -7240,8 +7257,8 @@ function rtView(){
     return '<button data-rtp="'+i+'" aria-pressed="'+(i===state.rtp)+'">Bacaan '+(i+1)+' <span class="small">'+x.from+'-'+x.to+(chk?'':' &middot; '+filled+'/'+(x.to-x.from+1))+'</span></button>'}).join("")+'</div>';
   var paras=p.paras.map(function(pp){var tx=esc(pp[1]);tx=chk?tx.replace(/\[\[(\d+):([^\]]+)\]\]/g,function(_,n,s){return '<mark><sup>'+n+'</sup>'+s+'</mark>'}):tx.replace(/\[\[\d+:([^\]]+)\]\]/g,"$1");
     return '<p><b class="rtl">'+pp[0]+'</b>'+tx+'</p>'}).join("");
-  var qs=p.groups.map(function(g){return '<div class="rtg"><p class="lsinst">'+esc(g.inst)+'</p>'+(g.type==="match"&&g.opts.length>3&&!/^[A-F]$/.test(g.opts[0])?'<div class="rtbox">'+g.opts.map(function(o){return '<div>'+esc(o)+'</div>'}).join("")+'</div>':'')+'<ol class="lsq">'+g.items.map(function(it){return rtQ(g,it,ans[it.n],chk)}).join("")+'</ol></div>'}).join("");
-  var score=0;if(chk)t.passages.forEach(function(x){x.groups.forEach(function(g){g.items.forEach(function(it){if(rtOk(g,it,ans[it.n]))score++})})});
+  var qs=p.groups.map(function(g){return '<div class="rtg"><p class="lsinst">'+esc(g.inst)+'</p>'+(g.head?'<p class="rthead"><b>'+esc(g.head)+'</b></p>':'')+(g.img?'<figure class="camimg"><img src="'+esc(g.img)+'" alt="Gambar soal" loading="lazy"></figure>':'')+(g.type==="match"&&g.opts.length>3&&!/^[A-F]$/.test(g.opts[0])?'<div class="rtbox">'+g.opts.map(function(o){return '<div>'+esc(o)+'</div>'}).join("")+'</div>':'')+'<ol class="lsq">'+g.items.map(function(it){return rtQ(g,it,ans[it.n],chk,ans)}).join("")+'</ol></div>'}).join("");
+  var score=chk?rtScore(t,ans):0;
   var head='<div class="case-h"><div class="case-t">'+esc(t.title)+'</div><div class="row" style="gap:8px">'+(ex&&state.rtEnd&&!chk?'<span class="chip tm" id="rtTimer">'+fmtT(state.rtEnd-Date.now())+'</span>':'')+'<span class="chip mono">40 soal</span><button class="btn ghost" id="rtExit" style="padding:5px 12px;font-size:13px">Keluar</button></div></div>';
   var start=(!chk&&!state.rtEnd)?'<div class="lsbox" style="margin:12px 0"><div class="seg lsmode" role="group" aria-label="Mode"><button data-rtmode="latihan" aria-pressed="'+!ex+'">Latihan</button><button data-rtmode="ujian" aria-pressed="'+ex+'">Ujian 60 menit</button></div><p class="small" style="margin:0">'+(ex?'Timer 60 menit dimulai saat Anda menekan tombol di bawah. Jawaban diperiksa otomatis saat waktu habis. Tes asli tidak memberi waktu tambahan untuk menyalin jawaban.':'Tanpa batas waktu. Cocok untuk belajar strategi tiap jenis soal.')+'</p>'+(ex?'<button class="btn" id="rtStart" style="margin-top:10px">Mulai 60 menit</button>':'')+'</div>':'';
   var res=chk?'<div class="panel lsscore"><div class="ring" style="--p:'+Math.round(score/40*100)+'"><b>'+score+'/40</b></div><div><p style="margin:0 0 4px;font-weight:700">Perkiraan band Reading: '+rtBand(score).toFixed(1)+'</p><p class="small" style="margin:0">Memakai tabel konversi umum IELTS Academic, bukan nilai resmi. Bagian yang menjadi bukti jawaban disorot di teks. Jawaban yang salah tercatat di tab Kesalahan.</p><div class="row" style="margin-top:12px"><button class="btn" id="rtAgain">Kerjakan ulang</button><button class="btn ghost" data-rtv="list">Tes lain</button></div></div></div>':'';
@@ -7260,6 +7277,8 @@ function rtBind(){
   if($("rtStart"))$("rtStart").onclick=function(){state.rtEnd=Date.now()+3600000;render();rtTick()};
   document.querySelectorAll("[data-rti]").forEach(function(x){var f=function(){state.rtAns[state.rtv][+x.dataset.rti]=x.value};x.oninput=f;x.onchange=f});
   document.querySelectorAll("[data-rtr]").forEach(function(x){x.onchange=function(){state.rtAns[state.rtv][+x.dataset.rtr]=x.value}});
+  document.querySelectorAll("[data-rtt]").forEach(function(x){x.onchange=function(){var n=+x.dataset.rtt,bs=[].slice.call(document.querySelectorAll('[data-rtt="'+n+'"]')),on=bs.filter(function(b){return b.checked});
+    if(on.length>2){x.checked=false;on=on.filter(function(b){return b!==x})}var a=state.rtAns[state.rtv];a[n]=on[0]?on[0].value:"";a[n+1]=on[1]?on[1].value:""}});
   if($("rtCheckBtn"))$("rtCheckBtn").onclick=function(){var b=$("rtCheckBtn"),t=RTID[state.rtv],a=state.rtAns[t.id],e=0;for(var n=1;n<=t.total;n++)if(a[n]===undefined||a[n]==="")e++;
     if(e&&!b.dataset.armed){b.dataset.armed="1";b.textContent="Masih "+e+" kosong. Periksa saja?";return}
     rtCheck();render();window.scrollTo(0,0)};
