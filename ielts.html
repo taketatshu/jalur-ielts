@@ -529,7 +529,7 @@ details.more[open]{padding-bottom:14px}
 .lsbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s ease-out}
 .lsinst{font-weight:700;margin:18px 0 8px}
 .lsq{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.lsq>li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:12px 14px;border:2px solid var(--line);border-radius:8px;background:var(--surface)}
+.lsq>li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border:2px solid var(--line);border-radius:8px;background:var(--surface)}
 .lsq>li.ok{border-color:var(--good);background:var(--good-bg)}
 .lsq>li.no{border-color:var(--bad);background:var(--bad-bg)}
 .lsn{width:30px;height:30px;border-radius:50%;background:var(--on-bg);color:var(--on-ink);display:grid;place-items:center;font-family:var(--f-mono);font-weight:700;font-size:14px}
@@ -686,7 +686,7 @@ nav{background-image:none}
 .rtpass sup{font-family:var(--f-mono);font-size:10px;margin-right:2px}
 .rtg{margin-bottom:12px}
 .rtbox{border:2px dashed var(--edge);border-radius:8px;padding:10px 12px;margin:0 0 10px;display:grid;gap:4px;font-size:14px;background:var(--surface)}
-.rtrow{grid-template-columns:repeat(3,auto);justify-content:start}
+.rtrow{display:flex;flex-wrap:wrap;justify-content:flex-start}
 select.rtsel{width:auto;max-width:100%;display:inline-block;min-height:40px;margin:2px 4px;vertical-align:middle;font-size:14px}
 .lsmap{background:var(--surface);border:2px solid var(--edge);border-radius:10px;padding:8px;margin:0 0 12px}
 .lsmap svg{display:block;width:100%;max-width:560px;height:auto;margin:0 auto}
@@ -805,6 +805,8 @@ select.rtsel{width:auto;max-width:100%;display:inline-block;min-height:40px;marg
 .appsw{flex-basis:100%;display:flex;justify-content:flex-end;gap:8px;margin-bottom:-6px}
 .appsw a{font:600 13.5px var(--f-body);color:#F5F1E8;text-decoration:none;border:1.5px solid rgba(245,241,232,.4);background:rgba(9,18,31,.55);border-radius:999px;padding:5px 12px;min-height:32px;display:inline-flex;align-items:center}
 .appsw a:hover{border-color:#F4B400;color:#F4B400}
+.rtl:empty{display:none}
+@media (max-width:640px){.appsw{margin-bottom:8px;gap:6px}.appsw a{padding:5px 11px}}
 .chbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;margin-bottom:12px}
 .chbar .seg{margin-bottom:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -836,7 +838,7 @@ select.rtsel{width:auto;max-width:100%;display:inline-block;min-height:40px;marg
 .chflash .face{min-height:200px;align-items:stretch;text-align:left;justify-content:flex-start}
 /* gerak dikurangi: hormati preferensi sistem sepenuhnya */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-.pftop{display:inline-block;margin-left:10px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:600;vertical-align:middle;color:var(--muted)}.pftop[hidden]{display:none}
+.pftop{display:inline-block;margin-left:4px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:600;vertical-align:middle;color:var(--muted)}.pftop[hidden]{display:none}
 .pfl{list-style:none;margin:0 0 12px;padding:0}.pfl li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}.pfl li b{flex:1;min-width:120px}
 </style>
 
@@ -845,7 +847,7 @@ select.rtsel{width:auto;max-width:100%;display:inline-block;min-height:40px;marg
 <body>
 <header class="top"><div class="in">
   <div class="appsw" role="navigation" aria-label="Pindah aplikasi"><a href="./">Beranda</a><a href="jlpt/">JLPT N5</a><a href="speaking/">Speaking</a></div>
-  <div><h1>IELTS<span id="pfTop" class="pftop" hidden></span></h1><div class="sub">IELTS Academic, target band <span id="tgtTop">7</span> &middot; 5 Nov 2026 &ndash; 27 Jan 2027 &middot; dari B1-B2 menuju C1</div></div>
+  <div><h1>IELTS <span id="pfTop" class="pftop" hidden></span></h1><div class="sub">IELTS Academic, target band <span id="tgtTop">7</span> &middot; 5 Nov 2026 &ndash; 27 Jan 2027 &middot; dari B1-B2 menuju C1</div></div>
   <div class="wkbox"><div class="wkt"><span id="wkLbl">Minggu</span><b id="wkNum">--</b></div><div class="seg12" id="wkSeg" aria-hidden="true"></div><button type="button" class="sync" id="sync" aria-label="Status cadangan. Buka tab Sinkron">Belum dicadangkan</button></div>
 </div></header>
 <div class="wrap">
