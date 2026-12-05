@@ -444,6 +444,7 @@ details.more[open]{padding-bottom:14px}
 .wnbox textarea{min-height:96px;height:auto}
 .wnsc{display:flex;flex-direction:column;gap:2px;font-size:13px;font-weight:600}
 .wnsc input{width:76px;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px;color:inherit;font:inherit}
+.mkb{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}.mkb>div{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:2px}.mkb b{font-size:28px;line-height:1.1}.mklist{margin:10px 0 0}.mkwr{border-collapse:collapse;width:100%;font-size:14px;table-layout:fixed}.mkwr td:first-child{width:64px}.mkwr td{padding:5px 8px;border-top:1px solid var(--line);vertical-align:top}.mkpre{white-space:pre-wrap;font:inherit;font-size:13px;margin:8px 0 0}
 .wngrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:8px 0}
 .wngrid div{border:1px solid var(--line);border-radius:6px;padding:8px;text-align:center}
 .wngrid b{display:block;font-size:22px}
@@ -843,7 +844,7 @@ select.rtsel{width:auto;max-width:100%;display:inline-block;min-height:40px;marg
 </head>
 <body>
 <header class="top"><div class="in">
-  <div class="appsw" role="navigation" aria-label="Pindah aplikasi"><a href="./">Beranda</a><a href="jlpt/">JLPT N5</a></div>
+  <div class="appsw" role="navigation" aria-label="Pindah aplikasi"><a href="./">Beranda</a><a href="jlpt/">JLPT N5</a><a href="speaking/">Speaking</a></div>
   <div><h1>IELTS<span id="pfTop" class="pftop" hidden></span></h1><div class="sub">IELTS Academic, target band <span id="tgtTop">7</span> &middot; 5 Nov 2026 &ndash; 27 Jan 2027 &middot; dari B1-B2 menuju C1</div></div>
   <div class="wkbox"><div class="wkt"><span id="wkLbl">Minggu</span><b id="wkNum">--</b></div><div class="seg12" id="wkSeg" aria-hidden="true"></div><button type="button" class="sync" id="sync" aria-label="Status cadangan. Buka tab Sinkron">Belum dicadangkan</button></div>
 </div></header>
@@ -6514,6 +6515,7 @@ function formOf(G,it,orig){return G.l[orig]||(it.k==="grammar"?autoForm(it.o[ori
 function blankify(s,fill){return esc(s).replace(/_{3,}/g,fill?'<span class="fill">'+esc(fill)+'</span>':'<span class="blank"></span>')}
 
 function vSoal(){
+  if(state.mock)return mkView();
   if(state.sv)return svView();
   if(state.rtv)return rtView();
   if(state.lsv)return lsView();
@@ -6532,7 +6534,7 @@ function soalMenu(){
       +'<div class="acc"><span>Akurasi</span><b>'+pct(st.c,st.n)+'</b></div>'+(k==="reading"?'<label class="tmr"><input type="checkbox" id="tmChk"'+(state.timed?" checked":"")+'> Berwaktu 20 menit</label>':"")
       +'<button class="btn'+(k===nextKind()?'':' ghost')+'" data-start="'+k+'"'+(st.tot?"":" disabled")+'>'+(k===nextKind()?'Mulai sesi (disarankan hari ini)':'Mulai sesi')+'</button></div></div>';
   });
-  cards+=rtCard()+lsCard()+pkCard()+svCards();
+  cards+=mkCard()+rtCard()+lsCard()+pkCard()+svCards();
   if(b2.n<15)hint="Mulai dari level B2 atau Campur. Setelah akurasi B2 stabil di atas 80%, pindah ke C1.";
   else if(b2.c/b2.n>=0.8)hint="Akurasi level B2 Anda "+pct(b2.c,b2.n)+". Sudah siap mencoba level C1.";
   else hint="Akurasi level B2 Anda "+pct(b2.c,b2.n)+". Perkuat B2 dulu, lalu naik ke C1.";
@@ -6623,6 +6625,7 @@ function bindSoal(){
   wsBind();
   rtBind();
   w1Bind();
+  mkBind();
   document.querySelectorAll("[data-sv]").forEach(function(b){b.onclick=function(){svOpen(b.dataset.sv)}});
   if(document.getElementById("svBack"))document.getElementById("svBack").onclick=function(){stopTimer();T.left=0;state.sv=null;render();window.scrollTo(0,0)};
   var $=function(id){return document.getElementById(id)};
@@ -7285,6 +7288,168 @@ function rtBind(){
   if($("rtAgain"))$("rtAgain").onclick=function(){rtOpen(state.rtv);render();window.scrollTo(0,0)};
   if(state.rtv&&state.rtv!=="list"&&state.rtEnd&&!state.rtChk&&!RTT)rtTick();
 }
+/* ===== Tes lengkap: Listening -> Reading -> Writing dengan waktu resmi. Hasil di S.mock[id], terpisah dari latihan.
+   Waktu memakai jam dinding (deadline), jadi tetap berjalan walau halaman ditutup; saat habis, jawaban terkunci dan dinilai. ===== */
+var MKT=null,MKA={el:null,on:false},MKN={L:"Listening",R:"Reading",W:"Writing"},MKM={L:40,R:60,W:60};
+function mkAll(){S.mock=S.mock||{};return S.mock}
+function mkDef(id){return mockList().filter(function(x){return x.id===id})[0]||null}
+function mkParts(d){return CAMB.filter(function(x){return x.id.indexOf(d.L)===0}).sort(function(a,b){return a.part-b.part})}
+function mkTasks(d){return d.W.map(function(w){return PK.tulis.filter(function(x){return x.id===w})[0]||null})}
+function mkAvail(d){return mkParts(d).length===4&&!!RTID[d.R]&&mkTasks(d).every(Boolean)}
+function mkStage(M){for(var i=0;i<3;i++){var k="LRW".charAt(i);if(!M.sec[k].done)return k}return "hasil"}
+function mkStop(){clearInterval(MKT);MKT=null}
+function mkAudioStop(){if(MKA.el){try{MKA.el.pause()}catch(e){}}MKA.on=false}
+function mkNew(id){var M={id:id,start:Date.now(),sec:{L:{ans:{},played:0},R:{ans:{}},W:{t1:{txt:""},t2:{txt:""}}},sp:null,done:false};mkAll()[id]=M;return M}
+function mkBegin(M,k){M.sec[k].deadline=Date.now()+MKM[k]*60000;state.mkp=0;save()}
+function mkEmpty(v){return v===undefined||v===""||(Array.isArray(v)&&!v.length)}
+function mkLY(it,g,v){if(mkEmpty(v))return "(kosong)";if(it.two)return v.map(function(k){return CAMLET.charAt(+k)}).join(", ");if(it.o)return CAMLET.charAt(+v);if(it.s)return camLet(g).charAt(+v);return String(v)}
+function mkTF(g){return g.type==="tfng"?["TRUE","FALSE","NOT GIVEN"]:["YES","NO","NOT GIVEN"]}
+function mkRY(g,it,ans){
+  if(g.type==="two"){var s=[ans[it.n],ans[it.n2]].filter(function(x){return !mkEmpty(x)}).map(function(k){return "ABCDEFGH".charAt(+k)}).join(", ");return s||"(kosong)"}
+  var v=ans[it.n];if(mkEmpty(v))return "(kosong)";
+  if(g.type==="gap")return String(v);if(g.type==="match")return String(g.opts[+v]).split("  ")[0];if(g.type==="mc")return "ABCD".charAt(+v);return mkTF(g)[+v]}
+function mkRC(g,it){if(g.type==="two")return it.a.map(function(a){return "ABCDEFGH".charAt(a)}).join(" dan ")+" (urutan bebas)";if(g.type==="gap")return it.a[0];if(g.type==="match")return g.opts[it.a];if(g.type==="mc")return "ABCD".charAt(it.a)+" "+it.o[it.a];return mkTF(g)[it.a]}
+/* menutup satu bagian: skor dan daftar salah [nomor, jawaban Anda, jawaban benar, part/bacaan, jenis kesalahan] */
+function mkFinish(M,k){
+  var d=mkDef(M.id),s=M.sec[k],ans=s.ans||{},w=[];s.done=true;s.end=Math.min(Date.now(),s.deadline||Date.now());
+  if(k==="L"){mkAudioStop();var sc=0;
+    mkParts(d).forEach(function(set){camQs(set).forEach(function(x){var it=x.it,v=ans[camKey(it)],p=it.two?2:1,m=camScore(it,v);sc+=m;if(m>=p)return;
+      w.push([camNum(it),mkLY(it,x.g,v),camAnsText(it,x.g),set.part,it.o||it.s||it.two?"Terkecoh distraktor":mkEmpty(v)?"Kehabisan waktu":/\d/.test(it.a[0])?"Angka atau nama tidak tertangkap":"Salah ejaan atau hilang fokus",String(it.q).replace("___","...")])})});
+    s.score=sc;s.band=camBand(sc)}
+  else if(k==="R"){var t=RTID[d.R];
+    rtEach(t,function(g,it,p){var m=rtMarks(g,it,ans),full=g.type==="two"?2:1;if(m>=full)return;
+      w.push([g.type==="two"?it.n+"–"+it.n2:String(it.n),mkRY(g,it,ans),mkRC(g,it),t.passages.indexOf(p)+1,g.type==="tfng"||g.type==="ynng"?"True/False/Not Given":g.type==="match"&&/heading/i.test(g.inst)?"Matching headings":mkEmpty(ans[it.n])?"Kehabisan waktu":"Salah baca soal",String(it.q).replace("___","...")])});
+    s.score=rtScore(t,ans);s.band=rtBand(s.score)}
+  if(k!=="W")s.wrong=w;
+  mkStop();mkDoneCheck(M);save()}
+function mkDoneCheck(M){var W=M.sec.W;if(W.t1.sc&&W.t2.sc)W.band=mockWBand(W.t1.sc.ov,W.t2.sc.ov);M.done=!!(M.sec.L.done&&M.sec.R.done&&W.done&&typeof W.band==="number")}
+/* jika waktu bagian yang berjalan sudah lewat (misalnya halaman ditutup), kunci dan nilai dengan jawaban yang tersimpan */
+function mkExpire(M){var k=mkStage(M);if(k!=="hasil"&&M.sec[k].deadline&&Date.now()>=M.sec[k].deadline){mkFinish(M,k);return true}return false}
+function mkCard(){
+  var A=mkAll(),L=mockList().filter(mkAvail),fin=L.filter(function(d){return A[d.id]&&A[d.id].done}),
+    cur=L.filter(function(d){return A[d.id]&&!A[d.id].done})[0],nx=cur||L.filter(function(d){return !A[d.id]})[0],
+    best=fin.length?Math.max.apply(null,fin.map(function(d){var M=A[d.id];return mockOverall({L:M.sec.L.band,R:M.sec.R.band,W:M.sec.W.band,Sp:M.sp})})):0;
+  return '<div class="panel mode" style="--c:var(--accent)"><div class="bandt"></div><div class="bd"><h3>Tes lengkap</h3><p class="small" style="margin:0">Listening, Reading, dan Writing dari satu test Cambridge, berurutan dengan waktu resmi. Boleh berhenti di antara bagian. Hasilnya: band per bagian, band keseluruhan, dan daftar jawaban yang salah.</p>'
+   +(fin.length?'<div class="big"><b>'+best.toFixed(1)+'</b><span>band keseluruhan terbaik<br>'+fin.length+' dari '+L.length+' tes selesai</span></div>':'<div class="big"><b>'+L.length+'</b><span>tes lengkap Cambridge<br>sekitar 2 jam 40 menit per tes</span></div>')
+   +'<div class="row" style="margin-top:auto">'+(nx?'<button class="btn" data-mkopen="'+nx.id+'">'+(cur?(mkStage(A[cur.id])==="hasil"?'Nilai Writing: ':'Lanjutkan: '):'Mulai: ')+'C'+nx.book+' Test '+nx.test+'</button>':'')+'</div>'
+   +'<details class="more" style="margin-top:10px"><summary>Semua tes ('+mockList().length+')</summary><div class="mklist">'+mockList().map(function(d){var M=A[d.id],ok=mkAvail(d),st;
+     if(!ok)st='belum tersedia';else if(!M)st='belum';else if(M.done)st='selesai &middot; band '+mockOverall({L:M.sec.L.band,R:M.sec.R.band,W:M.sec.W.band,Sp:M.sp}).toFixed(1);
+     else{var k=mkStage(M);st=k==="hasil"?'Writing menunggu nilai':'sedang: '+["L","R","W"].filter(function(x){return M.sec[x].done}).map(function(x){return MKN[x]+' selesai'}).concat([MKN[k]+(M.sec[k].deadline?' berjalan':' berikutnya')]).join(', ')}
+     return '<div class="lsrow"><div class="lsrt"><b>Cambridge '+d.book+' &middot; Test '+d.test+'</b><span class="small">'+st+'</span></div><button class="btn'+(M?' ghost':'')+'" data-mkopen="'+d.id+'"'+(ok?'':' disabled')+'>'+(!M?'Mulai':M.done||mkStage(M)==="hasil"?'Lihat hasil':'Lanjutkan')+'</button></div>'}).join("")+'</div></details></div></div>';
+}
+function mkGroupL(g,ans){
+  return '<section class="camg"><p class="lsinst">'+esc(g.inst)+'</p>'
+    +(g.img?'<figure class="camimg"><img src="'+esc(g.img)+'" alt="'+esc(g.head||"Gambar soal")+'" loading="lazy"></figure>'
+     :g.opts?'<div class="rtbox">'+(g.head?'<div class="camh">'+esc(g.head)+'</div>':'')+g.opts.map(function(o,k){return '<div><b class="cl">'+camLet(g).charAt(k)+'</b>'+esc(o)+'</div>'}).join("")+'</div>'
+     :g.head?'<h3 class="camh">'+esc(g.head)+'</h3>':'')
+    +'<ol class="lsq">'+g.items.map(function(it){return camItem(it,g,ans,false)}).join("")+'</ol></section>'}
+function mkPlayLabel(L){return MKA.on?'Sedang diputar: Part '+(L.played+1):L.played>=4?'Audio sudah diputar':L.played?'Lanjutkan audio dari Part '+(L.played+1):'Putar audio (sekali, Part 1–4)'}
+function mkL(M,d){var L=M.sec.L,ans=L.ans;
+  return '<div class="lsbox"><div class="lsplayer"><button class="btn" id="mkPlay" type="button"'+(MKA.on||L.played>=4?" disabled":"")+'>'+mkPlayLabel(L)+'</button></div><p class="small" style="margin:8px 0 0">Keempat part diputar berurutan, sekali, tanpa jeda, seperti tes asli. Rekaman sudah memuat waktu membaca soal. Kalau halaman tertutup, audio dilanjutkan dari awal part yang terpotong.</p></div>'
+    +mkParts(d).map(function(set){return '<h2 class="lst" style="margin-top:22px">Part '+set.part+': '+esc(set.title)+'</h2>'+set.g.map(function(g){return mkGroupL(g,ans)}).join("")}).join("")}
+function mkR(M,d){var t=RTID[d.R],ans=M.sec.R.ans,pi=Math.min(2,state.mkp||0),p=t.passages[pi];
+  var tabs='<div class="seg rttabs" role="group" aria-label="Bacaan">'+t.passages.map(function(x,i){var f=0;for(var n=x.from;n<=x.to;n++)if(!mkEmpty(ans[n]))f++;
+    return '<button data-mkp="'+i+'" aria-pressed="'+(i===pi)+'">Bacaan '+(i+1)+' <span class="small">'+x.from+'-'+x.to+' &middot; '+f+'/'+(x.to-x.from+1)+'</span></button>'}).join("")+'</div>';
+  var paras=p.paras.map(function(pp){return '<p><b class="rtl">'+pp[0]+'</b>'+esc(pp[1]).replace(/\[\[\d+:([^\]]+)\]\]/g,"$1")+'</p>'}).join("");
+  var qs=p.groups.map(function(g){return '<div class="rtg"><p class="lsinst">'+esc(g.inst)+'</p>'+(g.head?'<p class="rthead"><b>'+esc(g.head)+'</b></p>':'')+(g.img?'<figure class="camimg"><img src="'+esc(g.img)+'" alt="Gambar soal" loading="lazy"></figure>':'')+(g.type==="match"&&g.opts.length>3&&!/^[A-F]$/.test(g.opts[0])?'<div class="rtbox">'+g.opts.map(function(o){return '<div>'+esc(o)+'</div>'}).join("")+'</div>':'')+'<ol class="lsq">'+g.items.map(function(it){return rtQ(g,it,ans[it.n],false,ans)}).join("")+'</ol></div>'}).join("");
+  return tabs+'<div class="rtgrid"><article class="rtpass"><h2>'+esc(p.t)+'</h2>'+paras+'</article><div class="rtqs">'+qs+(pi<2?'<div class="nextbar"><button class="btn ghost" data-mkp="'+(pi+1)+'">Bacaan '+(pi+2)+'</button></div>':'')+'</div></div>'}
+function mkW(M,d){var W=M.sec.W;
+  return mkTasks(d).map(function(t,i){var n=i+1,txt=W["t"+n].txt||"",min=n===1?150:250;
+    return '<section class="panel" style="margin-top:14px"><div class="small" style="margin-bottom:6px">Task '+n+' &middot; minimal '+min+' kata'+(n===1?' &middot; saran 20 menit':' &middot; saran 40 menit')+'</div><p style="margin:0 0 12px;font-weight:600">'+esc(t.soal)+' <b>Write at least '+min+' words.</b></p>'
+      +(t.img?'<figure class="camimg"><img src="'+esc(t.img)+'" alt="Grafik soal Task 1" loading="lazy"></figure>':'')
+      +'<textarea data-mkw="'+n+'" spellcheck="false" aria-label="Jawaban Task '+n+'" placeholder="Tulis jawaban Task '+n+' di sini...">'+esc(txt)+'</textarea><div class="mono small" id="mkWc'+n+'">'+wCount(txt)+' / '+min+' kata</div></section>'}).join("")}
+function mkScTxt(sc,task){return (task===1?"TA ":"TR ")+sc.tr+" &middot; CC "+sc.cc+" &middot; LR "+sc.lr+" &middot; GRA "+sc.gra+" &middot; <b>Overall "+sc.ov+"</b>"}
+function mkWrong(list,lab){if(!list.length)return '<p class="small">Semua benar.</p>';var by={};list.forEach(function(w){(by[w[3]]=by[w[3]]||[]).push(w)});
+  return Object.keys(by).map(function(p){return '<h4 style="margin:12px 0 4px">'+lab+' '+p+' <span class="small">('+by[p].length+' salah)</span></h4><table class="mkwr"><tbody>'+by[p].map(function(w){return '<tr><td class="mono">'+esc(w[0])+'</td><td>Anda: <b>'+esc(w[1])+'</b></td><td>Benar: <b>'+esc(w[2])+'</b></td></tr>'}).join("")+'</tbody></table>'}).join("")}
+function mkResult(M,d){
+  var L=M.sec.L,R=M.sec.R,W=M.sec.W,wb=typeof W.band==="number",ov=mockOverall({L:L.band,R:R.band,W:wb?W.band:undefined,Sp:M.sp});
+  var box=function(k,main,sub){return '<div><span class="small">'+k+'</span><b>'+main+'</b><span class="small">'+sub+'</span></div>'};
+  var sp='<label class="small">Speaking (perkiraan sendiri) <select id="mkSp" class="rtsel"><option value="">tidak diisi</option>'+[4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9].map(function(b){return '<option value="'+b+'"'+(M.sp===b?' selected':'')+'>'+b.toFixed(1)+'</option>'}).join("")+'</select></label>';
+  var bands='<div class="mkb">'+box("Listening",L.band.toFixed(1),L.score+"/40")+box("Reading",R.band.toFixed(1),R.score+"/40")+box("Writing",wb?W.band.toFixed(1):"–",wb?"(T1 + 2 × T2) / 3":"menunggu nilai")
+    +box("Keseluruhan",ov===null?"–":ov.toFixed(1),ov===null?"Writing menunggu nilai":typeof M.sp==="number"?"termasuk Speaking perkiraan sendiri":"dari L, R, W")+'</div>';
+  var wt=mkTasks(d).map(function(t,i){var n=i+1,x=W["t"+n];
+    return '<div class="panel" style="margin-top:10px"><h4 style="margin:0 0 6px">Task '+n+' <span class="small">'+wCount(x.txt||"")+' kata</span></h4>'
+      +(x.sc?'<p style="margin:0">'+mkScTxt(x.sc,n)+'</p><details class="more" style="margin-top:8px"><summary>Jawaban Claude dan esai Anda</summary><pre class="mkpre">'+esc(x.raw||"")+'</pre><pre class="mkpre">'+esc(x.txt||"")+'</pre></details>'
+       :'<p class="small" style="margin:0 0 8px">Tekan Salin prompt, tempel di Claude, lalu tempel jawabannya di sini.</p><div class="row"><button class="btn ghost" data-mkcp="'+n+'" type="button">Salin prompt</button><a class="btn ghost" href="https://claude.ai/new" target="_blank" rel="noopener">Buka Claude</a></div><textarea data-mkpaste="'+n+'" rows="3" style="margin-top:8px" placeholder="Tempel jawaban Claude (baris NILAI: ...)"></textarea><p class="small" id="mkPm'+n+'" role="status" style="margin:6px 0 0"></p>')+'</div>'}).join("");
+  return '<div class="panel"><h2 style="margin:0 0 10px">Hasil tes lengkap</h2>'+bands+'<div style="margin-top:10px">'+sp+'</div>'
+    +(ov===null?'<p class="small" style="margin:10px 0 0"><b>Writing menunggu nilai.</b> Band keseluruhan keluar setelah kedua esai dinilai di bawah.</p>':'')
+    +'<p class="small" style="margin:10px 0 0">Band Listening dan Reading memakai tabel konversi umum; Writing perkiraan AI. Bukan nilai resmi.</p></div>'
+    +'<h3 style="margin:22px 0 4px">Writing</h3>'+wt
+    +'<h3 style="margin:22px 0 4px">Listening yang salah</h3>'+mkWrong(L.wrong||[],"Part")
+    +'<h3 style="margin:22px 0 4px">Reading yang salah</h3>'+mkWrong(R.wrong||[],"Bacaan")
+    +'<div class="row" style="margin-top:16px"><button class="btn" id="mkLog"'+(M.logged?' disabled':'')+'>'+(M.logged?'Sudah dimasukkan ke tab Kesalahan':'Masukkan kesalahan ke tab Kesalahan')+'</button><button class="btn ghost" id="mkBack">Kembali ke menu soal</button></div>';
+}
+function mkView(){
+  var id=state.mock,d=mkDef(id),M=mkAll()[id];if(!d){state.mock=null;return soalMenu()}
+  var title='Tes lengkap &middot; Cambridge '+d.book+' &middot; Test '+d.test,k=M?(mkExpire(M),mkStage(M)):"L",s=M&&k!=="hasil"?M.sec[k]:null,run=s&&s.deadline;
+  var head='<div class="case-h"><div class="case-t">'+title+'</div><div class="row" style="gap:8px">'+(run?'<span class="chip tm" id="mkTimer">'+fmtT(s.deadline-Date.now())+'</span><span class="chip">'+MKN[k]+'</span>':'')+'<button class="btn ghost" id="mkExit" style="padding:5px 12px;font-size:13px">Keluar</button></div></div>';
+  var body;
+  if(k==="hasil")body=mkResult(M,d);
+  else if(!run){var done=M?["L","R","W"].filter(function(x){return M.sec[x].done}):[];
+    body='<div class="panel"><p class="lbl" style="margin:0 0 6px">'+(done.length?done.map(function(x){return MKN[x]+' selesai'}).join(' &middot; '):'Listening, Reading, Writing')+'</p><h2 style="margin:0 0 8px">Bagian berikutnya: '+MKN[k]+' ('+MKM[k]+' menit)</h2>'
+     +'<p class="small" style="margin:0 0 12px">'+(k==="L"?'Audio empat part diputar sekali (sekitar 30 menit) lalu ada waktu memeriksa jawaban. ':k==="R"?'Tiga bacaan, 40 soal. ':'Task 1 dan Task 2 dalam 60 menit bersama; saran 20 menit untuk Task 1. ')+'Waktu tidak bisa dijeda dan tetap berjalan walau halaman ditutup. Saat waktu habis, jawaban terkunci dan dinilai.</p>'
+     +'<button class="btn" id="mkGo">Mulai '+MKN[k]+'</button></div>'}
+  else body=(k==="L"?mkL(M,d):k==="R"?mkR(M,d):mkW(M,d))+'<div class="nextbar"><button class="btn" id="mkEnd">Selesai '+MKN[k]+'</button><span class="small">Setelah selesai, jawaban tidak bisa diubah.</span></div>';
+  return '<div class="case lscase">'+head+body+'</div>';
+}
+function mkAns(k){var M=mkAll()[state.mock];return M.sec[k].ans}
+function mkBind(){
+  var $=function(id){return document.getElementById(id)};
+  document.querySelectorAll("[data-mkopen]").forEach(function(b){b.onclick=function(){state.mock=b.dataset.mkopen;state.mkp=0;render();window.scrollTo(0,0)}});
+  if(!state.mock){mkStop();return}
+  var M=mkAll()[state.mock],k=M?mkStage(M):"L";
+  var out=function(){mkStop();mkAudioStop();state.mock=null;render();window.scrollTo(0,0)};
+  if($("mkExit"))$("mkExit").onclick=out;if($("mkBack"))$("mkBack").onclick=out;
+  if($("mkGo"))$("mkGo").onclick=function(){if(!M)M=mkNew(state.mock);mkBegin(M,mkStage(M));render();window.scrollTo(0,0)};
+  if($("mkEnd"))$("mkEnd").onclick=function(){var b=$("mkEnd");if(!b.dataset.armed){b.dataset.armed="1";b.textContent="Yakin selesai? Tekan sekali lagi";return}mkFinish(M,k);render();window.scrollTo(0,0)};
+  if(!M)return;
+  /* Listening: jawaban langsung disimpan ke S.mock */
+  var LA=function(key,v){mkAns("L")[key]=v;save()};
+  document.querySelectorAll("[data-cami]").forEach(function(x){x.oninput=function(){LA(x.dataset.cami,x.value)}});
+  document.querySelectorAll("[data-cams]").forEach(function(x){x.onchange=function(){LA(x.dataset.cams,x.value)}});
+  document.querySelectorAll("[data-camr]").forEach(function(x){x.onchange=function(){LA(x.dataset.camr,x.value)}});
+  document.querySelectorAll("[data-camtwo]").forEach(function(x){x.onchange=function(){var key=x.dataset.camtwo,on=[].slice.call(document.querySelectorAll('[data-camtwo="'+key+'"]:checked'));
+    if(on.length>2){x.checked=false;on=on.filter(function(y){return y!==x})}LA(key,on.map(function(y){return +y.value}))}});
+  if($("mkPlay"))$("mkPlay").onclick=function(){var L=M.sec.L,parts=mkParts(mkDef(M.id)),b=this;if(MKA.on||L.played>=4)return;
+    MKA.el=MKA.el||new Audio();var a=MKA.el;
+    var play=function(){a.src=parts[L.played].audio;MKA.on=true;b.disabled=true;b.textContent=mkPlayLabel(L);var p=a.play();if(p&&p.catch)p.catch(function(){MKA.on=false;b.disabled=false;b.textContent=mkPlayLabel(L)})};
+    a.onended=function(){L.played++;save();MKA.on=false;var bb=$("mkPlay");if(L.played<4&&mkAll()[state.mock]===M&&!L.done){if(bb)b=bb;play()}else if(bb){bb.disabled=true;bb.textContent=mkPlayLabel(L)}};
+    play()};
+  /* Reading */
+  var RA=function(){return mkAns("R")};
+  document.querySelectorAll("[data-rti]").forEach(function(x){var f=function(){RA()[+x.dataset.rti]=x.value;save()};x.oninput=f;x.onchange=f});
+  document.querySelectorAll("[data-rtr]").forEach(function(x){x.onchange=function(){RA()[+x.dataset.rtr]=x.value;save()}});
+  document.querySelectorAll("[data-rtt]").forEach(function(x){x.onchange=function(){var n=+x.dataset.rtt,on=[].slice.call(document.querySelectorAll('[data-rtt="'+n+'"]')).filter(function(b){return b.checked});
+    if(on.length>2){x.checked=false;on=on.filter(function(b){return b!==x})}var a=RA();a[n]=on[0]?on[0].value:"";a[n+1]=on[1]?on[1].value:"";save()}});
+  document.querySelectorAll("[data-mkp]").forEach(function(b){b.onclick=function(){state.mkp=+b.dataset.mkp;render();var g=document.querySelector(".rttabs");if(g&&g.scrollIntoView)g.scrollIntoView({block:"start"})}});
+  /* Writing */
+  document.querySelectorAll("[data-mkw]").forEach(function(x){x.oninput=function(){var n=x.dataset.mkw;M.sec.W["t"+n].txt=x.value;save();var e=$("mkWc"+n);if(e)e.textContent=wCount(x.value)+" / "+(n==="1"?150:250)+" kata"}});
+  /* Hasil: nilai Writing dari Claude, Speaking sendiri, kirim kesalahan */
+  var d=mkDef(M.id),tasks=mkTasks(d);
+  document.querySelectorAll("[data-mkcp]").forEach(function(b){b.onclick=function(){var n=+b.dataset.mkcp,t=tasks[n-1],p=wnPrompt(n,t.soal,M.sec.W["t"+n].txt||""),m=$("mkPm"+n);
+    var ok=function(){m.textContent="Prompt tersalin. Tempel di Claude, lalu tempel jawabannya di kotak ini."},no=function(){var ta=document.querySelector('[data-mkpaste="'+n+'"]');m.textContent="Gagal menyalin otomatis. Prompt ada di kotak; salin manual, lalu ganti isinya dengan jawaban Claude.";ta.value=p;ta.select()};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(p).then(ok,no);else no()}});
+  document.querySelectorAll("[data-mkpaste]").forEach(function(x){x.oninput=function(){var n=+x.dataset.mkpaste,p=wnParse(x.value),m=$("mkPm"+n);
+    if(!p){m.textContent=x.value.trim()?"Baris NILAI belum terbaca. Pastikan jawaban Claude memuat baris NILAI: ...":"";return}
+    var W=M.sec.W,t=tasks[n-1],txt=W["t"+n].txt||"";W["t"+n].sc=p;W["t"+n].raw=x.value;
+    S.wn=S.wn||[];S.wn.push({d:today(),task:n,src:"mock "+M.id,soal:String(t.soal).slice(0,300),wc:wnCount(txt),txt:txt,tr:p.tr,cc:p.cc,lr:p.lr,gra:p.gra,ov:p.ov});
+    mkDoneCheck(M);save();var y=window.scrollY;render();window.scrollTo(0,y)}});
+  if($("mkSp"))$("mkSp").onchange=function(){var v=this.value;M.sp=v===""?null:+v;save();render()};
+  if($("mkLog"))$("mkLog").onclick=function(){if(M.logged)return;var tag="Tes lengkap C"+d.book+" T"+d.test;
+    (M.sec.L.wrong||[]).forEach(function(w){S.errors.push({d:today(),s:"Listening",t:w[4],n:tag+" Q"+w[0]+": "+w[5]})});
+    (M.sec.R.wrong||[]).forEach(function(w){S.errors.push({d:today(),s:"Reading",t:w[4],n:tag+" Q"+w[0]+": "+w[5]})});
+    if(S.errors.length>100)S.errors.splice(0,S.errors.length-100);M.logged=true;save();render()};
+  /* penghitung waktu */
+  mkStop();var s=k!=="hasil"?M.sec[k]:null;
+  if(s&&s.deadline&&!s.done)MKT=setInterval(function(){var left=mockLeft(s.deadline,Date.now()),e=$("mkTimer");
+    if(left<=0||state.mock!==M.id||state.tab!=="soal"){if(left<=0&&!s.done){mkFinish(M,k);if(state.mock===M.id&&state.tab==="soal")render()}mkStop();return}
+    if(e){e.textContent=fmtT(left*1000);e.className="chip tm"+(left<300?" low":"")}},1000);
+}
+/* hanya untuk uji browser (tools/cek/tes-lengkap-browser.js): isi kunci jawaban bagian yang berjalan; only = indeks bacaan Reading */
+window.mkTest={S:function(){return S},overall:mockOverall,render:function(){render()},kunci:function(k,only){var M=mkAll()[state.mock],d=mkDef(M.id),a=M.sec[k].ans;
+  if(k==="L")mkParts(d).forEach(function(set){camQs(set).forEach(function(x){var it=x.it;a[camKey(it)]=it.two?[it.a[1],it.a[0]]:it.o||it.s?String(it.a):it.a[0]})});
+  else{var t=RTID[d.R];rtEach(t,function(g,it,p){if(only!==undefined&&t.passages.indexOf(p)!==only)return;if(g.type==="two"){a[it.n]=String(it.a[1]);a[it.n2]=String(it.a[0])}else a[it.n]=g.type==="gap"?it.a[0]:String(it.a)})}
+  save();render()}};
 /* ===== Writing Task 1: grafik, tabel, proses, dan peta ===== */
 var W1=[];try{W1=JSON.parse(document.getElementById("w1data").textContent)}catch(e){}
 var D1={};try{D1=JSON.parse(localStorage.getItem(LS+"-draft1")||"{}")}catch(e){}
@@ -7462,6 +7627,11 @@ function vcReveal(it,L){
 /* ===== Pencatatan latihan Writing dan Speaking ke konsistensi harian ===== */
 function wsLog(kind,info){var dd=day();dd[kind]=(dd[kind]||0)+1;S.wl=S.wl||[];S.wl.push(Object.assign({d:today(),k:kind},info));if(S.wl.length>80)S.wl.splice(0,S.wl.length-80);save()}
 function wsToday(kind){var t=today();return (S.wl||[]).filter(function(x){return x.d===t&&x.k===kind})}
+function ieltsRound(x){x=Math.round(x*1000)/1000;var f=Math.floor(x),r=x-f;return r<.25?f:r<.75?f+.5:f+1}
+function mockWBand(t1,t2){return Math.round((t1+2*t2)/3*2)/2}
+function mockOverall(b){var a=[b.L,b.R,b.W];if(a.some(function(v){return typeof v!=="number"}))return null;if(typeof b.Sp==="number")a.push(b.Sp);return ieltsRound(a.reduce(function(s,v){return s+v},0)/a.length)}
+function mockLeft(deadline,now){return Math.max(0,Math.ceil((deadline-now)/1000))}
+function mockList(){var o=[];[20,18].forEach(function(b){for(var t=1;t<=4;t++)o.push({id:"m"+b+"-"+t,book:b,test:t,L:"c"+b+"-"+t+"-",R:"c"+b+"r-"+t,W:["w"+b+"-"+t+"-1","w"+b+"-"+t+"-2"]})});return o}
 function wnStop(){return " that this with from have they their there which will would more also than these those been were when what because such other into most very only about should could while them then your some many much does just like even each both being over after before where here make made using used take same well every because however although therefore moreover furthermore "}
 function wnCount(txt){txt=(txt||"").trim();return txt?txt.split(/\s+/).length:0}
 function wnParse(text){
@@ -7622,7 +7792,7 @@ function render(){
   document.body.classList.toggle("insess",state.tab==="soal"&&((state.lsv&&state.lsv!=="list")||(state.rtv&&state.rtv!=="list")||(!state.lsv&&!state.rtv&&!!qs&&!qs.done)));
   bind();
 }
-function go(t){var ch=state.tab!==t;if(ch){stopTimer();T.left=0;lsStop();rtStop();if(t!=="soal")state.sv=null}state.tab=t;if(t==="kata")session=null;render();if(ch)window.scrollTo(0,0)}
+function go(t){var ch=state.tab!==t;if(ch){stopTimer();T.left=0;lsStop();rtStop();mkStop();mkAudioStop();if(t!=="soal")state.sv=null}state.tab=t;if(t==="kata")session=null;render();if(ch)window.scrollTo(0,0)}
 
 function bind(){
   var $=function(id){return document.getElementById(id)};
