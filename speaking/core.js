@@ -130,8 +130,18 @@
     return { teks: teks, kosong: kosong };
   };
 
+  K.hitungKata = function (s) { return String(s == null ? "" : s).trim().split(/\s+/).filter(Boolean).length; };
+
+  K.BAGIAN = [["metode", "METODE"], ["hasil", "HASIL"], ["bahas", "PEMBAHASAN"]];
+  K.gabungBagian = function (b) {
+    if (typeof b === "string") return b.trim();
+    if (!b) return "";
+    return K.BAGIAN.filter(function (x) { return String(b[x[0]] || "").trim(); })
+      .map(function (x) { return x[1] + ":\n" + String(b[x[0]]).trim(); }).join("\n\n");
+  };
+
   K.spkCek = function (penjelasan) {
-    var n = String(penjelasan || "").trim().split(/\s+/).filter(Boolean).length;
+    var n = K.hitungKata(penjelasan);
     return n < 60 ? ["Penjelasan baru " + n + " kata. Kurang dari 60 kata biasanya terlalu ringkas untuk dinilai kedalamannya."] : [];
   };
 

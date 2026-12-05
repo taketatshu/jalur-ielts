@@ -22,7 +22,13 @@
 
   /* ---- keadaan layar ---- */
   var ui = { tab: "latih", step: "pilih", q: "", src: "auto", hasil: null, cari: false, tempel: false, pesan: "", timer: null };
-  var dr = function () { if (!S.draft) S.draft = { paper: null, bagian: "", form: { temuan: [{}, {}, {}] }, menit: 5, penjelasan: "", balas: "" }; return S.draft; };
+  var dr = function () {
+    if (!S.draft) S.draft = { paper: null, bagian: {}, form: { temuan: [{}, {}, {}] }, menit: 5, penjelasan: "", balas: "" };
+    var d = S.draft;
+    if (typeof d.bagian === "string") d.bagian = { metode: "", hasil: d.bagian, bahas: "" }; // draf versi lama: satu kolom
+    if (!d.bagian || typeof d.bagian !== "object") d.bagian = {};
+    return d;
+  };
   if (S.draft && S.draft.paper) ui.step = "baca";
 
   /* ---- pembantu DOM (teks selalu lewat textContent) ---- */
@@ -77,14 +83,17 @@
 
   function kartuPaper(p, tombol) {
     return h("div", { class: "paper" },
-      h("div", { class: "row" }, h("span", { class: "chip" }, p.source === "tempel" ? "tempel sendiri" : p.source), p.year ? h("span", { class: "chip" }, p.year) : null, p.license ? h("span", { class: "chip okc" }, p.license) : null, p.topik ? h("span", { class: "chip" }, p.topik) : null),
+      h("div", { class: "row" }, h("span", { class: "chip" }, p.source === "tempel" ? "tempel sendiri" : p.source), p.year ? h("span", { class: "chip" }, p.year) : null, p.license ? h("span", { class: "chip okc" }, p.license) : null, p.topik ? h("span", { class: "chip" }, p.topik) : null, p.bagian ? h("span", { class: "chip okc" }, "isi paper tersedia") : null),
       h("h4", {}, p.title),
       h("p", { class: "abs" }, p.abstract.length > 260 ? p.abstract.slice(0, 260) + "…" : p.abstract),
       h("button", { class: "btn alt", onclick: tombol }, "Pilih paper ini"));
   }
   function pilihPaper(p) {
     var d = dr(); d.paper = { id: p.id, source: p.source || "openalex", title: p.title, year: p.year || null, abstract: p.abstract, url: p.url || "", license: p.license || "" };
-    d.bagian = ""; save(); ke("baca");
+    var b = p.bagian || {};
+    d.bagian = { metode: b.metode || "", hasil: b.hasil || "", bahas: b.bahas || "" };
+    d.bagianDari = p.bagian ? "paper" : "";
+    save(); ke("baca");
   }
 
   function sPilih() {
@@ -95,7 +104,7 @@
     var kari = [
       h("div", { class: "card" },
         h("h2", {}, "Pilih paper"),
-        h("p", { class: "lead" }, "Cari paper akses terbuka, pilih dari daftar awal, atau tempel sendiri. Situs hanya menampilkan abstrak; teks lengkap dibuka di penerbitnya."),
+        h("p", { class: "lead" }, "Cari paper akses terbuka, pilih dari daftar awal, atau tempel sendiri. Hasil pencarian hanya berisi abstrak; isi lengkapnya dibuka di penerbit lalu ditempel. Paper berlabel “isi paper tersedia” di daftar awal sudah dilengkapi kutipan Metode, Hasil, dan Pembahasan."),
         h("form", { onsubmit: function (e) { e.preventDefault(); cariSekarang(); } }, inp, h("div", { class: "row", style: "margin-top:10px" }, seg, h("button", { class: "btn", type: "submit", disabled: ui.cari }, ui.cari ? "Mencari…" : "Cari")))
       )
     ];
@@ -113,7 +122,7 @@
     kari.push(h("div", { class: "card" }, h("h3", {}, "Tempel sendiri"),
       ui.tempel ? tempelForm() : h("div", {}, h("p", { class: "lead" }, "Untuk paper dari mana saja, termasuk arXiv atau paper berbayar yang sudah Anda punya."), h("button", { class: "btn alt", style: "margin-top:10px", onclick: function () { ui.tempel = true; render(); } }, "Tempel judul dan abstrak"))));
     var dc = h("div", { class: "card" }, h("h3", {}, "Daftar awal (akses terbuka, CC-BY)"));
-    D.STARTER.forEach(function (p) { add(dc, kartuPaper(p, function () { pilihPaper({ id: p.id, source: "openalex", title: p.title, year: p.year, abstract: p.abstract, url: p.url, license: p.license }); })); });
+    D.STARTER.forEach(function (p) { add(dc, kartuPaper(p, function () { pilihPaper({ id: p.id, source: "openalex", title: p.title, year: p.year, abstract: p.abstract, url: p.url, license: p.license, bagian: p.bagian }); })); });
     kari.push(dc);
     return kari;
   }
@@ -138,15 +147,29 @@
   function sBaca() {
     var d = dr(), p = d.paper;
     if (!p) { ui.step = "pilih"; return sPilih(); }
-    var bag = h("textarea", { rows: 6, "aria-label": "Bagian tambahan dari paper", placeholder: "Opsional: tempel bagian Metode, Hasil, atau Pembahasan yang ingin Anda latih.", oninput: function (e) { d.bagian = e.target.value; save(); } });
-    bag.value = d.bagian || "";
+    var BAG = [
+      ["metode", "Metode", "Data apa, dari mana, berapa banyak, dan dianalisis dengan cara apa.", 4],
+      ["hasil", "Hasil", "Angka, tabel, perbandingan, dan temuan utama. Bagian ini sumber detail terpenting.", 7],
+      ["bahas", "Pembahasan", "Apa arti temuannya, contoh kasus, keterbatasan, dan saran penulis.", 6]
+    ];
+    var kolom = BAG.map(function (b) {
+      var n = h("span", { class: "small" });
+      var setN = function () { var k = SPK.hitungKata(d.bagian[b[0]]); n.textContent = k ? k + " kata" : ""; };
+      var ta = h("textarea", { rows: b[3], "aria-label": b[1], placeholder: b[2], oninput: function (e) { d.bagian[b[0]] = e.target.value; save(); setN(); } });
+      ta.value = d.bagian[b[0]] || ""; setN();
+      return h("label", { class: "f" }, b[1] + " ", h("small", {}, "(opsional)"), ta, n);
+    });
+    var total = SPK.hitungKata(SPK.gabungBagian(d.bagian));
     return h("div", { class: "card" },
       h("h2", {}, p.title),
       h("div", { class: "row" }, h("span", { class: "chip" }, p.source === "tempel" ? "tempel sendiri" : p.source), p.year ? h("span", { class: "chip" }, p.year) : null, p.license ? h("span", { class: "chip okc" }, p.license) : null),
       amanUrl(p.url) ? h("a", { class: "btn alt", href: p.url, target: "_blank", rel: "noopener noreferrer" }, "Buka paper lengkap (tab baru)") : null,
       h("p", {}, p.abstract),
-      h("p", { class: "small" }, "Abstrak sudah ringkasan. Untuk detail yang menarik, buka paper lengkapnya, lalu tempel bagian Hasil atau Pembahasan di bawah supaya penilaian bisa menguji kedalaman Anda."),
-      h("label", { class: "f" }, "Bagian tambahan ", h("small", {}, "(opsional)"), bag),
+      h("h3", { style: "margin-top:18px" }, "Isi paper untuk latihan detail"),
+      d.bagianDari === "paper" && total
+        ? h("div", { class: "ok" }, "Kutipan bagian paper ini sudah disiapkan di bawah (lisensi CC-BY, sumber: tautan di atas). Anda boleh menambah atau menggantinya.")
+        : h("p", { class: "small" }, "Abstrak sudah ringkasan, jadi detail yang menarik ada di isi paper. Klik Buka paper lengkap, salin bagian yang Anda perlukan, lalu tempel di kolom yang sesuai. Isi ini ikut dikirim ke Claude sehingga penilaian bisa menguji kedalaman penjelasan Anda."),
+      kolom,
       h("div", { class: "row", style: "margin-top:14px" }, h("button", { class: "btn", onclick: function () { ke("susun"); } }, "Lanjut: susun kerangka"), h("button", { class: "lnk", onclick: function () { ke("pilih"); } }, "Ganti paper")));
   }
 
@@ -165,6 +188,9 @@
     var d = dr(); if (!d.paper) { ui.step = "pilih"; return sPilih(); }
     if (!d.form.temuan) d.form.temuan = [{}, {}, {}];
     var c = h("div", { class: "card" }, h("h2", {}, "Susun kerangka bicara"), h("p", { class: "lead" }, "Isi dengan kata-kata Anda sendiri. Hasilnya kerangka, bukan naskah untuk dibaca."));
+    var isiPaper = SPK.gabungBagian(d.bagian);
+    add(c, h("details", { open: !!isiPaper }, h("summary", { class: "small" }, isiPaper ? "Lihat isi paper (abstrak dan bagian yang ditempel)" : "Lihat abstrak"),
+      h("pre", { class: "k" }, "ABSTRAK:\n" + d.paper.abstract + (isiPaper ? "\n\n" + isiPaper : ""))));
     add(c, fld("Inti dalam satu kalimat", "inti", d)); add(c, fld("Masalah yang dibahas", "masalah", d)); add(c, fld("Tujuan paper", "tujuan", d)); add(c, fld("Metode singkat", "metode", d));
     [0, 1, 2].forEach(function (i) {
       var t = d.form.temuan[i] = d.form.temuan[i] || {};
@@ -219,7 +245,7 @@
     var hs = h("div", { id: "hsl" });
     function perbarui() {
       var w = SPK.spkCek(d.penjelasan); wrn.textContent = w.join(" "); wrn.style.display = w.length ? "" : "none";
-      pr.value = SPK.spkPrompt(d.paper, d.bagian, ker, d.penjelasan || "");
+      pr.value = SPK.spkPrompt(d.paper, SPK.gabungBagian(d.bagian), ker, d.penjelasan || "");
       hs.textContent = "";
       if (d.balas && d.balas.trim()) {
         var n = SPK.spkParse(d.balas);
@@ -246,7 +272,7 @@
   }
   function simpan(d) {
     var nilai = SPK.spkParse(d.balas || "") || (d.balas && d.balas.trim() ? d.manual : null);
-    S.sesi.push({ id: "s" + Date.now(), tgl: today(), paper: d.paper, bagian: d.bagian || "", kerangka: SPK.buatKerangka(d.form, d.menit).teks, penjelasan: d.penjelasan || "", nilai: nilai || null });
+    S.sesi.push({ id: "s" + Date.now(), tgl: today(), paper: d.paper, bagian: SPK.gabungBagian(d.bagian), kerangka: SPK.buatKerangka(d.form, d.menit).teks, penjelasan: d.penjelasan || "", nilai: nilai || null });
     S.daily[today()] = { done: true };
     S.draft = null; save();
     ui.step = "pilih"; ui.hasil = null; ui.tab = "maju";
