@@ -9,7 +9,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1A2B'/%3E%3Cpath d='M9 22 16 9l7 13' fill='none' stroke='%23F4B400' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&family=Klee+One:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Klee+One:wght@600&display=swap">
 <style>
 :root{
   --bg:#F5F1E8; --surface:#FBF9F4; --ink:#0E1A2B; --muted:#4B5566; --line:#DCD4C3; --edge:#0E1A2B;
@@ -70,11 +70,12 @@ main{padding:28px max(20px,env(safe-area-inset-left,0px)) 56px;flex:1}
 @media (max-width:520px){.cont{padding:18px}.cont .go{flex:1 1 100%;min-width:0}}
 @media (prefers-reduced-motion:reduce){.cont{transition:none}.cont:hover{transform:none}}
 </style>
+<link rel="stylesheet" href="tema-kertas.css">
 </head>
 <body>
 <header class="top"><div class="in"><h1>Jalur Belajar</h1><p>Mau belajar apa hari ini?</p></div></header>
 <main>
-  <a class="cont" id="cont" href="ielts.html"><div><span class="k" id="cK">LANJUTKAN</span><h2 id="cH">IELTS</h2><p id="cP"></p></div><span class="go"><span id="cB">Lanjutkan</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <a class="cont" id="cont" href="ielts.html"><div><span class="k" id="cK">Lanjutkan</span><h2 id="cH">IELTS</h2><p id="cP"></p></div><span class="go"><span id="cB">Lanjutkan</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   <div class="grid">
     <a class="app" href="ielts.html" id="aIelts">
       <div class="app-h"><span class="mark" aria-hidden="true">EN</span><div><h2>IELTS</h2><p class="sub" id="iSub">IELTS Academic, target band 7</p></div></div>
@@ -127,7 +128,7 @@ main{padding:28px max(20px,env(safe-area-inset-left,0px)) 56px;flex:1}
   var best=null;PL.forEach(function(p){var l=last(p[3]);if(l&&(!best||l>best.l))best={p:p,l:l}});
   var c=document.getElementById("cont"),p=best?best.p:PL[0],dn=!!best&&p[3](t),ago=best?diff(best.l,t):0;
   c.href=p[2];c.style.setProperty("--p",p[4]);c.style.setProperty("--ph",p[5]);
-  document.getElementById("cK").textContent=best?(dn?"HARI INI SUDAH JALAN":"LANJUTKAN"):"MULAI DARI SINI";
+  document.getElementById("cK").textContent=best?(dn?"Hari ini sudah jalan":"Lanjutkan"):"Mulai dari sini";
   document.getElementById("cH").textContent=p[1]+(p[0]==="ielts"?": "+IP[new Date().getDay()]:"");
   document.getElementById("cP").textContent=best?(dn?"Bagus. Masih ada waktu untuk satu sesi lagi.":"Terakhir aktif "+(ago===1?"kemarin":ago+" hari lalu")+". Jaga ritmenya hari ini."):DAY[new Date().getDay()]+" ini: buka rencana IELTS dan kerjakan tugas pertama, sekitar 30 menit.";
   document.getElementById("cB").textContent=best?"Lanjutkan "+p[1]:"Mulai "+p[1];

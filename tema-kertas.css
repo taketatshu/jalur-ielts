@@ -1,0 +1,135 @@
+/* Tema "Editorial kertas" (Desember 2026), dipakai Beranda, IELTS, JLPT, dan Speaking.
+   Latar kertas, judul serif Newsreader, garis tipis, tanpa bayangan. Tombol utama = pil tinta.
+   Warna jalur tetap: IELTS biru, JLPT merah bata, Speaking hijau laut. File ini dimuat paling akhir. */
+:root,:root[data-theme],:root:not([data-theme="light"]){
+  --bg:#F2EFE8; --surface:#F8F6F1; --ink:#1C1A17; --muted:#5B5346; --line:#D6CDBC; --edge:#CFC5B2; --grid:transparent;
+  --soft:#EAE5DA; --slate:#EEEAE1; --sh:transparent; --on-bg:#1C1A17; --on-ink:#F8F6F1; --focus:#1C1A17;
+  --accent:#1C1A17; --accent-ink:#F8F6F1; --amber:#8A5A00; --warn:#8A5A00;
+  --navy:#1C1A17; --navy-ink:#F8F6F1; --navy-dim:#D2CABB; --board:#1C1A17; --board-ink:#F8F6F1; --board-dim:#D2CABB;
+  --good:#2F7D4F; --good-bg:#DDEBDF; --bad:#B4362A; --bad-bg:#F5E0DC;
+  --f-display:"Newsreader",Georgia,"Times New Roman",serif;
+  --path:#1F4FBF; --path-soft:#E2E8F6; --path-hi:#1F4FBF;
+  --motif:none; color-scheme:light}
+@media (prefers-color-scheme:dark){:root,:root[data-theme],:root:not([data-theme="light"]){
+  --bg:#F2EFE8; --surface:#F8F6F1; --ink:#1C1A17; --muted:#5B5346; --line:#D6CDBC; --edge:#CFC5B2; --grid:transparent;
+  --soft:#EAE5DA; --slate:#EEEAE1; --sh:transparent; --on-bg:#1C1A17; --on-ink:#F8F6F1; --focus:#1C1A17;
+  --accent:#1C1A17; --accent-ink:#F8F6F1; --amber:#8A5A00; --warn:#8A5A00;
+  --navy:#1C1A17; --navy-ink:#F8F6F1; --navy-dim:#D2CABB; --board:#1C1A17; --board-ink:#F8F6F1; --board-dim:#D2CABB;
+  --good:#2F7D4F; --good-bg:#DDEBDF; --bad:#B4362A; --bad-bg:#F5E0DC;
+  --f-display:"Newsreader",Georgia,"Times New Roman",serif;
+  --path:#1F4FBF; --path-soft:#E2E8F6; --path-hi:#1F4FBF;
+  --motif:none; color-scheme:light}}
+html{color-scheme:light}
+body.k-jlpt,.k-jlpt{--path:#B4441F;--path-soft:#F4E1D9;--path-hi:#B4441F}
+body.k-sp,.k-sp{--path:#0F6E62;--path-soft:#DCEEEA;--path-hi:#0F6E62}
+
+/* dasar */
+body{background:var(--bg)!important;background-image:none!important;color:var(--ink);font-family:"Figtree","Segoe UI",system-ui,sans-serif}
+*,*::before,*::after{box-shadow:none!important;text-shadow:none!important}
+h1,h2,h3,h4{font-family:var(--f-display);font-weight:500;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* header: kertas, judul serif besar, satu garis tipis */
+.top{background:var(--bg)!important;color:var(--ink)!important;border-bottom:1px solid var(--line)!important;min-height:0!important;display:block!important;padding-top:calc(18px + env(safe-area-inset-top,0px))!important;padding-bottom:16px!important}
+.top h1{color:var(--ink)!important;font-family:var(--f-display);font-weight:500;letter-spacing:-.02em}
+.top h1 .jp{color:var(--path)!important}
+.top .sub,.top p,.top .wkt,.top .wk{color:var(--muted)!important}
+.top .wkt b{color:var(--ink)!important;font-family:var(--f-display);font-weight:500}
+.seg12 i{background:var(--line)!important;height:4px!important}
+.seg12 i.on{background:var(--path)!important}
+.seg12 i.now{background:var(--ink)!important}
+.appsw a{color:var(--ink)!important;background:transparent!important;border:1px solid var(--line)!important;font-weight:600}
+.appsw a:hover{border-color:var(--ink)!important;color:var(--ink)!important}
+button.sync,.top .sync{color:var(--muted)!important}
+button.sync.warn{color:var(--amber)!important}
+
+/* tombol: pil tinta; sekunder garis tipis */
+.btn,.go,.cta{border-radius:999px!important;border:1px solid var(--ink)!important;background:var(--ink)!important;color:var(--bg)!important;font-weight:600;transform:none!important}
+.btn:hover:not([disabled]),.cta:hover{background:#3A352E!important}
+.btn.ghost,.btn.alt,.app .go{background:transparent!important;color:var(--ink)!important;border-color:var(--ink)!important}
+.btn.ghost:hover:not([disabled]),.btn.alt:hover,.app:hover .go{background:var(--soft)!important;color:var(--ink)!important}
+.btn.good{background:var(--good)!important;border-color:var(--good)!important;color:#fff!important}
+.btn.bad{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
+.btn.danger{background:transparent!important;color:var(--bad)!important;border-color:var(--bad)!important}
+.lnk{color:var(--ink)!important;text-decoration-thickness:1px!important}
+.lnk.tgtbtn,.lnk.done{color:var(--path)!important}
+
+/* kartu jadi bagian bergaris tipis, bukan kotak */
+.panel,.rcard,.card,.mode,.case,.poster,.strip,.tgtstrip,.startcard,.wsdone,.chg,details.more,details.les,.resume,.cta.alt,.lspart,.wcard{
+  background:transparent!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding-left:0!important;padding-right:0!important}
+.mode .bandt{height:3px!important;background:var(--path)!important;border:0!important}
+.mode .bd{padding-left:0!important;padding-right:0!important}
+.passage,.flash,.opt,.week div,.lv button,.seg,.chipb,.chip,textarea,input[type=text],input[type=number],input[type=password],select{border-width:1px!important}
+.flash .stub{background:var(--soft)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.flash .stub b{color:var(--ink)!important}
+.chip.lvl,.slot{background:var(--path-soft)!important;color:var(--ink)!important;border-color:var(--path)!important}
+.meter,.bar i,.bp-m{background:var(--soft)!important;border-color:var(--line)!important}
+.meter i,.bar i span,.lsbar i,.qbar i,.bp-m i,.rweek i.on{background:var(--path)!important}
+.bp-all b,.strip dd small.zero{color:var(--path)!important}
+.week div.on{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+.week div.now{outline:2px solid var(--path)!important;outline-offset:1px}
+.opt{background:var(--surface)!important}
+.opt.right{background:var(--good)!important;color:#fff!important}
+.opt.wrong{background:var(--bad)!important;color:#fff!important}
+.seg button[aria-pressed="true"],.lv button[aria-pressed="true"],.chipb[aria-pressed="true"]{background:var(--ink)!important;color:var(--bg)!important}
+.exbox,.gex li,.chx{border-left-color:var(--path)!important;border-radius:0!important}
+
+/* "Hari ini": tugas tampil seperti judul artikel */
+.hero{background:transparent!important;color:var(--ink)!important;border:0!important;border-radius:0!important;padding:18px 0 22px!important;border-bottom:1px solid var(--line)!important}
+.hero h2{color:var(--ink)!important;font-family:var(--f-display)!important;font-weight:500!important;font-size:clamp(36px,8vw,52px)!important;line-height:1.02!important}
+.hero p,.hero .when,.hero .hint,.hero .kick,.hero .lead{color:var(--muted)!important}
+.hero .lnk{color:var(--ink)!important}
+.hero .btn.cta-main,.hero .cta{min-height:52px}
+.strip dd,.rstat b,.big,.mode .big b,.rbig{font-family:var(--f-display)!important;font-weight:500!important;color:var(--ink)}
+.rdark{background:transparent!important;color:var(--ink)!important;border:0!important;border-top:1px solid var(--line)!important}
+.rdark .rl,.rl{color:var(--muted)!important}
+.rcard h3,.panel h2,.card h2,.card h3{font-family:var(--f-display);font-weight:500}
+.rword>b,.rword-c b{font-family:var(--f-display)!important;font-weight:500!important;font-size:28px!important}
+.rline i{border-width:2px!important}
+.rline li.now i{background:var(--ink)!important;border-color:var(--ink)!important;transform:none!important}
+.rline li.past i{background:var(--path)!important;border-color:var(--path)!important}
+.cele .ct{background:var(--surface)!important;color:var(--ink)!important;border:1px solid var(--ink)!important}
+.cele .ct span{color:var(--muted)!important}
+.cele .ct b{font-family:var(--f-display);font-weight:500}
+
+/* navigasi samping (layar lebar) */
+@media (min-width:1280px){
+  nav button{background:transparent!important;border:0!important;border-radius:0!important;border-left:2px solid transparent!important;padding-left:12px!important}
+  nav button[aria-selected="true"]{background:transparent!important;color:var(--ink)!important;border-left-color:var(--path)!important;font-weight:700}
+}
+/* navigasi atas Speaking di layar lebar */
+@media (min-width:721px){.k-sp nav button{background:transparent!important;border:1px solid var(--line)!important}.k-sp nav button[aria-selected="true"]{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}}
+/* tab bawah ponsel: kertas dan garis tipis */
+@media (max-width:1279px){
+  nav{background:var(--bg)!important;border-top:1px solid var(--line)!important}
+  nav button[aria-selected="true"]{background:transparent!important;color:var(--path)!important}
+  nav button[aria-selected="true"] svg{stroke:var(--path)!important}
+}
+@media (max-width:720px){.k-sp nav button[aria-selected="true"]{background:transparent!important;color:var(--path)!important;box-shadow:none!important;border-top:2px solid var(--path)!important;border-radius:0!important}}
+
+/* Speaking: langkah */
+.steps>*{border-width:1px!important;background:transparent!important}
+.steps b{border-color:var(--ink)!important;background:var(--ink)!important;color:var(--bg)!important}
+
+/* Beranda */
+.app{background:transparent!important;border:0!important;border-top:3px solid var(--p)!important;border-radius:0!important;padding:18px 0 8px!important}
+.app:hover{transform:none!important}
+.app h2{font-size:34px!important}
+.mark{background:transparent!important;border:1px solid var(--p)!important;color:var(--p)!important;border-radius:50%!important}
+.stats{border:0!important;border-top:1px solid var(--line)!important;border-bottom:1px solid var(--line)!important;border-radius:0!important}
+.stats div+div{border-left:1px solid var(--line)!important}
+.stats dd{font-family:var(--f-display)!important;font-weight:500!important;font-size:26px!important}
+.stats dd.zero{font-size:20px!important;color:var(--p)!important}
+.cont{background:transparent!important;color:var(--ink)!important;border:0!important;border-radius:0!important;border-bottom:1px solid var(--line)!important;padding:8px 0 26px!important}
+.cont:hover{transform:none!important}
+.cont .k{color:var(--muted)!important;letter-spacing:0!important;font-weight:500!important;font-size:14px!important}
+.cont h2{color:var(--ink)!important;font-size:clamp(38px,7vw,56px)!important;font-weight:500!important;line-height:1.02}
+.cont p{color:var(--muted)!important}
+.cont .go{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+#aIelts,#aIelts *{--p:#1F4FBF}
+#aJlpt,#aJlpt *{--p:#B4441F}
+#aSpeaking,#aSpeaking *{--p:#0F6E62}
+.top .wk{background:transparent!important;border:1px solid var(--line)!important;color:var(--ink)!important}
+@media (min-width:721px){.k-sp nav{border-bottom:1px solid var(--line)!important}.k-sp nav button{border-radius:999px!important;border-left-width:1px!important;padding-left:16px!important}}
+.week div{font-family:"Figtree",system-ui,sans-serif!important}
+.cont h2,.hero h2{text-wrap:balance}
