@@ -27,12 +27,12 @@ body.k-sp{--path:#3FD0BE;--path-soft:#123B3A;--path-d:#3FD0BE;--path-hi:#3FD0BE}
 #aIelts{--p:#60A5FA;--ps:#16294A}
 .cont.p-ielts{--p:#60A5FA!important}.cont.p-jlpt{--p:#FF8A73!important}.cont.p-sp{--p:#3FD0BE!important}#aJlpt{--p:#FF8A73;--ps:#3A1D1A}#aSpeaking{--p:#3FD0BE;--ps:#123B3A}
 
-body{background:var(--bg)!important;background-image:none!important;color:var(--ink)}
+body{background:radial-gradient(55% 50% at 100% 0%, color-mix(in srgb,var(--path) 22%,transparent), transparent 70%) fixed, radial-gradient(45% 45% at 0% 100%, rgba(63,208,190,.12), transparent 70%) fixed, url(img/latar-rute.svg) center/cover no-repeat fixed, var(--bg)!important;background-attachment:fixed!important;color:var(--ink)}
 *,*::before,*::after{text-shadow:none!important}
 :focus-visible{outline:2px solid var(--path);outline-offset:2px}
 
 /* header: tanpa foto, cahaya warna jalur */
-.top{background:radial-gradient(120% 160% at 100% 0%, color-mix(in srgb,var(--path) 38%,transparent) 0%, transparent 60%), #0E182B!important;color:#FFFFFF!important;border-bottom:1px solid var(--line)!important;min-height:0!important;display:block!important;padding-top:calc(20px + env(safe-area-inset-top,0px))!important;padding-bottom:18px!important}
+.top{background:radial-gradient(120% 160% at 100% 0%, color-mix(in srgb,var(--path) 38%,transparent) 0%, transparent 60%), rgba(14,24,43,.55)!important;color:#FFFFFF!important;border-bottom:1px solid var(--line)!important;min-height:0!important;display:block!important;padding-top:calc(20px + env(safe-area-inset-top,0px))!important;padding-bottom:18px!important}
 .top h1{color:#FFFFFF!important}
 .top h1 .jp{color:var(--path)!important}
 .top .sub,.top p,.top .wkt{color:#B7C3DA!important}

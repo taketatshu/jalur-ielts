@@ -27,7 +27,7 @@ body.k-sp{--path:#0F766E;--path-soft:#DDF3F0;--path-d:#115E59;--path-hi:#0F766E}
 #aIelts{--p:#2563EB;--ps:#E8EFFE}
 .cont.p-ielts{--p:#2563EB!important}.cont.p-jlpt{--p:#C2410C!important}.cont.p-sp{--p:#0F766E!important}#aJlpt{--p:#C2410C;--ps:#FDEBE3}#aSpeaking{--p:#0F766E;--ps:#DDF3F0}
 
-body{background:var(--bg)!important;background-image:none!important;color:var(--ink)}
+body{background:var(--bg)!important;background-attachment:fixed!important;color:var(--ink)}
 *,*::before,*::after{text-shadow:none!important}
 :focus-visible{outline:2px solid var(--path);outline-offset:2px}
 

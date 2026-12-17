@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- jalur utama -->
+  <path d="M-40 820 C180 760 300 560 520 560 S860 700 1060 520 S1400 300 1660 260" stroke="#60A5FA" stroke-opacity=".22" stroke-width="5"/>
+  <path d="M-40 200 C200 240 340 120 560 150 S900 360 1120 330 S1460 160 1660 190" stroke="#3FD0BE" stroke-opacity=".15" stroke-width="4"/>
+  <path d="M300 1060 C420 900 620 900 760 840 S1080 880 1260 800 S1500 860 1660 820" stroke="#F4B400" stroke-opacity=".11" stroke-width="3.5"/>
+  <!-- jalur cabang tipis -->
+  <path d="M520 560 C560 420 520 300 560 150" stroke="#A9B6CC" stroke-opacity=".07" stroke-width="2" stroke-dasharray="2 10"/>
+  <path d="M1060 520 C1100 650 1180 720 1260 800" stroke="#A9B6CC" stroke-opacity=".07" stroke-width="2" stroke-dasharray="2 10"/>
+  <!-- stasiun -->
+  <g stroke="#A9B6CC" stroke-opacity=".28" stroke-width="3" fill="#0B1220">
+    <circle cx="520" cy="560" r="8"/><circle cx="1060" cy="520" r="8"/><circle cx="1400" cy="300" r="7"/>
+    <circle cx="560" cy="150" r="7"/><circle cx="1120" cy="330" r="7"/><circle cx="760" cy="840" r="7"/><circle cx="1260" cy="800" r="7"/>
+    <circle cx="220" cy="745" r="6"/>
+  </g>
+</svg>
