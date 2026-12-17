@@ -51,11 +51,30 @@ main{padding:28px max(20px,env(safe-area-inset-left,0px)) 56px;flex:1}
 .note{margin-top:22px;color:var(--muted);font-size:14px;max-width:70ch}
 @media (max-width:520px){.top{padding-top:calc(40px + env(safe-area-inset-top,0px));padding-bottom:32px}.app{padding:18px}.stats dd{font-size:19px}}
 @media (prefers-reduced-motion:reduce){.app{transition:none}.app:hover{transform:none}}
+/* ===== Putaran UI Desember 2026: warna per jalur, kartu Lanjutkan, ajakan saat masih kosong ===== */
+#aIelts{--p:#2563EB;--ps:#E1EAFC}#aJlpt{--p:#C7362A;--ps:#FBE3DF}#aSpeaking{--p:#0F8A7E;--ps:#D9F2EE}
+@media (prefers-color-scheme:dark){#aIelts{--p:#5B9BFF;--ps:#15294A}#aJlpt{--p:#FF7A63;--ps:#3A1C1A}#aSpeaking{--p:#3FD0BE;--ps:#123B3A}}
+.app{border-top:8px solid var(--p);padding-top:20px}
+.app:hover{box-shadow:6px 6px 0 var(--p)}
+.mark{color:var(--p);background:var(--ps);border-color:var(--p)}
+.app .go{background:var(--surface);color:var(--ink);border-color:var(--edge)}
+.app:hover .go{background:var(--p);color:#fff;border-color:var(--p)}
+.stats dd.zero{color:var(--p)}
+.cont{display:none;margin:0 0 24px;text-decoration:none;color:#F5F1E8;background:#0E1A2B;border:2px solid var(--p);border-radius:16px;padding:22px 24px;box-shadow:5px 5px 0 var(--p);align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;transition:transform .15s ease-out,box-shadow .15s ease-out}
+.cont.on{display:flex}
+.cont .k{font-weight:700;font-size:12.5px;color:var(--ph);letter-spacing:.06em}
+.cont h2{font-size:clamp(26px,5vw,34px);margin:4px 0 4px;color:#fff}
+.cont p{color:#C9D1DD;font-size:15px}
+.cont .go{margin:0;background:var(--accent);color:#0E1A2B;border-color:#0E1A2B;min-width:220px}
+.cont:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--p)}
+@media (max-width:520px){.cont{padding:18px}.cont .go{flex:1 1 100%;min-width:0}}
+@media (prefers-reduced-motion:reduce){.cont{transition:none}.cont:hover{transform:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="in"><h1>Jalur Belajar</h1><p>Mau belajar apa hari ini?</p></div></header>
 <main>
+  <a class="cont" id="cont" href="ielts.html"><div><span class="k" id="cK">LANJUTKAN</span><h2 id="cH">IELTS</h2><p id="cP"></p></div><span class="go"><span id="cB">Lanjutkan</span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
   <div class="grid">
     <a class="app" href="ielts.html" id="aIelts">
       <div class="app-h"><span class="mark" aria-hidden="true">EN</span><div><h2>IELTS</h2><p class="sub" id="iSub">IELTS Academic, target band 7</p></div></div>
@@ -87,19 +106,32 @@ main{padding:28px max(20px,env(safe-area-inset-left,0px)) 56px;flex:1}
   function load(k){try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}}
   function streak(on){var t=ymd(new Date()),n=0,k=on(t)?t:add(t,-1);while(on(k)&&n<999){n++;k=add(k,-1)}return n}
   function wk(start){return Math.max(1,Math.min(12,Math.floor(diff(start,ymd(new Date()))/7)+1))}
-  function set(id,v,ok){var e=document.getElementById(id);e.textContent=v;if(ok)e.className="ok"}
+  function set(id,v,ok){var e=document.getElementById(id);e.textContent=v;e.className=ok?"ok":""}
+  function setS(id,n){var e=document.getElementById(id);if(n){e.textContent=n;e.className=""}else{e.textContent="mulai";e.title="Belum ada streak. Satu sesi hari ini memulainya.";e.className="zero"}}
+  function last(on){var k=ymd(new Date()),i;for(i=0;i<60;i++){if(on(k))return k;k=add(k,-1)}return ""}
   var t=ymd(new Date());
   var PF=load("jalur-ielts-v1-pf"),pc=PF&&PF.cur&&(PF.list||[]).some(function(p){return p.id===PF.cur})?PF.cur:"";
   var I=load("jalur-ielts-v1"+(pc?"@"+pc:""));
   var ion=function(k){var d=I&&I.daily&&I.daily[k];return !!(d&&(d.reviewed>0||d.quiz>0||d.done||d.writing>0||d.speaking>0))};
-  set("iStreak",streak(ion));set("iToday",ion(t)?"sudah":"belum",ion(t));set("iWeek",wk("2026-11-05"));
+  setS("iStreak",streak(ion));set("iToday",ion(t)?"sudah":"belum",ion(t));set("iWeek",wk("2026-11-05"));
   if(I&&I.target)document.getElementById("iSub").textContent="IELTS Academic, target band "+I.target;
   var J=load("jalur-nihongo-v1");
   var jon=function(k){var d=J&&J.daily&&J.daily[k];return !!(d&&(d.rev||d.quiz||d.kana||d.done))};
-  set("jStreak",streak(jon));set("jToday",jon(t)?"sudah":"belum",jon(t));set("jWeek",J&&J.start?wk(J.start):1);
+  setS("jStreak",streak(jon));set("jToday",jon(t)?"sudah":"belum",jon(t));set("jWeek",J&&J.start?wk(J.start):1);
   var P=load("jalur-speaking-v1");
   var son=function(k){var d=P&&P.daily&&P.daily[k];return !!(d&&d.done)};
-  set("sStreak",streak(son));set("sToday",son(t)?"sudah":"belum",son(t));set("sWeek",P&&P.start?wk(P.start):1);
+  setS("sStreak",streak(son));set("sToday",son(t)?"sudah":"belum",son(t));set("sWeek",P&&P.start?wk(P.start):1);
+  /* kartu Lanjutkan: jalur yang terakhir aktif (60 hari terakhir); kalau belum ada, ajak mulai dari IELTS */
+  var PL=[["ielts","IELTS","ielts.html",ion,"#5B9BFF","#8DB6FF"],["jlpt","JLPT N5","jlpt/",jon,"#FF7A63","#FF9F8C"],["sp","Speaking","speaking/",son,"#3FD0BE","#7FE6D8"]];
+  var DAY=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],IP=["Review ringan","Reading","Writing Task 2","Listening","Speaking","Writing Task 1","Campuran"];
+  var best=null;PL.forEach(function(p){var l=last(p[3]);if(l&&(!best||l>best.l))best={p:p,l:l}});
+  var c=document.getElementById("cont"),p=best?best.p:PL[0],dn=!!best&&p[3](t),ago=best?diff(best.l,t):0;
+  c.href=p[2];c.style.setProperty("--p",p[4]);c.style.setProperty("--ph",p[5]);
+  document.getElementById("cK").textContent=best?(dn?"HARI INI SUDAH JALAN":"LANJUTKAN"):"MULAI DARI SINI";
+  document.getElementById("cH").textContent=p[1]+(p[0]==="ielts"?": "+IP[new Date().getDay()]:"");
+  document.getElementById("cP").textContent=best?(dn?"Bagus. Masih ada waktu untuk satu sesi lagi.":"Terakhir aktif "+(ago===1?"kemarin":ago+" hari lalu")+". Jaga ritmenya hari ini."):DAY[new Date().getDay()]+" ini: buka rencana IELTS dan kerjakan tugas pertama, sekitar 30 menit.";
+  document.getElementById("cB").textContent=best?"Lanjutkan "+p[1]:"Mulai "+p[1];
+  c.classList.add("on");
 })();
 </script>
 </body>

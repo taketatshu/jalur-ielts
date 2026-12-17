@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 360" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#081325"/>
+      <stop offset=".55" stop-color="#0E2445"/>
+      <stop offset="1" stop-color="#16376A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".78" cy=".35" r=".55">
+      <stop offset="0" stop-color="#4C8DF6" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#4C8DF6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="360" fill="url(#bg)"/>
+  <rect width="1600" height="360" fill="url(#glow)"/>
+  <g fill="none" stroke="#FFFFFF" stroke-opacity=".06" stroke-width="1">
+    <path d="M0 60H1600M0 120H1600M0 180H1600M0 240H1600M0 300H1600"/>
+    <path d="M200 0V360M400 0V360M600 0V360M800 0V360M1000 0V360M1200 0V360M1400 0V360"/>
+  </g>
+  <!-- jalur kereta -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M560 330 C760 300 820 210 980 200 S1240 250 1380 150 S1560 90 1640 80" stroke="#4C8DF6" stroke-opacity=".75" stroke-width="7"/>
+    <path d="M600 -20 C700 80 860 120 1000 120 S1300 60 1640 140" stroke="#2BB3A3" stroke-opacity=".55" stroke-width="5"/>
+    <path d="M760 380 C860 300 1060 300 1160 260 S1420 300 1640 260" stroke="#F4B400" stroke-opacity=".45" stroke-width="4"/>
+  </g>
+  <g fill="#0B1A33" stroke="#F5F1E8" stroke-opacity=".9" stroke-width="3.5">
+    <circle cx="980" cy="200" r="9"/><circle cx="1180" cy="219" r="9"/><circle cx="1380" cy="150" r="9"/><circle cx="1530" cy="96" r="9"/>
+    <circle cx="1000" cy="120" r="7"/><circle cx="1290" cy="77" r="7"/><circle cx="1160" cy="260" r="7"/>
+  </g>
+  <!-- rute pesawat -->
+  <path d="M640 260 Q1000 -40 1460 40" fill="none" stroke="#F5F1E8" stroke-opacity=".35" stroke-width="2" stroke-dasharray="3 10" stroke-linecap="round"/>
+  <g transform="translate(1460 40) rotate(12)" fill="#F5F1E8" fill-opacity=".85">
+    <path d="M-22 0 L10 -3 L22 0 L10 3 Z M-2 -2 L-10 -16 L-4 -16 L8 -2 Z M-2 2 L-10 16 L-4 16 L8 2 Z M-20 -1 L-26 -8 L-22 -8 L-14 -1 Z M-20 1 L-26 8 L-22 8 L-14 1 Z"/>
+  </g>
+  <!-- garis kota -->
+  <g fill="#050C18" fill-opacity=".55">
+    <path d="M1040 360V300h30v-40h24v40h20v-70h36v70h18v-30h30v30h26v-56h40v56h22v-24h28v24h34v-86h30v86h26v-40h36v40h26v-60h24v60h30v-20h40v20h40V360Z"/>
+  </g>
+</svg>

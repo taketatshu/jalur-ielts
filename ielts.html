@@ -840,6 +840,86 @@ select.rtsel{width:auto;max-width:100%;display:inline-block;min-height:40px;marg
 /* gerak dikurangi: hormati preferensi sistem sepenuhnya */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 .pftop{display:inline-block;margin-left:4px;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:600;vertical-align:middle;color:var(--muted)}.pftop[hidden]{display:none}
+/* ===== Putaran UI Desember 2026: warna jalur (biru IELTS), satu tombol kuning, tab bawah ponsel, rute, prediksi band ===== */
+:root{--path:#2563EB;--path-soft:#E1EAFC;--path-hi:#8DB6FF}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--path:#5B9BFF;--path-soft:#15294A}}
+:root[data-theme="dark"]{--path:#5B9BFF;--path-soft:#15294A}
+body{background-image:none}
+.top{border-bottom-color:var(--path);background-image:linear-gradient(90deg,rgba(8,19,37,.85) 0%,rgba(8,19,37,.35) 55%,rgba(8,19,37,0) 100%),url("img/rute.svg");background-position:center,right center;background-size:cover,cover}
+.top .wkt b{color:#fff}
+.seg12 i.on{background:var(--path-hi)}
+.seg12 i.now{background:#fff;box-shadow:0 0 0 2px var(--path-hi)}
+nav button[aria-selected="true"],.lv button[aria-pressed="true"]{box-shadow:3px 3px 0 var(--path)}
+.hero{box-shadow:5px 5px 0 var(--path)}
+.rdark{box-shadow:3px 3px 0 var(--path)}
+.mode .bandt,.panel.mode .bandt{background:var(--path)}
+.meter i,.bar i span,.lsbar i{background:var(--path)}
+.chip.lvl{background:var(--path-soft);color:var(--ink);border-color:var(--path)}
+.resume{border-top-color:var(--path)}
+.week div.now{box-shadow:0 0 0 3px var(--path)}
+.rweek i.now{outline-color:var(--path)}
+.lnk.tgtbtn{color:var(--path-hi)}
+.lnk.done{color:#7FE0B5}
+.hero .lnk:hover{color:var(--path-hi)}
+.btn.ghost{border-color:var(--edge)}
+/* progres soal: font biasa, bukan mono */
+.pgrow{margin:12px 0 0}
+.pgh{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.pgh b{font-weight:600;color:var(--muted);font-size:13.5px;text-align:right}
+.startcard{display:flex;flex-direction:column;gap:10px;align-items:flex-start;border-style:dashed;box-shadow:none}
+.startcard p{margin:0;color:var(--muted);font-size:14.5px}
+.strip dd small.zero{font-family:var(--f-body);font-size:14px;font-weight:600;color:var(--path)}
+/* rute 12 minggu */
+.rl2{margin:0 0 10px;font-size:13.5px;color:var(--muted);line-height:1.45}
+.rl2 b{color:var(--ink)}
+.rline{list-style:none;margin:4px 0 14px;padding:0;display:grid;grid-template-columns:repeat(12,1fr);position:relative}
+.rline::before{content:"";position:absolute;left:4.17%;right:4.17%;top:7px;height:4px;border-radius:2px;background:var(--line)}
+.rline li{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
+.rline i{width:18px;height:18px;border-radius:50%;background:var(--surface);border:3px solid var(--line);position:relative;z-index:1}
+.rline span{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rline li.past i{background:var(--path);border-color:var(--path)}
+.rline::after{content:"";position:absolute;left:4.17%;top:7px;height:4px;border-radius:2px;width:var(--p,0%);background:var(--path)}
+.rline li.now i{background:#fff;border-color:var(--path);box-shadow:0 0 0 4px var(--path-soft);transform:scale(1.15)}
+.rline li.now span{color:var(--ink);font-weight:700}
+.route .rstat{margin-top:2px}
+/* prediksi band */
+.bp-all{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.bp-all b{font-family:var(--f-display);font-size:40px;line-height:1;color:var(--path)}
+.bp-all span{font-size:13.5px;color:var(--muted);line-height:1.4}
+.bp-rows{display:grid;gap:9px}
+.bp-r{display:grid;grid-template-columns:76px 1fr 44px;gap:8px;align-items:center;font-size:13.5px}
+.bp-r b{text-align:right;font-family:var(--f-display);font-size:17px}
+.bp-r b small{font-family:var(--f-body);font-size:12.5px;font-weight:500;color:var(--muted)}
+.bp-m{height:10px;border-radius:5px;background:var(--soft);position:relative;overflow:visible}
+.bp-m i{display:block;height:100%;border-radius:5px;background:var(--path)}
+.bp-m i.ok{background:var(--good)}
+.bp-m::after{content:"";position:absolute;left:var(--t);top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.55}
+.bp-n{margin:10px 0 0}
+/* perayaan */
+.cele{position:fixed;inset:0;z-index:90;pointer-events:none;display:flex;justify-content:center;align-items:flex-start;padding-top:calc(18vh + env(safe-area-inset-top,0px));transition:opacity .5s}
+.cele.out{opacity:0}
+.cele .ct{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--navy);color:#F5F1E8;border:2px solid var(--path);border-radius:14px;padding:16px 26px;box-shadow:5px 5px 0 var(--path);animation:celePop .45s cubic-bezier(.2,1.4,.4,1) both;text-align:center}
+.cele .ct b{font-family:var(--f-display);font-size:24px}
+.cele .ct span{font-size:14px;color:#C9D5E8}
+.cele .cf{position:absolute;inset:0;overflow:hidden}
+.cele .cf i{position:absolute;top:-14px;width:9px;height:14px;border-radius:2px;animation:celeFall 2.4s ease-in forwards}
+@keyframes celePop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes celeFall{to{transform:translate(var(--dx),105vh) rotate(var(--r))}}
+/* ponsel dan tablet: tab di bawah layar, semua terlihat dan mudah dijangkau jempol */
+@media (max-width:1279px){
+  nav{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:40;margin:0;padding:6px max(6px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;overflow:visible;border-bottom:0;border-top:2px solid var(--edge);background:var(--surface);-webkit-mask-image:none;mask-image:none;box-shadow:0 -6px 18px rgba(0,0,0,.18)}
+  nav button{flex-direction:column;justify-content:center;gap:3px;border:0;border-radius:10px;padding:6px 2px;font-size:11.5px;min-height:54px;background:none;box-shadow:none!important;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  nav button svg{width:21px;height:21px}
+  nav button[aria-selected="true"]{background:var(--path-soft);color:var(--ink)}
+  nav button[aria-selected="true"] svg{stroke:var(--path)}
+  nav .sync2{display:none}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  main#view{padding-top:14px}
+  .nextbar{bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:1279px) and (min-width:721px){.wrap{padding-top:4px}}
+@media (max-width:1279px){.route .rweek,.route .rstat{display:none}.route .rline{margin-bottom:4px}}
+
 .pfl{list-style:none;margin:0 0 12px;padding:0}.pfl li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}.pfl li b{flex:1;min-width:120px}
 </style>
 
@@ -1292,7 +1372,7 @@ function tgtCard(){
   var first=!S.onb&&!S.ql.length&&!Object.keys(S.cards).length&&!Object.keys(S.daily).some(function(k){return active(k)});
   if(!first&&!state.tgtEdit)return "";
   var o=[5.5,6,6.5,7,7.5,8,8.5].map(function(b){return '<option value="'+b+'"'+(+S.target===b?" selected":"")+'>'+b+'</option>'}).join("");
-  return '<section class="tgtstrip" aria-label="Target band"><label for="tgtSel">'+(first?'Target band Anda':'Ubah target band')+'</label><select id="tgtSel">'+o+'</select><button class="btn" id="tgtSave" type="button">Simpan</button><button class="lnk dark" id="tgtLater" type="button">'+(first?'Nanti saja':'Tutup')+'</button></section>';
+  return '<section class="tgtstrip" aria-label="Target band"><label for="tgtSel">'+(first?'Target band Anda':'Ubah target band')+'</label><select id="tgtSel">'+o+'</select><button class="btn ghost" id="tgtSave" type="button">Simpan</button><button class="lnk dark" id="tgtLater" type="button">'+(first?'Nanti saja':'Tutup')+'</button></section>';
 }
 function vHari(){
   var p=PLAN[new Date().getDay()],dd=day(),t=today(),n=dueCount(),wk="",i,k;
@@ -1301,13 +1381,14 @@ function vHari(){
   var when=p.d+', '+parse(t).getDate()+'/'+(parse(t).getMonth()+1)+(dn?' &middot; hari ke-'+dn+' dari '+total:' &middot; mulai '+parse(START).getDate()+'/'+(parse(START).getMonth()+1));
   var svd=/^Writing/.test(p.f)?"tulis":p.f==="Speaking"?"bicara":null,lsd=p.f==="Listening"&&!(S.ss&&S.ss.ids)?lsNext():null,qn=dd.quiz||0,main=resume?'Lanjutkan sesi '+KIND[resume.kind]:'Mulai 25 soal: '+KIND[kind];
   var sq=qstat(null,"all");
-  var prog=["vocab","grammar","reading","makna"].map(function(k){var st=qstat(k,"all"),pc=st.tot?Math.round(st.seen/st.tot*100):0;return '<div style="margin:10px 0 0"><div class="acc" style="display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:12px"><span>'+KIND[k]+'</span><b>'+(st.seen?st.seen+'/'+st.tot+' &middot; akurasi '+pct(st.c,st.n):'belum mulai &middot; '+st.tot+' soal')+'</b></div><div class="meter" style="--c:var(--accent);margin-top:4px"><i style="width:'+pc+'%"></i></div></div>'}).join("");
+  var prog=["vocab","grammar","reading","makna"].map(function(k){var st=qstat(k,"all"),pc=st.tot?Math.round(st.seen/st.tot*100):0;return '<div class="pgrow"><div class="pgh"><span>'+KIND[k]+'</span><b>'+(st.seen?st.seen+'/'+st.tot+' &middot; akurasi '+pct(st.c,st.n):'belum mulai &middot; '+st.tot+' soal')+'</b></div><div class="meter" style="--c:var(--accent);margin-top:4px"><i style="width:'+pc+'%"></i></div></div>'}).join("");
   return tgtCard()
    +'<section class="hero"><div><h2>'+p.f+'</h2><p>'+p.t+' Sekitar '+p.m+' menit, ditambah 10-15 menit kosakata.</p><p class="when">'+when+' &middot; <button class="lnk tgtbtn" data-tgt type="button">target band '+S.target+'</button></p></div>'
    +'<div class="hero-act">'+(svd?'<button class="btn amber cta-main" data-svgo="'+svd+'">'+(svd==="tulis"?'Mulai Writing':'Mulai Speaking')+'</button>':lsd?'<button class="btn amber cta-main" data-lsgo="'+lsd.id+'">Mulai Listening: '+esc(lsd.title)+'</button>':'<button class="btn amber cta-main" data-quick="'+kind+'">'+main+'</button>')+'<p class="hint">'+(svd==="tulis"?'Timer 40 menit dan kerangka esai siap.':svd?'Part 1 sampai 3 dengan timer.':lsd?'10 soal, audio langsung bisa diputar.':resume?'Dilanjutkan dari soal '+(resume.i+1)+' dari '+resume.ids.length+'.':qn?qn+' soal sudah dijawab hari ini.':'Soal pertama langsung terbuka.')+'</p><div class="row sub-act"><button class="lnk" data-go="kata" type="button">Kosakata'+(n?' ('+n+' kartu)':'')+'</button><button class="lnk'+(dd.done?" done":"")+'" id="doneBtn" type="button" aria-pressed="'+(!!dd.done)+'">'+(dd.done?"Selesai hari ini":"Tandai selesai")+'</button></div></div></section>'
-   +'<dl class="strip panel onlynarrow"><div><dt>Streak</dt><dd>'+streak()+'<small> hari</small></dd></div><div><dt>Kartu menunggu</dt><dd>'+n+'</dd></div><div><dt>Kata dikuasai</dt><dd>'+mastered()+'<small>/'+VOCAB.length+'</small></dd></div><div><dt>Soal dikerjakan</dt><dd>'+sq.seen+'<small>/'+BANK.length+'</small></dd></div></dl>'
+   +'<dl class="strip panel onlynarrow"><div><dt>Streak</dt><dd>'+(streak()?streak()+'<small> hari</small>':'<small class="zero">mulai hari ini</small>')+'</dd></div><div><dt>Kartu menunggu</dt><dd>'+n+'</dd></div><div><dt>Kata dikuasai</dt><dd>'+mastered()+'<small>/'+VOCAB.length+'</small></dd></div><div><dt>Soal dikerjakan</dt><dd>'+sq.seen+'<small>/'+BANK.length+'</small></dd></div></dl>'
    +'<div class="grid g2 hari2" style="margin-top:16px"><div class="panel onlynarrow"><h2>7 hari terakhir</h2><div class="week">'+wk+'</div><p class="small" style="margin:12px 0 0">Hari aktif: kartu atau soal dikerjakan, atau ditandai selesai.</p></div>'
-   +'<div class="panel"><h2>Progres soal</h2>'+prog+'</div></div>';
+   +(sq.seen?'<div class="panel"><h2>Progres soal</h2>'+prog+'</div>':'<div class="panel startcard"><h2>Bank soal menunggu</h2><p>'+BANK.length+' soal kosakata, tata bahasa, dan reading belum disentuh. Satu sesi cukup 25 soal, sekitar 10 menit.</p><button class="btn ghost" data-quick="'+kind+'" type="button">Coba 25 soal '+KIND[kind]+'</button></div>')+'</div>'
+   +'<div class="onlynarrow" style="margin-top:16px;display:grid;gap:14px">'+routeCard()+bandCard()+'</div>';
 }
 
 function newWords(){var r=[];VOCAB.forEach(function(v,i){if(!S.cards[i]&&r.length<NEW_PER_DAY)r.push(i)});return r}
@@ -7179,6 +7260,49 @@ function svCards(){
    +'<div class="big"><b>3</b><span>part seperti tes asli<br>dengan timer</span></div>'
    +'<button class="btn'+(sk?'':' ghost')+'" data-sv="bicara">'+(sk?'Mulai (disarankan hari ini)':'Mulai berbicara')+'</button></div></div>';
 }
+/* ===== Rute 12 minggu: tiap minggu satu stasiun ===== */
+function routeCard(wk7){
+  var w=planWeek(),n=w.n,t=today(),left=Math.max(0,diff(t,END)),st="",i,k;
+  for(i=1;i<=12;i++)st+='<li class="'+(i<n?"past":i===n?"now":"")+'"><i></i><span>'+i+'</span></li>';
+  if(!wk7){wk7="";for(i=6;i>=0;i--){k=addDays(t,-i);wk7+='<i class="'+(active(k)?"on":"")+(i===0?" now":"")+'" title="'+PLAN[parse(k).getDay()].d+'"></i>'}}
+  var sk=streak();
+  return '<section class="rcard route"><h3>Rute 12 minggu</h3><p class="rl2">'+(n?'Stasiun <b>'+n+'</b> dari 12':'Belum berangkat')+(left?' &middot; '+left+' hari menuju 27 Jan':' &middot; tujuan tercapai')+'</p>'
+   +'<ol class="rline" style="--p:'+(n>1?((n-1)/11*91.66).toFixed(2):0)+'%" aria-label="Minggu ke '+n+' dari 12">'+st+'</ol>'
+   +'<div class="rstat"><div><b>'+(sk||"&ndash;")+'</b><span>'+(sk?'hari streak':'mulai streak hari ini')+'</span></div><div><b>'+mastered()+'</b><span>kata dikuasai</span></div><div><b>'+qstat(null,"all").seen+'</b><span>soal dikerjakan</span></div></div>'
+   +'<div class="rweek" aria-label="7 hari terakhir">'+wk7+'</div></section>';
+}
+/* Prediksi band: hasil terakhir per skill dari tes lengkap, set Listening Cambridge lengkap, tes Reading 40 soal, dan nilai Writing */
+function bandPred(){
+  var A=S.mock||{},c={L:[],R:[],W:[]},dk=function(ts){return ts?key(new Date(ts)):""};
+  Object.keys(A).forEach(function(id){var M=A[id];if(!M||!M.sec)return;
+    if(M.sec.L&&M.sec.L.done&&typeof M.sec.L.band==="number")c.L.push([dk(M.sec.L.end),M.sec.L.band]);
+    if(M.sec.R&&M.sec.R.done&&typeof M.sec.R.band==="number")c.R.push([dk(M.sec.R.end),M.sec.R.band]);
+    if(M.sec.W&&typeof M.sec.W.band==="number")c.W.push([dk(M.start),M.sec.W.band])});
+  var g={};(typeof CAMB!=="undefined"?CAMB:[]).forEach(function(x){var kk=x.book+"-"+x.test;(g[kk]=g[kk]||[]).push(x)});
+  Object.keys(g).forEach(function(kk){var ps=g[kk];if(ps.length!==4)return;var sum=0,d="",ok=ps.every(function(x){var r=lsRec(x.id);if(!r)return false;sum+=r.lastScore||0;if((r.last||"")>d)d=r.last||"";return true});if(ok)c.L.push([d,camBand(sum)])});
+  Object.keys(S.rt||{}).forEach(function(id){var r=S.rt[id];if(r&&r.n===40&&r.last)c.R.push([r.last,rtBand(r.score)])});
+  (S.wn||[]).forEach(function(e){if(typeof e.ov==="number"&&(e.task===2||e.task==="2"||!e.task))c.W.push([e.d||"",e.ov])});
+  var o={};["L","R","W"].forEach(function(s){var l=c[s].sort(function(a,b){return a[0]<b[0]?-1:a[0]>b[0]?1:0});o[s]=l.length?l[l.length-1][1]:null});
+  var v=["L","R","W"].map(function(s){return o[s]}).filter(function(x){return typeof x==="number"});
+  o.all=v.length?Math.floor(v.reduce(function(a,b){return a+b},0)/v.length*2+0.5)/2:null;o.n=v.length;return o;
+}
+function bandCard(){
+  var p=bandPred(),tg=+S.target||7,nm={L:"Listening",R:"Reading",W:"Writing"};
+  var rows=["L","R","W"].map(function(s){var b=p[s];return '<div class="bp-r"><span>'+nm[s]+'</span><div class="bp-m" style="--t:'+(tg/9*100)+'%"><i style="width:'+(b?b/9*100:0)+'%" class="'+(b!==null&&b>=tg?"ok":"")+'"></i></div><b>'+(b===null?'<small>belum</small>':b.toFixed(1))+'</b></div>'}).join("");
+  var gap=p.all===null?"":p.all>=tg?'Sudah di target band '+tg+'. Pertahankan.':'Kurang '+(tg-p.all).toFixed(1)+' menuju band '+tg+'.';
+  return '<section class="rcard bandp"><h3>Prediksi band</h3>'+(p.all===null?'<p class="rl2">Belum ada skor. Selesaikan satu set Listening Cambridge, satu tes Reading, atau nilai satu esai Writing untuk melihat perkiraan.</p>':'<div class="bp-all"><b>'+p.all.toFixed(1)+'</b><span>perkiraan dari '+p.n+' skill<br>'+gap+'</span></div>')
+   +'<div class="bp-rows">'+rows+'</div><p class="rl2 bp-n">Garis tipis = target band '+tg+'. Speaking dinilai terpisah.</p></section>';
+}
+/* perayaan kecil saat hari ditandai selesai */
+function celebrate(msg){
+  var old=document.getElementById("cele");if(old)old.remove();
+  var d=document.createElement("div");d.id="cele";d.className="cele";d.setAttribute("role","status");
+  var cf="",i,cols=["var(--path)","var(--accent)","var(--good)","#F5F1E8"];
+  for(i=0;i<26;i++)cf+='<i style="left:'+(4+Math.random()*92)+'%;background:'+cols[i%4]+';animation-delay:'+(Math.random()*.35).toFixed(2)+'s;--dx:'+Math.round(Math.random()*80-40)+'px;--r:'+Math.round(Math.random()*540)+'deg"></i>';
+  d.innerHTML='<div class="cf" aria-hidden="true">'+cf+'</div><div class="ct"><b>'+msg[0]+'</b><span>'+msg[1]+'</span></div>';
+  document.body.appendChild(d);setTimeout(function(){d.classList.add("out")},2600);setTimeout(function(){d.remove()},3200);
+}
+function toggleDone(){var d=day();d.done=!d.done;save();render();if(d.done){var s=streak();celebrate(["Hari ini selesai!",s>1?s+' hari berturut-turut. Lanjutkan besok.':'Streak dimulai. Sampai besok.'])}}
 /* ===== Panel kanan untuk layar lebar ===== */
 function railChecks(){
   var t=today(),dd=day(),p=PLAN[new Date().getDay()],due=dueCount(),qdone=S.ql.some(function(h){return h.d===t}),
@@ -7196,10 +7320,10 @@ function vRail(){
   for(i=6;i>=0;i--){k=addDays(t,-i);wk+='<i class="'+(active(k)?"on":"")+(i===0?" now":"")+'" title="'+PLAN[parse(k).getDay()].d+'"></i>'}
   var w=VOCAB[((diff(D0(),t)%VOCAB.length)+VOCAB.length)%VOCAB.length];
   var since=addDays(t,-6),cnt={},top=null;S.errors.forEach(function(e){if(e.d>=since){var x=e.s+": "+e.t;cnt[x]=(cnt[x]||0)+1;if(!top||cnt[x]>cnt[top])top=x}});
-  return '<section class="rcard"><h3>Checklist hari ini</h3><ul class="rchk">'+railChecks().map(function(c){return '<li class="'+(c.ok?"ok":"")+'"><button type="button" '+c.a+'><span class="bx" aria-hidden="true">'+(c.ok?icoOk():"")+'</span><span>'+esc(c.txt)+'</span></button></li>'}).join("")
+  var kw='<section class="rcard rword-c"><h3>Kata hari ini</h3><div class="rword"><b>'+esc(w[0])+'</b>'+spk(w[0])+'</div><p class="rmean">'+esc(w[1])+'</p><p class="rex">'+esc(w[2])+'</p></section>';
+  return kw+'<section class="rcard"><h3>Checklist hari ini</h3><ul class="rchk">'+railChecks().map(function(c){return '<li class="'+(c.ok?"ok":"")+'"><button type="button" '+c.a+'><span class="bx" aria-hidden="true">'+(c.ok?icoOk():"")+'</span><span>'+esc(c.txt)+'</span></button></li>'}).join("")
      +'<li class="'+(dd.done?"ok":"")+'"><button type="button" id="railDone" aria-pressed="'+(!!dd.done)+'"><span class="bx" aria-hidden="true">'+(dd.done?icoOk():"")+'</span><span>'+(dd.done?'Hari ini ditandai selesai':'Tandai hari ini selesai')+'</span></button></li></ul></section>'
-   +'<section class="rcard"><h3>Konsistensi</h3><div class="rstat"><div><b>'+streak()+'</b><span>hari streak</span></div><div><b>'+mastered()+'</b><span>kata dikuasai</span></div><div><b>'+qstat(null,"all").seen+'</b><span>soal dikerjakan</span></div></div><div class="rweek" aria-label="7 hari terakhir">'+wk+'</div></section>'
-   +'<section class="rcard"><h3>Kata hari ini</h3><div class="rword"><b>'+esc(w[0])+'</b>'+spk(w[0])+'</div><p class="rmean">'+esc(w[1])+'</p><p class="rex">'+esc(w[2])+'</p></section>'
+   +bandCard()+routeCard(wk)
    +'<section class="rcard"><h3>Fokus minggu ini</h3><p class="rmean" style="margin:0">'+(top?esc(top)+' <span class="small">('+cnt[top]+'&times;)</span>':'Belum ada kesalahan tercatat minggu ini.')+'</p>'+(top?'<button type="button" class="lnk dark" data-go="salah">Lihat tab Kesalahan</button>':'')+'</section>';
 }
 /* ===== Reading IELTS: tes penuh 3 bacaan, 40 soal, 60 menit ===== */
@@ -7341,7 +7465,7 @@ function mkCard(){
     best=fin.length?Math.max.apply(null,fin.map(function(d){var M=A[d.id];return mockOverall({L:M.sec.L.band,R:M.sec.R.band,W:M.sec.W.band,Sp:M.sp})})):0;
   return '<div class="panel mode" style="--c:var(--accent)"><div class="bandt"></div><div class="bd"><h3>Tes lengkap</h3><p class="small" style="margin:0">Listening, Reading, dan Writing dari satu test Cambridge, berurutan dengan waktu resmi. Boleh berhenti di antara bagian. Hasilnya: band per bagian, band keseluruhan, dan daftar jawaban yang salah.</p>'
    +(fin.length?'<div class="big"><b>'+best.toFixed(1)+'</b><span>band keseluruhan terbaik<br>'+fin.length+' dari '+L.length+' tes selesai</span></div>':'<div class="big"><b>'+L.length+'</b><span>tes lengkap Cambridge<br>sekitar 2 jam 40 menit per tes</span></div>')
-   +'<div class="row" style="margin-top:auto">'+(nx?'<button class="btn" data-mkopen="'+nx.id+'">'+(cur?(mkStage(A[cur.id])==="hasil"?'Nilai Writing: ':'Lanjutkan: '):'Mulai: ')+'C'+nx.book+' Test '+nx.test+'</button>':'')+'</div>'
+   +'<div class="row" style="margin-top:auto">'+(nx?'<button class="btn'+(cur||new Date().getDay()===6?'':' ghost')+'" data-mkopen="'+nx.id+'">'+(cur?(mkStage(A[cur.id])==="hasil"?'Nilai Writing: ':'Lanjutkan: '):'Mulai: ')+'C'+nx.book+' Test '+nx.test+'</button>':'')+'</div>'
    +'<details class="more" style="margin-top:10px"><summary>Semua tes ('+mockList().length+')</summary><div class="mklist">'+mockList().map(function(d){var M=A[d.id],ok=mkAvail(d),st;
      if(!ok)st='belum tersedia';else if(!M)st='belum';else if(M.done)st='selesai &middot; band '+mockOverall({L:M.sec.L.band,R:M.sec.R.band,W:M.sec.W.band,Sp:M.sp}).toFixed(1);
      else{var k=mkStage(M);st=k==="hasil"?'Writing menunggu nilai':'sedang: '+["L","R","W"].filter(function(x){return M.sec[x].done}).map(function(x){return MKN[x]+' selesai'}).concat([MKN[k]+(M.sec[k].deadline?' berjalan':' berikutnya')]).join(', ')}
@@ -7811,14 +7935,14 @@ function bind(){
   document.querySelectorAll("[data-tab]").forEach(function(b){b.onclick=function(){go(b.dataset.tab)}});
   document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){go(b.dataset.go)}});
   document.querySelectorAll("[data-gokm]").forEach(function(b){b.onclick=function(){state.km=b.dataset.gokm;session=null;go("kata")}});
-  if($("railDone"))$("railDone").onclick=function(){var d=day();d.done=!d.done;save();render()};
+  if($("railDone"))$("railDone").onclick=toggleDone;
   document.querySelectorAll("[data-svgo]").forEach(function(b){b.onclick=function(){svOpen(b.dataset.svgo)}});
   document.querySelectorAll("[data-lsgo]").forEach(function(b){b.onclick=function(){stopTimer();T.left=0;state.tab="soal";lsOpen(b.dataset.lsgo);render();window.scrollTo(0,0)}});
   document.querySelectorAll("[data-quick]").forEach(function(b){b.onclick=function(){quick(b.dataset.quick)}});
   document.querySelectorAll("[data-tgt]").forEach(function(b){b.onclick=function(){state.tgtEdit=true;if(state.tab!=="hari")go("hari");else render();window.scrollTo(0,0)}});
   if($("tgtSave"))$("tgtSave").onclick=function(){S.target=+$("tgtSel").value;S.onb=1;state.tgtEdit=false;save();render()};
   if($("tgtLater"))$("tgtLater").onclick=function(){S.onb=1;state.tgtEdit=false;save();render()};
-  if($("doneBtn"))$("doneBtn").onclick=function(){var d=day();d.done=!d.done;save();render()};
+  if($("doneBtn"))$("doneBtn").onclick=toggleDone;
   document.querySelectorAll("[data-km]").forEach(function(b){b.onclick=function(){state.km=b.dataset.km;session=null;chSess=null;kcSess=null;render()}});
   if(state.tab==="kata"&&state.km==="chunk")chBind();
   if(state.tab==="kata"&&state.km==="cam")kcBind();
