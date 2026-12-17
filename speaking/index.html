@@ -113,7 +113,8 @@ nav button[aria-selected="true"]{box-shadow:3px 3px 0 var(--path)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<link rel="stylesheet" href="../tema-kertas.css">
+<link id="tema" rel="stylesheet" href="../tema-gelap.css">
+<script>(function(){var m=location.search.match(/tema=(gelap|terang)/);if(m){var l=document.getElementById("tema");l.href=l.href.replace(/tema-[a-z]+[.]css/,"tema-"+m[1]+".css")}})()</script>
 </head>
 <body class="k-sp">
 <header class="top"><div class="in"><div class="appsw" role="navigation" aria-label="Pindah aplikasi"><a href="../">Beranda</a><a href="../ielts.html">IELTS</a><a href="../jlpt/">JLPT N5</a></div><div><h1>Speaking</h1><p class="sub">Menjelaskan paper dan laporan kerja dengan runtut dan detail</p></div></div></header>

@@ -70,7 +70,8 @@ main{padding:28px max(20px,env(safe-area-inset-left,0px)) 56px;flex:1}
 @media (max-width:520px){.cont{padding:18px}.cont .go{flex:1 1 100%;min-width:0}}
 @media (prefers-reduced-motion:reduce){.cont{transition:none}.cont:hover{transform:none}}
 </style>
-<link rel="stylesheet" href="tema-kertas.css">
+<link id="tema" rel="stylesheet" href="tema-gelap.css">
+<script>(function(){var m=location.search.match(/tema=(gelap|terang)/);if(m){var l=document.getElementById("tema");l.href=l.href.replace(/tema-[a-z]+[.]css/,"tema-"+m[1]+".css")}})()</script>
 </head>
 <body>
 <header class="top"><div class="in"><h1>Jalur Belajar</h1><p>Mau belajar apa hari ini?</p></div></header>
@@ -127,7 +128,7 @@ main{padding:28px max(20px,env(safe-area-inset-left,0px)) 56px;flex:1}
   var DAY=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"],IP=["Review ringan","Reading","Writing Task 2","Listening","Speaking","Writing Task 1","Campuran"];
   var best=null;PL.forEach(function(p){var l=last(p[3]);if(l&&(!best||l>best.l))best={p:p,l:l}});
   var c=document.getElementById("cont"),p=best?best.p:PL[0],dn=!!best&&p[3](t),ago=best?diff(best.l,t):0;
-  c.href=p[2];c.style.setProperty("--p",p[4]);c.style.setProperty("--ph",p[5]);
+  c.href=p[2];c.style.setProperty("--p",p[4]);c.style.setProperty("--ph",p[5]);c.classList.add("p-"+p[0]);
   document.getElementById("cK").textContent=best?(dn?"Hari ini sudah jalan":"Lanjutkan"):"Mulai dari sini";
   document.getElementById("cH").textContent=p[1]+(p[0]==="ielts"?": "+IP[new Date().getDay()]:"");
   document.getElementById("cP").textContent=best?(dn?"Bagus. Masih ada waktu untuk satu sesi lagi.":"Terakhir aktif "+(ago===1?"kemarin":ago+" hari lalu")+". Jaga ritmenya hari ini."):DAY[new Date().getDay()]+" ini: buka rencana IELTS dan kerjakan tugas pertama, sekitar 30 menit.";

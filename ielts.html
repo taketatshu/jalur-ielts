@@ -924,7 +924,8 @@ nav button[aria-selected="true"],.lv button[aria-pressed="true"]{box-shadow:3px 
 </style>
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<link rel="stylesheet" href="tema-kertas.css">
+<link id="tema" rel="stylesheet" href="tema-gelap.css">
+<script>(function(){var m=location.search.match(/tema=(gelap|terang)/);if(m){var l=document.getElementById("tema");l.href=l.href.replace(/tema-[a-z]+[.]css/,"tema-"+m[1]+".css")}})()</script>
 </head>
 <body>
 <header class="top"><div class="in">
