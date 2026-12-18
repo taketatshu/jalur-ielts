@@ -869,18 +869,21 @@ nav button[aria-selected="true"],.lv button[aria-pressed="true"]{box-shadow:3px 
 .startcard{display:flex;flex-direction:column;gap:10px;align-items:flex-start;border-style:dashed;box-shadow:none}
 .startcard p{margin:0;color:var(--muted);font-size:14.5px}
 .strip dd small.zero{font-family:var(--f-body);font-size:14px;font-weight:600;color:var(--path)}
-/* rute 12 minggu */
+/* rute mingguan (jumlah minggu = WEEKS) */
 .rl2{margin:0 0 10px;font-size:13.5px;color:var(--muted);line-height:1.45}
 .rl2 b{color:var(--ink)}
-.rline{list-style:none;margin:4px 0 14px;padding:0;display:grid;grid-template-columns:repeat(12,1fr);position:relative}
-.rline::before{content:"";position:absolute;left:4.17%;right:4.17%;top:7px;height:4px;border-radius:2px;background:var(--line)}
+.rline{list-style:none;margin:4px 0 14px;padding:0;display:grid;grid-template-columns:repeat(var(--nw,12),1fr);position:relative}
+.rline::before{content:"";position:absolute;left:calc(50% / var(--nw,12));right:calc(50% / var(--nw,12));top:7px;height:4px;border-radius:2px;background:var(--line)}
 .rline li{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
 .rline i{width:18px;height:18px;border-radius:50%;background:var(--surface);border:3px solid var(--line);position:relative;z-index:1}
 .rline span{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
 .rline li.past i{background:var(--path);border-color:var(--path)}
-.rline::after{content:"";position:absolute;left:4.17%;top:7px;height:4px;border-radius:2px;width:var(--p,0%);background:var(--path)}
+.rline::after{content:"";position:absolute;left:calc(50% / var(--nw,12));top:7px;height:4px;border-radius:2px;width:var(--p,0%);background:var(--path)}
 .rline li.now i{background:#fff;border-color:var(--path);box-shadow:0 0 0 4px var(--path-soft);transform:scale(1.15)}
 .rline li.now span{color:var(--ink);font-weight:700}
+.rline.dense i{width:11px;height:11px;border-width:2px}
+.rline.dense::before,.rline.dense::after{top:4px;height:3px}
+.rline.dense span{font-size:10px;min-height:12px}
 .route .rstat{margin-top:2px}
 /* prediksi band */
 .bp-all{display:flex;align-items:center;gap:12px;margin:0 0 12px}
@@ -964,7 +967,7 @@ nav button[aria-selected="true"],.lv button[aria-pressed="true"]{box-shadow:3px 
 <body class="k-ielts">
 <header class="top"><div class="in">
   <div class="appsw" role="navigation" aria-label="Pindah aplikasi"><a href="./">Beranda</a><a href="jlpt/">JLPT N5</a><a href="speaking/">Speaking</a></div>
-  <div><h1>IELTS <span id="pfTop" class="pftop" hidden></span></h1><div class="sub">IELTS Academic, target band <span id="tgtTop">7</span> &middot; 5 Nov 2026 &ndash; 27 Jan 2027 &middot; dari B1-B2 menuju C1</div></div>
+  <div><h1>IELTS <span id="pfTop" class="pftop" hidden></span></h1><div class="sub">IELTS Academic, target band <span id="tgtTop">7</span> &middot; 5 Nov 2026 &ndash; 31 Mar 2027 &middot; dari B1-B2 menuju C1</div></div>
   <div class="wkbox"><div class="wkt"><span id="wkLbl">Minggu</span><b id="wkNum">--</b></div><div class="seg12" id="wkSeg" aria-hidden="true"></div><button type="button" class="sync" id="sync" aria-label="Status cadangan. Buka tab Sinkron">Belum dicadangkan</button></div>
 </div></header>
 <div class="wrap">
@@ -1130,7 +1133,7 @@ var PLAN=[ // index = getDay(): 0 Minggu
  {d:"Kamis",f:"Speaking",t:"15 menit rekam jawaban Part 2, 10 menit dengar ulang dan catat kesalahan.",m:25},
  {d:"Jumat",f:"Writing Task 1",t:"20 menit deskripsi grafik atau diagram, 20 menit cek dan perbaiki.",m:40},
  {d:"Sabtu",f:"Campuran",t:"Satu bagian IELTS sesuai kelemahan, plus 20 menit podcast. Minggu 9-12: tes penuh.",m:60}];
-var START="2026-11-05",END="2027-01-27",NEW_PER_DAY=25,INTERVALS=[0,1,2,4,8,16,32],LS0="jalur-ielts-v1",LS=LS0;
+var START="2026-11-05",END="2027-03-31",NEW_PER_DAY=25,INTERVALS=[0,1,2,4,8,16,32],LS0="jalur-ielts-v1",LS=LS0;
 /* Profil: beberapa orang di satu akun Google. Profil utama (id "") memakai kunci lama; profil lain memakai LS0+"@"+id dan file Drive sendiri. */
 var PF={list:[{id:"",n:"Saya"}],del:[],u:0,cur:""};
 try{var _pf=JSON.parse(localStorage.getItem(LS0+"-pf")||"null");if(_pf&&Array.isArray(_pf.list)){PF.list=_pf.list;PF.del=_pf.del||[];PF.u=_pf.u||0;PF.cur=_pf.cur||""}}catch(e){}
@@ -1321,7 +1324,9 @@ function pull(){
 function day(k){k=k||today();return S.daily[k]||(S.daily[k]={reviewed:0,newSeen:0,done:false})}
 function active(k){var d=S.daily[k];return !!(d&&(d.reviewed>0||d.quiz>0||d.done||d.writing>0||d.speaking>0||d.chunks>0||d.pola>0||d.kc>0||d.cerita>0))}
 function streak(){var k=today(),n=0;if(!active(k))k=addDays(k,-1);while(active(k)){n++;k=addDays(k,-1)}return n}
-function planWeek(){var t=today();if(t<START)return{n:0,lbl:"Mulai"};if(t>END)return{n:12,lbl:"Selesai"};return{n:Math.min(12,Math.floor(diff(START,t)/7)+1),lbl:"Minggu ke"}}
+var WEEKS=Math.floor(diff(START,END)/7)+1,BLN=["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"];
+function tglPendek(k){var p=k.split("-");return (+p[2])+" "+BLN[+p[1]-1]}
+function planWeek(){var t=today();if(t<START)return{n:0,lbl:"Mulai"};if(t>END)return{n:WEEKS,lbl:"Selesai"};return{n:Math.min(WEEKS,Math.floor(diff(START,t)/7)+1),lbl:"Minggu ke"}}
 function avg(s){return Math.round((s.L+s.R+s.W+s.S)/4*2)/2}
 
 /* flashcards */
@@ -7402,14 +7407,14 @@ function svCards(){
    +'<div class="big"><b>3</b><span>part seperti tes asli<br>dengan timer</span></div>'
    +'<button class="btn'+(sk?'':' ghost')+'" data-sv="bicara">'+(sk?'Mulai (disarankan hari ini)':'Mulai berbicara')+'</button></div></div>';
 }
-/* ===== Rute 12 minggu: tiap minggu satu stasiun ===== */
+/* ===== Rute mingguan: tiap minggu satu stasiun ===== */
 function routeCard(wk7){
   var w=planWeek(),n=w.n,t=today(),left=Math.max(0,diff(t,END)),st="",i,k;
-  for(i=1;i<=12;i++)st+='<li class="'+(i<n?"past":i===n?"now":"")+'"><i></i><span>'+i+'</span></li>';
+  for(i=1;i<=WEEKS;i++)st+='<li class="'+(i<n?"past":i===n?"now":"")+'"><i></i><span>'+(WEEKS<=14||i===1||i===n||i===WEEKS||(i%5===0&&Math.abs(i-n)>1&&WEEKS-i>1)?i:'')+'</span></li>';
   if(!wk7){wk7="";for(i=6;i>=0;i--){k=addDays(t,-i);wk7+='<i class="'+(active(k)?"on":"")+(i===0?" now":"")+'" title="'+PLAN[parse(k).getDay()].d+'"></i>'}}
   var sk=streak();
-  return '<section class="rcard route"><h3>Rute 12 minggu</h3><p class="rl2">'+(n?'Stasiun <b>'+n+'</b> dari 12':'Belum berangkat')+(left?' &middot; '+left+' hari menuju 27 Jan':' &middot; tujuan tercapai')+'</p>'
-   +'<ol class="rline" style="--p:'+(n>1?((n-1)/11*91.66).toFixed(2):0)+'%" aria-label="Minggu ke '+n+' dari 12">'+st+'</ol>'
+  return '<section class="rcard route"><h3>Rute '+WEEKS+' minggu</h3><p class="rl2">'+(n?'Stasiun <b>'+n+'</b> dari '+WEEKS:'Belum berangkat')+(left?' &middot; '+left+' hari menuju '+tglPendek(END):' &middot; tujuan tercapai')+'</p>'
+   +'<ol class="rline'+(WEEKS>14?' dense':'')+'" style="--nw:'+WEEKS+';--p:'+(n>1?((n-1)/(WEEKS-1)*(100-100/WEEKS)).toFixed(2):0)+'%" aria-label="Minggu ke '+n+' dari '+WEEKS+'">'+st+'</ol>'
    +'<div class="rstat"><div><b>'+(sk||"&ndash;")+'</b><span>'+(sk?'hari streak':'mulai streak hari ini')+'</span></div><div><b>'+mastered()+'</b><span>kata dikuasai</span></div><div><b>'+qstat(null,"all").seen+'</b><span>soal dikerjakan</span></div></div>'
    +'<div class="rweek" aria-label="7 hari terakhir">'+wk7+'</div></section>';
 }
@@ -8058,10 +8063,10 @@ function render(){
     +'<button type="button" class="sync2" id="sync2" data-go="atur">'+esc((document.getElementById("sync")||{}).textContent||"")+'</button>';
   var rail=document.getElementById("rail");if(rail)rail.innerHTML=vRail();
   var cur=tabs.querySelector('[aria-selected="true"]');if(cur&&cur.scrollIntoView)try{cur.scrollIntoView({inline:"center",block:"nearest"})}catch(e){}
-  var wk=planWeek();document.getElementById("wkLbl").textContent=wk.lbl;document.getElementById("wkNum").textContent=wk.n?wk.n+" / 12":"--";
+  var wk=planWeek();document.getElementById("wkLbl").textContent=wk.lbl;document.getElementById("wkNum").textContent=wk.n?wk.n+" / "+WEEKS:"--";
   document.getElementById("tgtTop").textContent=S.target;
   var pt=document.getElementById("pfTop");if(pt){pt.hidden=PF.list.length<2;pt.textContent=pfName();pt.title="Profil aktif. Ganti di tab Sinkron"}
-  var sg="",q;for(q=1;q<=12;q++)sg+='<i class="'+(q<wk.n?"on":q===wk.n?"now":"")+'"></i>';document.getElementById("wkSeg").innerHTML=sg;
+  var sg="",q;document.getElementById("wkSeg").style.gridTemplateColumns="repeat("+WEEKS+",1fr)";for(q=1;q<=WEEKS;q++)sg+='<i class="'+(q<wk.n?"on":q===wk.n?"now":"")+'"></i>';document.getElementById("wkSeg").innerHTML=sg;
   var v=document.getElementById("view");
   v.innerHTML=state.tab==="hari"?vHari():state.tab==="kata"?vKata():state.tab==="soal"?vSoal():state.tab==="cerita"?vCerita():state.tab==="salah"?vSalah():state.tab==="atur"?vAtur():vHari();
   document.body.classList.toggle("rtwide",state.tab==="soal"&&!!state.rtv&&state.rtv!=="list");
