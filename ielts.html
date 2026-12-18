@@ -6442,6 +6442,16 @@ function mkQ(){
 var GR={};try{GR=JSON.parse(document.getElementById("grdata").textContent)}catch(e){}
 BANK.forEach(function(x){var g=GR[x.id];if(g)x.e=g.w});
 BANK.forEach(function(x){BID[x.id]=x});
+/* Keluarga soal kembar (pilihan sama, atau kategori + jawaban sama): maks 1 per sesi, jeda 7 hari */
+var FAMGAP=7;
+/* Tidak menular: tiap soal punya maks 2 kunci keluarga; hanya kunci yang dipakai >=2 soal yang disimpan di x.fk */
+(function(){var n={},ks={};
+  BANK.forEach(function(x){if(x.k!=="vocab"&&x.k!=="grammar")return;
+    ks[x.id]=[x.k+"#"+x.o.map(function(s){return String(s).toLowerCase()}).sort().join("/"),x.k+"#"+x.cat+"|"+String(x.o[x.a]).toLowerCase()];
+    ks[x.id].forEach(function(k){n[k]=(n[k]||0)+1})});
+  Object.keys(ks).forEach(function(id){var f=ks[id].filter(function(k){return n[k]>1});if(f.length)BID[id].fk=f});
+})();
+function famSeen(fk){var fl=S.fl||{},t=today();return fk.some(function(k){return fl[k]&&diff(fl[k],t)<FAMGAP})}
 var qs=null,TLIM=1200,tkId=null;
 function fmtT(ms){var s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
 function startTick(){if(tkId)clearInterval(tkId);tkId=setInterval(function(){
@@ -6480,7 +6490,9 @@ function pickItems(kind,lv){
   var due=[],fresh=[],rest=[];
   pool.forEach(function(x){var r=qget(x.id);if(!r)fresh.push(x);else if(r.due<=t)due.push(x);else rest.push(x)});
   due=shuf(due); /* paling banyak 9 soal ulangan per sesi, sisanya soal baru */
-  return due.slice(0,9).concat(shuf(fresh),due.slice(9),shuf(rest)).slice(0,SESS);
+  var ord=due.slice(0,9).concat(shuf(fresh),due.slice(9),shuf(rest)),out=[],held=[],used={};
+  ord.forEach(function(x){if(out.length>=SESS)return;if(x.fk&&(x.fk.some(function(k){return used[k]})||famSeen(x.fk))){held.push(x);return}if(x.fk)x.fk.forEach(function(k){used[k]=1});out.push(x)});
+  return out.concat(held.slice(0,SESS-out.length));
 }
 function ssSave(){if(!qs||qs.done){delete S.ss;return}S.ss={sid:qs.sid,kind:qs.kind,ids:qs.items.map(function(x){return x.id}),i:qs.i,res:qs.res,picked:qs.picked,ok:qs.ok,perm:qs.perm,timed:!!qs.timed,end:qs.end||0,t:Date.now()}}
 function ssLoad(){var s=S.ss;if(!s||!s.ids)return null;var items=s.ids.map(function(id){return BID[id]}).filter(Boolean);if(items.length!==s.ids.length||s.i>=items.length)return null;
@@ -6501,6 +6513,7 @@ function answer(idx){
   r.n++;
   if(ok){r.c++;r.box=Math.min(4,r.box+1);r.due=addDays(today(),QI[r.box])}else{r.box=0;r.due=addDays(today(),QI[0])}
   qset(it.id,r);
+  if(it.fk){S.fl=S.fl||{};it.fk.forEach(function(k){S.fl[k]=today()})}
   qs.res.push({id:it.id,ok:ok});
   var dd=day();dd.quiz=(dd.quiz||0)+1;
   if(!ok){S.errors.push({d:today(),s:KIND[it.k],t:it.cat,n:it.q.slice(0,140)});if(S.errors.length>100)S.errors.splice(0,S.errors.length-100)}
@@ -6734,7 +6747,7 @@ function bindSoal(){
   if($("ssDrop"))$("ssDrop").onclick=function(){var b=$("ssDrop");if(b.dataset.armed){delete S.ss;save();render()}else{b.dataset.armed="1";b.textContent="Yakin buang?"}};
 }
 
-window.JI={qget:qget,qset:qset,pick:pickItems,today:today,S:function(){return S},save:save,qSpeech:qSpeech,speakable:speakable,bid:function(i){return BID[i]},all:function(){return BANK},gm:gm,gx:gx,vx:vxm,set:function(ids){qs.items=ids.map(function(i){return BID[i]}).concat(qs.items.slice(ids.length));qs.perm=makePerm(qs.items[0]);render()}};
+window.JI={qget:qget,qset:qset,pick:pickItems,today:today,S:function(){return S},save:save,qSpeech:qSpeech,speakable:speakable,bid:function(i){return BID[i]},all:function(){return BANK},fam:function(i){return BID[i]&&BID[i].fk},gm:gm,gx:gx,vx:vxm,set:function(ids){qs.items=ids.map(function(i){return BID[i]}).concat(qs.items.slice(ids.length));qs.perm=makePerm(qs.items[0]);render()}};
 /* ===== Listening: 8 set bergaya IELTS, audio MP3 neural dengan cadangan suara perangkat ===== */
 var LSETS=[];try{LSETS=JSON.parse(document.getElementById("lsdata").textContent)}catch(e){}
 var LSID={};LSETS.forEach(function(x){LSID[x.id]=x});
