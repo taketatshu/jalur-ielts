@@ -127,4 +127,9 @@ button.sync.warn{color:var(--warn)!important}
 .cont h2{color:var(--ink)!important;text-wrap:balance}
 .cont p{color:var(--muted)!important}
 .cont .go{background:#F4B400!important;color:#0B1220!important}
+/* latar pemandangan, berganti tiap jam (diatur skrip di halaman lewat --latar) */
+body.k-ielts{background:radial-gradient(55% 50% at 100% 0%, color-mix(in srgb,var(--path) 22%,transparent), transparent 70%) fixed, var(--latar,url(img/latar-shinkansen.svg)) center bottom/cover no-repeat fixed, var(--bg)!important}
+body.k-jlpt{background:radial-gradient(55% 50% at 100% 0%, color-mix(in srgb,var(--path) 22%,transparent), transparent 70%) fixed, var(--latar,url(img/latar-shinkansen.svg)) center bottom/cover no-repeat fixed, var(--bg)!important}
+:is(body.k-ielts,body.k-jlpt) :is(.panel,.rcard,.card,.mode,.case,.strip,.hero,.resume,.wcard,.passage,.lspart,details.more,details.les){background:color-mix(in srgb,var(--surface) 80%,transparent)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+:is(body.k-ielts,body.k-jlpt) .top{-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 

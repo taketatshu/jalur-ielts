@@ -926,8 +926,9 @@ nav button[aria-selected="true"],.lv button[aria-pressed="true"]{box-shadow:3px 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link id="tema" rel="stylesheet" href="tema-gelap.css">
 <script>(function(){var m=location.search.match(/tema=(gelap|terang)/);if(m){var l=document.getElementById("tema");l.href=l.href.replace(/tema-[a-z]+[.]css/,"tema-"+m[1]+".css")}})()</script>
+<script>(function(){var L=["amsterdam","shinkansen","london","kyoto","paris","tokyo","alpen"],d=document.documentElement,b=document.getElementById("tema").href;function set(){var m=location.search.match(/latar=(\w+)/),k=m&&L.indexOf(m[1])>=0?m[1]:L[Math.floor(Date.now()/36e5)%L.length];d.style.setProperty("--latar","url(\""+new URL("img/latar-"+k+".svg",b).href+"\")")}set();setInterval(set,6e4)})()</script>
 </head>
-<body>
+<body class="k-ielts">
 <header class="top"><div class="in">
   <div class="appsw" role="navigation" aria-label="Pindah aplikasi"><a href="./">Beranda</a><a href="jlpt/">JLPT N5</a><a href="speaking/">Speaking</a></div>
   <div><h1>IELTS <span id="pfTop" class="pftop" hidden></span></h1><div class="sub">IELTS Academic, target band <span id="tgtTop">7</span> &middot; 5 Nov 2026 &ndash; 27 Jan 2027 &middot; dari B1-B2 menuju C1</div></div>

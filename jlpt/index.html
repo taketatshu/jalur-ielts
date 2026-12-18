@@ -373,6 +373,7 @@ nav button[aria-selected="true"]{box-shadow:3px 3px 0 var(--path)}
 </style>
 <link id="tema" rel="stylesheet" href="../tema-gelap.css">
 <script>(function(){var m=location.search.match(/tema=(gelap|terang)/);if(m){var l=document.getElementById("tema");l.href=l.href.replace(/tema-[a-z]+[.]css/,"tema-"+m[1]+".css")}})()</script>
+<script>(function(){var L=["amsterdam","shinkansen","london","kyoto","paris","tokyo","alpen"],d=document.documentElement,b=document.getElementById("tema").href;function set(){var m=location.search.match(/latar=(\w+)/),k=m&&L.indexOf(m[1])>=0?m[1]:L[Math.floor(Date.now()/36e5)%L.length];d.style.setProperty("--latar","url(\""+new URL("img/latar-"+k+".svg",b).href+"\")")}set();setInterval(set,6e4)})()</script>
 </head>
 <body class="k-jlpt">
 <header class="top"><div class="in"><div class="appsw" role="navigation" aria-label="Pindah aplikasi"><a href="../">Beranda</a><a href="../ielts.html">IELTS</a><a href="../speaking/">Speaking</a></div><div><h1>Nihongo <span class="jp" lang="ja">日本語</span></h1><p class="sub">Bahasa Jepang dari nol sampai JLPT N5 dalam 12 minggu</p></div><div class="hdr-r"><button type="button" class="sync" id="sync" data-act="go:atur"></button><span class="wk" id="wk"></span></div></div></header>

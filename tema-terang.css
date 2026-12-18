@@ -127,5 +127,6 @@ button.sync.warn{color:var(--warn)!important}
 .cont h2{color:var(--ink)!important;text-wrap:balance}
 .cont p{color:var(--muted)!important}
 .cont .go{background:var(--p)!important;color:#FFFFFF!important}
+
 .app .go{color:var(--ink)!important}
 .cont .k{color:var(--muted)!important}
