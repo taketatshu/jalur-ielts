@@ -963,14 +963,21 @@ nav button[aria-selected="true"],.lv button[aria-pressed="true"]{box-shadow:3px 
 .ktcard:hover{border-color:var(--path)}
 .ktcard b{font-size:16px}
 .ktcard svg{width:14px;height:14px;vertical-align:-2px;stroke:var(--good)}
-.ktsrc{font-size:18px;line-height:1.75;padding:12px 14px;border-left:3px solid var(--path);background:var(--path-soft);border-radius:6px;overflow-wrap:anywhere}
-.ktw.ok{color:var(--good)}
+.ktbox{position:relative;margin-top:10px;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:text}
+.ktbox:focus-within{border-color:var(--path);box-shadow:0 0 0 3px var(--path-soft)}
+.ktview{position:relative;font-family:ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace;font-size:21px;line-height:1.9;color:var(--muted);padding:0;height:calc(1.9em * 4);overflow:hidden;overflow-wrap:anywhere;word-break:normal}
+.ktbox.done .ktview{height:auto}
+.ktcap{position:absolute;inset:0;width:100%;height:100%;opacity:0;resize:none;border:0;padding:0;margin:0;font-size:16px;color:transparent;background:transparent;caret-color:transparent;cursor:text}
+.ktbox.done .ktcap{pointer-events:none}
+.ktcar{display:inline-block;width:2px;height:1.1em;margin-right:-2px;vertical-align:-.15em;background:var(--path);animation:ktKedip 1s steps(1) infinite}
+@keyframes ktKedip{50%{opacity:0}}
+@media (max-width:600px){.ktbox{padding:10px 12px}.ktview{font-size:18px}}
+.ktw.ok{color:var(--ink)}
 .ktw.salah{color:var(--bad);text-decoration:underline wavy var(--bad)}
 .ktw.hilang{color:var(--bad);text-decoration:line-through}
-.ktw.cur{border-bottom:2px solid var(--path)}
-.ktc.ok{color:var(--good)}
+.ktw.cur{color:var(--muted)}
+.ktc.ok{color:var(--ink)}
 .ktc.x{color:var(--bad);background:var(--bad-bg);border-radius:2px}
-#ktIn{width:100%;min-height:150px;font:inherit;font-size:17px;line-height:1.6;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;box-sizing:border-box}
 </style>
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
@@ -6904,20 +6911,23 @@ function ktRec(id){S.ketik=S.ketik||{};return S.ketik[id]||(S.ketik[id]={p:0,k:[
 function ktAvg(k){var v=(k||[]).filter(function(x){return x!=null});return v.length?Math.round(v.reduce(function(a,b){return a+b},0)/v.length):0}
 function ktStop(){ktUI.draft="";ktUI.hasil=null}
 /* Warnai teks target sesuai ketikan: kata selesai diselaraskan per kata (kata terlewat tidak menggeser sisanya), kata yang sedang diketik dibandingkan per huruf. */
-function ktWarna(target,input){
+function ktWarna(target,input,akhir){
   var a=ctTok(target),s=ctNorm(input||""),toks=ctTok(s),cur=(!s.trim()||/\s$/.test(s))?null:toks.pop();
   var w=ketikBanding(target,toks.join(" ")).w.filter(function(x){return x.s!=="lebih"}),last=-1,i,h=[];
   for(i=0;i<w.length;i++)if(w[i].s!=="hilang")last=i;
+  if(akhir)last=w.length-1;
   for(i=0;i<a.length;i++){
     if(i<=last)h.push('<span class="ktw '+w[i].s+'">'+esc(a[i])+'</span>');
     else if(i===last+1){
-      if(cur==null){h.push('<span class="ktw cur">'+esc(a[i])+'</span>');continue}
+      if(cur==null){h.push('<span class="ktw cur"><span class="ktcar"></span>'+esc(a[i])+'</span>');continue}
       var t=a[i],c="",j;
       for(j=0;j<Math.max(t.length,cur.length);j++){
+        if(j===cur.length)c+='<span class="ktcar"></span>';
         if(j>=t.length)c+='<span class="ktc x">'+esc(cur[j])+'</span>';
         else if(j>=cur.length)c+=esc(t[j]);
         else c+='<span class="ktc '+(cur[j]===t[j]?'ok':'x')+'">'+esc(t[j])+'</span>';
       }
+      if(cur.length>=t.length)c+='<span class="ktcar"></span>';
       h.push('<span class="ktw cur">'+c+'</span>');
     }else h.push('<span class="ktw">'+esc(a[i])+'</span>');
   }
@@ -6927,7 +6937,7 @@ function ktList(){
   var R=S.ketik||{};
   function card(e){var r=R[e.id],n=e.par.length,p=r?Math.min(r.p,n):0;
     return '<button type="button" class="ktcard" data-ktopen="'+e.id+'"><span class="small">'+(e.task==="2"?e.jenis:KTJENIS[e.jenis])+' · '+(CTTOP[e.topik]||e.topik)+'</span><b>'+esc(e.judul)+'</b><span class="small">'+(p>=n?icoOk()+' selesai · rata-rata '+ktAvg(r.k)+'%':p?'paragraf '+p+' / '+n+' selesai':n+' paragraf')+'</span></button>'}
-  return '<div class="poster"><div class="cthead"><button type="button" class="btn ghost" id="ktTutup">&larr; Menu Soal</button></div><h2>Ketik esai</h2><p class="lead">Salin paragraf contoh band 7+ satu per satu. Tidak ada timer dan tidak ada skor kecepatan. Teks contoh berubah warna saat Anda mengetik: hijau benar, merah salah.</p>'
+  return '<div class="poster"><div class="cthead"><button type="button" class="btn ghost" id="ktTutup">&larr; Menu Soal</button></div><h2>Ketik esai</h2><p class="lead">Salin paragraf contoh band 7+ satu per satu. Tidak ada timer dan tidak ada skor kecepatan. Ketik langsung di atas teks contoh: huruf yang benar menyala terang, yang salah berwarna merah.</p>'
     +'<h3>Writing Task 2</h3><div class="ktgrid">'+KT.filter(function(e){return e.task==="2"}).map(card).join("")+'</div>'
     +'<h3 style="margin-top:18px">Writing Task 1</h3><div class="ktgrid">'+KT.filter(function(e){return e.task==="1"}).map(card).join("")+'</div></div>';
 }
@@ -6941,12 +6951,15 @@ function ktPar(e){
   var p=e.par[i],h=ktUI.hasil;
   return '<div class="poster">'+head
     +'<p class="small" style="margin-top:12px"><b>Paragraf '+(i+1)+' / '+n+'.</b> '+esc(p[1])+'</p>'
-    +'<p id="ktTarget" class="ktsrc" aria-live="off">'+ktWarna(p[0],h?ktUI.draft+" ":ktUI.draft)+'</p>'
-    +'<label for="ktIn" class="small">Ketikan Anda (tempel tidak bisa dipakai)</label><textarea id="ktIn" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"'+(h?' readonly':'')+'>'+esc(ktUI.draft)+'</textarea>'
+    +'<div class="ktbox'+(h?' done':'')+'" id="ktBox"><div id="ktTarget" class="ktview" aria-hidden="true">'+ktWarna(p[0],ktUI.draft,!!h)+'</div>'
+    +'<textarea id="ktIn" class="ktcap" aria-label="Ketikan Anda" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"'+(h?' readonly':'')+'>'+esc(ktUI.draft)+'</textarea></div>'
+    +'<p class="small" style="margin:6px 0 0">'+(h?'Teks berwarna di atas adalah hasil ketikan Anda.':'Ketuk kotak, lalu langsung ketik di atas teks. Enter = selesai paragraf. Tempel tidak bisa dipakai.')+'</p>'
     +'<div class="row" style="margin-top:10px">'+(h?'<button type="button" class="btn" id="ktNext">'+(i<n-1?'Paragraf berikutnya':'Lihat ringkasan')+'</button><button type="button" class="btn ghost" id="ktLagi">Ketik ulang paragraf ini</button>':'<button type="button" class="btn" id="ktCek">Selesai paragraf</button>')+'</div>'
     +(h?'<div id="ktHasil" role="status" style="margin-top:14px"><p><b>Ketepatan: '+h.pct+'%</b>'+(h.pct===100?' &ndash; sempurna.':'')+'</p><div>'+h.w.filter(function(x){return x.s!=="ok"}).map(function(x){return '<span class="ctw '+x.s+'">'+esc(x.t)+(x.s==="salah"?'<small>Anda: '+esc(x.u)+'</small>':x.s==="hilang"?'<small>terlewat</small>':'<small>kelebihan</small>')+'</span>'}).join("")+'</div></div>':'')
     +'</div>';
 }
+/* Jaga baris kursor tetap terlihat: kotak menampilkan beberapa baris dan bergulir saat mengetik, seperti typingtest. */
+function ktGulir(){var v=document.getElementById("ktTarget");if(!v||v.parentNode.classList.contains("done"))return;var c=v.querySelector(".ktcar")||v.querySelector(".cur");if(!c)return;var cs=getComputedStyle(v),lh=parseFloat(cs.lineHeight)||32,ln=Math.round((c.offsetTop-parseFloat(cs.paddingTop))/lh);v.scrollTop=Math.max(0,ln-1)*lh}
 function ktView(){var e=KTID[state.ktv];return e?ktPar(e):ktList()}
 function ktOpen(id){var r=(S.ketik||{})[id],e=KTID[id];ktStop();state.ktv=id;state.ktp=r?Math.min(r.p,e.par.length):0;render();window.scrollTo(0,0)}
 function ktBind(){
@@ -6959,7 +6972,10 @@ function ktBind(){
   var inp=$("ktIn");
   if(inp){
     inp.onpaste=function(ev){ev.preventDefault()};inp.ondrop=function(ev){ev.preventDefault()};
-    inp.oninput=function(){ktUI.draft=inp.value;var t=$("ktTarget");if(t)t.innerHTML=ktWarna(e.par[state.ktp][0],inp.value)};
+    inp.oninput=function(){ktUI.draft=inp.value;var t=$("ktTarget");if(t){t.innerHTML=ktWarna(e.par[state.ktp][0],inp.value);ktGulir()}};
+    inp.onkeydown=function(ev){if(ev.key==="Enter"){ev.preventDefault();if($("ktCek"))$("ktCek").click()}};
+    ktGulir();
+    if(!ktUI.hasil&&!ktUI.noFocus){try{inp.focus({preventScroll:true})}catch(x){}}
   }
   if($("ktCek"))$("ktCek").onclick=function(){
     ktUI.draft=inp.value;if(!ktUI.draft.trim()){inp.focus();return}
