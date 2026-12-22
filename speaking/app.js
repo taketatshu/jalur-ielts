@@ -54,12 +54,13 @@
   var amanUrl = function (u) { return /^https?:\/\//i.test(u || ""); };
 
   /* ---- navigasi ---- */
-  var TABS = [["latih", "Latihan"], ["maju", "Kemajuan"], ["suara", "Suara dan gaya"], ["pel", "Pelajaran"]];
+  var TABS = [["latih", "Latihan", '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>'], ["maju", "Kemajuan", '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'], ["suara", "Suara", '<path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>'], ["pel", "Pelajaran", '<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>']];
+  function ikon(isi) { var s = document.createElement("span"); s.className = "ikon"; s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + isi + "</svg>"; return s; }
   function render() {
     clearInterval(ui.timer); ui.timer = null;
     var nav = $("#nav"); nav.textContent = "";
     TABS.forEach(function (t) {
-      nav.appendChild(h("button", { role: "tab", "aria-selected": ui.tab === t[0] ? "true" : "false", onclick: function () { ui.tab = t[0]; ui.pesan = ""; render(); window.scrollTo(0, 0); } }, t[1]));
+      nav.appendChild(h("button", { role: "tab", "aria-selected": ui.tab === t[0] ? "true" : "false", onclick: function () { ui.tab = t[0]; ui.pesan = ""; render(); window.scrollTo(0, 0); } }, [ikon(t[2]), t[1]]));
     });
     var v = $("#view"); v.textContent = "";
     var layar = { latih: vLatih, maju: vMaju, suara: vSuara, pel: vPel }[ui.tab]();

@@ -113,17 +113,18 @@ nav button[aria-selected="true"]{box-shadow:3px 3px 0 var(--path)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<link id="tema" rel="stylesheet" href="../tema-gelap.css">
+<link id="tema" rel="stylesheet" href="../tema-gelap.css?v=2">
 <script>(function(){var m=location.search.match(/tema=(gelap|terang)/);if(m){var l=document.getElementById("tema");l.href=l.href.replace(/tema-[a-z]+[.]css/,"tema-"+m[1]+".css")}})()</script>
 </head>
 <body class="k-sp">
-<header class="top"><div class="in"><div class="appsw" role="navigation" aria-label="Pindah aplikasi"><a href="../">Beranda</a><a href="../ielts.html">IELTS</a><a href="../jlpt/">JLPT N5</a></div><div><h1>Speaking</h1><p class="sub">Menjelaskan paper dan laporan kerja dengan runtut dan detail</p></div></div></header>
+<header class="top"><div class="in"><button type="button" class="appbtn" aria-expanded="false" aria-controls="appsw" onclick="var o=this.parentNode.classList.toggle('buka');this.setAttribute('aria-expanded',o)">Pindah<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="appsw" id="appsw" role="navigation" aria-label="Pindah aplikasi"><a href="../">Beranda</a><a href="../ielts.html">IELTS</a><a href="../jlpt/">JLPT N5</a></div><div><h1>Speaking</h1><p class="sub">Menjelaskan paper dan laporan kerja dengan runtut dan detail</p></div></div></header>
+<script>(function(){var i=document.querySelector(".top .in"),b=i.querySelector(".appbtn");function t(){i.classList.remove("buka");b.setAttribute("aria-expanded","false")}document.addEventListener("click",function(e){if(!e.target.closest(".appbtn"))t()});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&i.classList.contains("buka")){t();b.focus()}})})()</script>
 <div class="wrap">
   <nav id="nav" role="tablist" aria-label="Menu"></nav>
   <main id="view" aria-live="polite"></main>
 </div>
 <script src="core.js"></script>
 <script src="data.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

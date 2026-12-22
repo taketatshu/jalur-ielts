@@ -72,7 +72,7 @@ function driveCall(body){
 function gLogin(){return gToken(true).then(function(){GD.fid=null;return pull()})}
 function gLogout(){try{if(gTok&&window.google)google.accounts.oauth2.revoke(gTok,function(){})}catch(e){}gTok=null;gExp=0;GD.on=false;GD.fid=null;try{localStorage.removeItem(LS+"-gd");localStorage.removeItem(LS+"-gt")}catch(e){}setSync("off")}
 function setSync(m){LASTSYNC=m;var e=document.getElementById("sync");if(!e)return;
-  e.className="sync"+(m==="fail"||m==="login"?" warn":"");
+  e.className="sync"+(m==="fail"||m==="login"?" warn":"");$("nav").classList.toggle("perlu",m==="fail"||m==="login");
   e.textContent=m==="ok"?"Tersinkron ke Drive":m==="busy"?"Menyinkronkan...":m==="fail"?"Gagal sinkron, data aman di perangkat":m==="login"?"Belum sinkron. Buka Pengaturan":"Sinkron Drive belum aktif"}
 function flush(){
   if(saving&&flushP)return flushP;
@@ -276,7 +276,11 @@ function checks(){var d=day(),tk=task(),due=dueList().length+newLeft();
 
 /* ---------- tampilan ---------- */
 var TABS=[["hari","Hari ini","hari"],["kana","Kana","kana"],["kosakata","Kosakata","vocab"],["kanji","Kanji","kanji"],["gram","Tata bahasa","gram"],["soal","Soal","soal"],["salah","Kesalahan","err"],["atur","Pengaturan","set"]];
-function vNav(){return TABS.map(function(t){return '<button type="button" role="tab" data-act="go:'+t[0]+'" aria-selected="'+(state.tab===t[0])+'">'+ICO[t[2]]+'<span>'+t[1]+'</span></button>'}).join("")}
+/* Di ponsel hanya 5 tab utama + "Lainnya"; tab di LAIN muncul di lembar kecil di atas bilah. Di layar lebar semuanya tampil. */
+var LAIN=["gram","salah","atur"];
+function vNav(){var b=function(t){return '<button type="button" role="tab" data-act="go:'+t[0]+'" aria-selected="'+(state.tab===t[0])+'">'+ICO[t[2]]+'<span>'+t[1]+'</span></button>'},di=function(t){return LAIN.indexOf(t[0])>=0};
+  return TABS.filter(function(t){return !di(t)}).map(b).join("")+'<div class="lain'+(state.lain?" buka":"")+'" id="lain" role="presentation">'+TABS.filter(di).map(b).join("")+'</div>'
+   +'<button type="button" class="lainb'+(LAIN.indexOf(state.tab)>=0?" kini":"")+'" data-act="lain" aria-expanded="'+!!state.lain+'" aria-controls="lain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span>Lainnya</span></button>'}
 function bar(lbl,n,tot){var pc=tot?Math.round(n/tot*100):0;return '<div class="bar"><div class="bar-h"><span>'+lbl+'</span><span class="num">'+n+' / '+tot+'</span></div><div class="bar-t"><i style="width:'+pc+'%"></i></div></div>'}
 function kanaCount(scr){var n=0;KANA.forEach(function(k){var g=scr==="k"?toKata(k.h):k.h,r=S.kana[g];if(r&&r.st>=3)n++});return n}
 function gramDone(){var n=0;D.grammar.forEach(function(g,i){if(g.q.some(function(q,j){var r=S.qr["g:"+i+":"+j];return r&&r.ok}))n++});return n}
@@ -478,12 +482,14 @@ function vAtur(){
 }
 
 /* ---------- render & aksi ---------- */
+document.addEventListener("click",function(e){if(state.lain&&!e.target.closest(".lainb,.lain")){state.lain=false;$("nav").innerHTML=vNav()}});
 function applyTheme(){var r=document.documentElement;if(S.theme==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",S.theme)}
 function render(){
   $("nav").innerHTML=vNav();
   var f={hari:vHari,kana:vKana,kosakata:vKosakata,kanji:vKanji,gram:vGram,soal:vSoal,salah:vSalah,atur:vAtur}[state.tab];
   $("view").innerHTML=f();
-  $("rail").innerHTML=vRail();
+  var fk=state.tab!=="hari";document.body.classList.toggle("fokus",fk);
+  $("rail").innerHTML=fk?"":vRail();
   $("wk").textContent="Minggu "+week()+" dari "+PLANW;
   var n=$("nextBtn")||$("flipBtn");if(n)n.focus({preventScroll:true});
   var vq=$("vq");if(vq)vq.oninput=function(){state.vq=vq.value;$("vlist").innerHTML=vRows()};
@@ -491,11 +497,12 @@ function render(){
   var vs=$("vpVoice");if(vs)vs.onchange=function(){VP.voice=vs.value;vpSave();pickVoice();render()};
   setSync(LASTSYNC);
 }
-function go(tab){state.tab=tab;if(tab!=="soal"&&state.qs&&state.qs.i>=state.qs.items.length)state.qs=null;render();window.scrollTo(0,0)}
+function go(tab){state.tab=tab;state.lain=false;if(tab!=="soal"&&state.qs&&state.qs.i>=state.qs.items.length)state.qs=null;render();window.scrollTo(0,0)}
 function act(a,el){
   var p=a.split(":"),c=p[0],v=p[1];
   switch(c){
     case "go":if(v==="kosakata"){state.vm="kartu";if(state.fc&&state.fc.i>=state.fc.q.length)state.fc=null}go(v);return;
+    case "lain":state.lain=!state.lain;$("nav").innerHTML=vNav();return;
     case "done":var d=day();d.done=d.done?0:1;save();break;
     case "kanaS":state.kanaS=v;if(state.kq&&state.kq.end)state.kq=null;break;
     case "kanaM":state.kanaM=v;break;
