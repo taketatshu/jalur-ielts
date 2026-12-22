@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>html{color-scheme:light}body{margin:0}@media (prefers-color-scheme:dark){html{color-scheme:dark}}</style>
 <title>Speaking</title>
-<meta name="description" content="Latihan menjelaskan paper dan laporan kerja: pilih paper terbuka, susun kerangka bicara, dan nilai dengan Claude.">
+<meta name="description" content="Latihan public speaking dan laporan di rapat dengan bahan jurnal terbuka: susun kerangka, bicara, jawab pertanyaan, dan nilai dengan Claude.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E1A2B'/%3E%3Cpath d='M8 12v8M13 9v14M18 12v8M23 14v4' stroke='%23F4B400' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,20 +111,28 @@ nav button[aria-selected="true"]{box-shadow:3px 3px 0 var(--path)}
   nav button[aria-selected="true"]{background:var(--path-soft);color:var(--ink);box-shadow:inset 0 -3px 0 var(--path)!important}
   body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
+/* Contoh naskah, petunjuk, dan pelajaran */
+.nas{margin:0}.nas>*+*{margin-top:8px}.nas h4{margin-top:16px}
+.nas dl{margin:0}.nas dt{font-weight:700;font-size:13.5px;color:var(--path);margin-top:12px}.nas dd{margin:2px 0 0;max-width:68ch}
+details>.nas{margin-top:10px}
+main ul{margin:0;padding-left:20px}main ul.hist{padding-left:0}main li+li{margin-top:4px}
+details.les+details.les{margin-top:10px}
+details>p{margin-top:8px}
+input[type=number]{width:140px;display:block;margin-top:4px;min-height:44px;border:2px solid var(--edge);border-radius:8px;padding:8px 10px;background:var(--surface)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <link id="tema" rel="stylesheet" href="../tema-gelap.css?v=2">
 <script>(function(){var m=location.search.match(/tema=(gelap|terang)/);if(m){var l=document.getElementById("tema");l.href=l.href.replace(/tema-[a-z]+[.]css/,"tema-"+m[1]+".css")}})()</script>
 </head>
 <body class="k-sp">
-<header class="top"><div class="in"><button type="button" class="appbtn" aria-expanded="false" aria-controls="appsw" onclick="var o=this.parentNode.classList.toggle('buka');this.setAttribute('aria-expanded',o)">Pindah<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="appsw" id="appsw" role="navigation" aria-label="Pindah aplikasi"><a href="../">Beranda</a><a href="../ielts.html">IELTS</a><a href="../jlpt/">JLPT N5</a></div><div><h1>Speaking</h1><p class="sub">Menjelaskan paper dan laporan kerja dengan runtut dan detail</p></div></div></header>
+<header class="top"><div class="in"><button type="button" class="appbtn" aria-expanded="false" aria-controls="appsw" onclick="var o=this.parentNode.classList.toggle('buka');this.setAttribute('aria-expanded',o)">Pindah<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="appsw" id="appsw" role="navigation" aria-label="Pindah aplikasi"><a href="../">Beranda</a><a href="../ielts.html">IELTS</a><a href="../jlpt/">JLPT N5</a></div><div><h1>Speaking</h1><p class="sub">Bicara di depan umum dan laporan di rapat, dari jurnal yang menarik</p></div></div></header>
 <script>(function(){var i=document.querySelector(".top .in"),b=i.querySelector(".appbtn");function t(){i.classList.remove("buka");b.setAttribute("aria-expanded","false")}document.addEventListener("click",function(e){if(!e.target.closest(".appbtn"))t()});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&i.classList.contains("buka")){t();b.focus()}})})()</script>
 <div class="wrap">
   <nav id="nav" role="tablist" aria-label="Menu"></nav>
   <main id="view" aria-live="polite"></main>
 </div>
-<script src="core.js"></script>
-<script src="data.js"></script>
-<script src="app.js?v=2"></script>
+<script src="core.js?v=3"></script>
+<script src="data.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

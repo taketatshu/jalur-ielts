@@ -1,5 +1,5 @@
 /* Konten statis jalur Speaking. STARTER = paper akses terbuka (CC-BY) yang sudah diverifikasi lewat OpenAlex;
-   abstrak disematkan dengan tautan sumber dan lisensinya. "bagian" = kutipan Metode/Hasil/Pembahasan dari teks lengkap (CC-BY), diambil 2026-12-05 dari PDF penerbit atau repositori,
+   abstrak disematkan dengan tautan sumber dan lisensinya. "bagian" = kutipan Metode/Hasil/Pembahasan dari teks lengkap (CC-BY), diambil 2026-12-05 dan 2026-12-23 dari PDF penerbit atau repositori,
    dirapikan (sisa tabel, keterangan gambar, dan potongan kalimat dibuang). "tr" = terjemahan bahasa Indonesia oleh Claude (AI)
    atas abstrak dan kutipan itu; teks diubah dari aslinya, sesuai syarat CC-BY. */
 var SPK_DATA = {
@@ -10,36 +10,161 @@ var SPK_DATA = {
     { id: "crossref", nama: "Crossref" }
   ],
   LESSONS: [
-    { id: "kerangka", judul: "Kerangka: inti, poin, bukti",
-      isi: [
+    {
+      "id": "kerangka",
+      "judul": "Kerangka: inti, poin, bukti",
+      "isi": [
         "Penjelasan yang terlalu inti biasanya hanya berisi kesimpulan. Pendengar tidak punya alasan untuk percaya atau tertarik karena tidak ada yang bisa mereka bayangkan.",
-        "Pakai urutan tetap: (1) inti dalam satu kalimat, (2) tiga poin utama, (3) untuk tiap poin: klaim, bukti, dan contoh, (4) keterbatasan, (5) \"lalu apa\" bagi pekerjaan Anda.",
-        "Tiga poin cukup. Satu poin tanpa bukti sama saja dengan kesimpulan, jadi isi kolom bukti di Penyusun sampai tidak ada yang kosong."
-      ] },
-    { id: "memilih", judul: "Memilih apa yang masuk",
-      isi: [
-        "Paper punya puluhan temuan. Anda tidak perlu menyebut semuanya. Tanyakan pada tiap temuan: apakah ini mengubah keputusan atau pemahaman pendengar saya?",
-        "Pertahankan temuan yang paling kuat buktinya dan paling dekat dengan pekerjaan pendengar. Sisanya cukup disebut sekilas atau dilewati.",
-        "Untuk atasan di rapat, mulai dari dampak (\"lalu apa\") lebih dulu, baru jelaskan bagaimana paper sampai ke sana."
-      ] },
-    { id: "detail", judul: "Mengembangkan detail",
-      isi: [
-        "Ada empat alat untuk mengembangkan sebuah poin: angka (berapa besar), contoh (kasus nyata), pembanding (dibanding apa), dan sebab (mengapa bisa begitu).",
+        "Pakai urutan tetap: inti dalam satu kalimat, tiga poin utama, lalu untuk tiap poin sebutkan klaim, bukti, dan contohnya. Tutup dengan keterbatasan dan \"lalu apa\" bagi pendengar.",
+        "Tiga poin cukup. Poin tanpa bukti sama saja dengan kesimpulan, jadi isi kolom bukti di langkah Susun sampai tidak ada yang kosong."
+      ],
+      "pola": [
+        "Intinya satu: …",
+        "Ada tiga hal yang mendukung ini. Pertama, …",
+        "Buktinya, dari … peserta, …",
+        "Artinya bagi kita, …"
+      ],
+      "contoh": {
+        "sebelum": "Paper ini membahas bersepeda dan emisi. Hasilnya bersepeda lebih ramah lingkungan.",
+        "sesudah": "Intinya satu: bersepeda menggantikan perjalanan mobil, bukan sekadar menambah perjalanan. Buktinya, peneliti mengumpulkan 9858 buku harian perjalanan di tujuh kota Eropa. Makin sering orang bersepeda, makin rendah emisi perjalanannya."
+      }
+    },
+    {
+      "id": "memilih",
+      "judul": "Memilih apa yang masuk",
+      "isi": [
+        "Paper punya puluhan temuan. Anda tidak perlu menyebut semuanya. Tanyakan pada tiap temuan: apakah ini mengubah pemahaman atau keputusan pendengar saya?",
+        "Pertahankan temuan yang buktinya paling kuat dan paling dekat dengan kehidupan atau pekerjaan pendengar. Sisanya cukup disebut sekilas atau dilewati.",
+        "Cara cepat memilih: bayangkan pendengar hanya mengingat satu kalimat besok pagi. Tulis kalimat itu dulu, lalu pilih tiga temuan yang paling menguatkannya."
+      ],
+      "pola": [
+        "Dari banyak temuan, saya ambil tiga yang paling penting.",
+        "Yang paling mengejutkan bagi saya, …",
+        "Bagian teknisnya saya lewati; yang perlu diingat adalah …"
+      ],
+      "contoh": {
+        "sebelum": "Ada SRI, SPI, travel rate, delay rate, delay ratio, rasio V/C, RCI, TTI, dan PTI.",
+        "sesudah": "Ada banyak cara mengukur kemacetan. Yang perlu diingat: semuanya menunjukkan jam sibuk yang serupa, tetapi masing-masing punya kelemahan sendiri."
+      }
+    },
+    {
+      "id": "detail",
+      "judul": "Mengembangkan detail",
+      "isi": [
+        "Ada empat alat untuk mengembangkan sebuah poin: angka (berapa besar), contoh (kasus nyata), pembanding (dibanding apa), dan sebab (mengapa bisa begitu). Pakai paling sedikit dua untuk tiap poin.",
         "Cari angka dan contoh itu di bagian Hasil dan Pembahasan, bukan di abstrak. Abstrak sudah ringkasan, jadi mengulangnya membuat penjelasan Anda tetap tipis.",
+        "Angka baru berarti kalau ada pembandingnya. Setelah menyebut angka, lanjutkan dengan \"bandingkan dengan\" atau \"itu sama dengan\". Satu angka yang dijelaskan lebih kuat daripada lima angka yang dibacakan.",
         "Cek diri: kalau pendengar bertanya \"maksudnya bagaimana?\" pada sebuah poin, poin itu belum cukup dikembangkan."
-      ] },
-    { id: "suara", judul: "Suara dan gaya tampil",
-      isi: [
-        "Tempo: bicara sedikit lebih lambat dari terasa wajar. Jeda satu detik setelah poin penting memberi waktu pendengar mencernanya.",
-        "Intonasi: turunkan nada di akhir kalimat yang selesai, naikkan penekanan pada angka kunci. Kata pengisi (\"eh\", \"jadi\", \"nah\") berkurang bila Anda berani diam sejenak.",
-        "Sikap: berdiri atau duduk tegak, pandang bergantian ke pendengar, tangan bebas. Rekam diri di ponsel dan dengarkan ulang; itu cara tercepat melihat kebiasaan sendiri."
-      ] },
-    { id: "tanya", judul: "Menjawab pertanyaan atasan",
-      isi: [
-        "Pertanyaan yang paling sering muncul: apa buktinya, seberapa besar dampaknya, apa bedanya dengan kondisi kita, dan apa yang harus dilakukan.",
-        "Siapkan satu kalimat untuk tiap pertanyaan itu sebelum rapat. Perintah penilaian Claude juga meminta dua pertanyaan yang mungkin diajukan atasan; latih jawabannya.",
-        "Bila tidak tahu, katakan apa yang Anda ketahui dan kapan Anda akan menjawab lengkap. Itu lebih dipercaya daripada menebak."
-      ] }
+      ],
+      "pola": [
+        "Seberapa besar? …",
+        "Bandingkan dengan …",
+        "Contohnya, …",
+        "Mengapa bisa begitu? Karena …"
+      ],
+      "contoh": {
+        "sebelum": "Mobil adalah penyumbang emisi terbesar.",
+        "sesudah": "Rata-rata satu orang menghasilkan 3,18 kilogram CO2 per hari dari perjalanannya. Sebanyak 2,23 kilogram berasal dari mobil. Bandingkan dengan bersepeda, yang hanya 0,03 kilogram."
+      }
+    },
+    {
+      "id": "buka",
+      "judul": "Membuka dan menutup dengan menarik",
+      "isi": [
+        "Kalimat pertama menentukan apakah orang mendengarkan. Ada tiga pembuka yang aman: pertanyaan yang bisa dijawab pendengar dalam hati, satu angka yang mengejutkan, atau cerita singkat tentang satu orang atau satu kejadian.",
+        "Hindari membuka dengan permintaan maaf, lelucon, atau daftar isi yang panjang. Setelah pembuka, langsung sebut apa yang akan pendengar dapatkan.",
+        "Penutup terbaik kembali ke pembuka atau ke ide utama. Siapkan satu kalimat terakhir dan ucapkan dengan tegas, lalu berhenti. Jangan menambah poin baru di akhir.",
+        "Gugup paling terasa di menit pertama. Latih dua kalimat pembuka sampai lancar tanpa catatan. Sebelum mulai, tarik napas, lihat satu orang, baru bicara."
+      ],
+      "pola": [
+        "Coba ingat perjalanan Anda pagi ini. …",
+        "Satu angka untuk memulai: …",
+        "Setelah ini, Anda akan tahu …",
+        "Jadi, kalau hanya ada satu hal yang Anda ingat hari ini, …"
+      ],
+      "contoh": {
+        "sebelum": "Assalamualaikum, mohon maaf kalau kurang jelas, saya akan menjelaskan paper tentang kemacetan.",
+        "sesudah": "Coba ingat perjalanan Anda pagi ini. Macet atau tidak? Sekarang pertanyaan yang lebih sulit: seberapa macet? Setelah ini, Anda akan tahu mengapa pertanyaan itu tidak punya satu jawaban."
+      }
+    },
+    {
+      "id": "ide",
+      "judul": "Satu ide yang diingat",
+      "isi": [
+        "Pendengar kehilangan perhatian beberapa kali selama Anda bicara. Karena itu, ucapkan ide utama tiga kali dengan kata yang mirip: di awal, di tengah, dan di akhir.",
+        "Beri nomor secara lisan. \"Hal kedua\" membantu orang yang sempat melamun untuk masuk kembali.",
+        "Bedakan ide Anda dari hal yang mirip, supaya tidak tertukar. Contohnya: \"ini bukan tentang membeli teknologi, ini tentang mengubah cara kerja\"."
+      ],
+      "pola": [
+        "Ingat kalimat ini: …",
+        "Hal pertama tadi …. Sekarang yang kedua.",
+        "Ini bukan tentang …, ini tentang …",
+        "Sekali lagi, …"
+      ],
+      "contoh": {
+        "sebelum": "Ada banyak hambatan digitalisasi, seperti budaya, talenta, teknologi, dan lain-lain.",
+        "sesudah": "Ingat kalimat ini: yang sulit diubah bukan mesinnya, tetapi orangnya. Tiga temuan berikut semuanya kembali ke kalimat itu."
+      }
+    },
+    {
+      "id": "rapat",
+      "judul": "Laporan di rapat",
+      "isi": [
+        "Peserta rapat ingin tahu kesimpulannya lebih dulu. Urutannya: kesimpulan, latar singkat, temuan dan bukti, dampak bagi pekerjaan, usulan, lalu risiko. Kalau waktu dipotong, bagian terpenting sudah tersampaikan.",
+        "Jangan menceritakan proses Anda dari awal. Kalimat \"pertama saya mencari paper, lalu saya membaca\" bisa dihapus.",
+        "Pisahkan yang dikatakan paper dari pendapat Anda. Sebut dengan jelas: \"menurut paper ini\" dan \"usulan saya\".",
+        "Usulan yang baik menyebut tindakan yang kecil dan jelas. Sebutkan juga batas temuan, misalnya bila datanya dari negara lain."
+      ],
+      "pola": [
+        "Kesimpulannya, …",
+        "Ini penting dibahas sekarang karena …",
+        "Menurut paper ini, …. Usulan saya, …",
+        "Yang perlu diwaspadai, …"
+      ],
+      "contoh": {
+        "sebelum": "Saya sudah membaca paper tentang kemacetan. Pertama dijelaskan latar belakang, kemudian metode, lalu hasilnya.",
+        "sesudah": "Kesimpulannya, satu ukuran kemacetan tidak cukup. Usulan saya, laporan kita memakai dua ukuran yang saling melengkapi."
+      }
+    },
+    {
+      "id": "suara",
+      "judul": "Suara dan gaya tampil",
+      "isi": [
+        "Tempo: bicara sedikit lebih lambat dari yang terasa wajar. Jeda satu detik setelah poin penting memberi waktu pendengar mencernanya.",
+        "Intonasi: turunkan nada di akhir kalimat yang selesai, dan beri tekanan pada angka kunci. Kata pengisi (\"eh\", \"jadi\", \"nah\") berkurang bila Anda berani diam sejenak.",
+        "Sikap: berdiri atau duduk tegak, pandang pendengar bergantian, tangan bebas. Rekam diri di ponsel dan dengarkan ulang; itu cara tercepat mengenali kebiasaan sendiri.",
+        "Latih satu hal setiap kali. Lima latihan pendek ada di tab Suara."
+      ],
+      "pola": [
+        "(jeda) Angkanya … (jeda)",
+        "Saya ulangi, karena ini penting: …",
+        "Mari kita berhenti sebentar di sini."
+      ],
+      "contoh": {
+        "sebelum": "Jadi eh emisinya itu nah tiga koma delapan belas kilogram per hari jadi sebagian besar dari mobil.",
+        "sesudah": "Emisinya tiga koma delapan belas kilogram per hari. (jeda) Sebagian besar, (jeda) dari mobil."
+      }
+    },
+    {
+      "id": "tanya",
+      "judul": "Menjawab pertanyaan pendengar",
+      "isi": [
+        "Pakai tiga langkah: jawab langsung dalam satu kalimat, beri bukti atau contoh, lalu sebut artinya bagi pendengar.",
+        "Pertanyaan yang sering muncul: apa buktinya, seberapa besar dampaknya, apa bedanya dengan kondisi kita, dan apa yang harus dilakukan. Siapkan satu kalimat untuk masing-masing.",
+        "Bila tidak tahu, katakan apa yang Anda ketahui dan kapan Anda akan menjawab lengkap. Itu lebih dipercaya daripada menebak.",
+        "Bila pertanyaannya tajam, jangan buru-buru membela diri. Ulangi kekhawatirannya dengan kata Anda sendiri, lalu jawab bagian yang paling berguna."
+      ],
+      "pola": [
+        "Ya, …. Alasannya …. Artinya, …",
+        "Angka pastinya tidak ada di paper ini. Yang ada adalah …",
+        "Kekhawatirannya adalah …, dan itu wajar.",
+        "Itu di luar bahasan paper ini, tetapi singkatnya …"
+      ],
+      "contoh": {
+        "sebelum": "Eh, kalau itu saya kurang tahu, mungkin bisa, tergantung.",
+        "sesudah": "Belum tentu berlaku di sini. Datanya dari tujuh kota Eropa. Artinya, kita perlu data sendiri sebelum memakai angkanya."
+      }
+    }
   ],
   CEK: [
     { id: "tempo", label: "Tempo tidak terburu-buru" },
@@ -51,7 +176,564 @@ var SPK_DATA = {
     { id: "sikap", label: "Sikap tubuh tegak dan terbuka" },
     { id: "mata", label: "Pandangan ke pendengar, tidak hanya ke catatan" }
   ],
+  /* Contoh naskah: angka hanya dari teks paper terkait (diperiksa tools/cek/speaking-data.mjs). */
+  CONTOH: [
+    {
+      "id": "W3126913689",
+      "tipis": {
+        "teks": "Paper ini meneliti hubungan bersepeda dan berjalan kaki dengan emisi karbon di beberapa kota Eropa. Hasilnya, orang yang lebih sering bersepeda atau berjalan kaki menghasilkan emisi lebih rendah. Jadi, kita sebaiknya mendorong orang untuk lebih banyak bersepeda.",
+        "kurang": [
+          "Tidak ada angka, jadi pendengar tidak tahu seberapa besar dampaknya.",
+          "Tidak disebut siapa yang diteliti, jadi buktinya terasa lemah.",
+          "Kesimpulannya sudah bisa ditebak. Temuan yang menarik, yaitu bahwa sepeda menggantikan mobil, tidak muncul."
+        ]
+      },
+      "umum": [
+        [
+          "Pembuka",
+          "Bayangkan Anda mengganti satu perjalanan mobil per hari dengan sepeda. Bukan semuanya, satu saja. Seberapa besar bedanya bagi bumi?"
+        ],
+        [
+          "Inti",
+          "Jawabannya ternyata cukup besar, dan itu yang ingin saya bagikan. Satu perjalanan yang diganti sudah berarti."
+        ],
+        [
+          "Masalah",
+          "Selama ini ada keraguan yang masuk akal. Jangan-jangan orang yang bersepeda tetap menyetir seperti biasa, dan sepedanya hanya tambahan. Kalau begitu, emisinya tidak turun."
+        ],
+        [
+          "Cara penelitian",
+          "Untuk menjawabnya, peneliti meminta warga di tujuh kota Eropa mencatat perjalanan harian mereka. Terkumpul 9858 buku harian dengan 34.203 perjalanan."
+        ],
+        [
+          "Temuan 1 dan bukti",
+          "Pertama, mobil mendominasi emisi. Rata-rata satu orang menghasilkan 3,18 kilogram CO2 per hari dari perjalanannya, dan 70% berasal dari mobil. Bersepeda? Hanya 0,03 kilogram."
+        ],
+        [
+          "Temuan 2 dan bukti",
+          "Kedua, sepeda memang menggantikan mobil. Makin banyak orang bersepeda atau berjalan kaki, makin rendah total emisinya. Jadi keraguan tadi terjawab."
+        ],
+        [
+          "Temuan 3 dan bukti",
+          "Ketiga, dampaknya terasa dari perubahan kecil. Orang yang bersepeda satu perjalanan lebih banyak dan menyetir satu perjalanan lebih sedikit, selama 200 hari setahun, menurunkan emisinya sekitar 0,5 ton."
+        ],
+        [
+          "Keterbatasan",
+          "Tentu ada batasnya. Pesertanya banyak yang berpendidikan tinggi, dan pesepeda sengaja diambil lebih banyak. Tidak semua perjalanan mobil juga bisa diganti."
+        ],
+        [
+          "Penutup",
+          "Tetapi pesannya tetap sederhana. Anda tidak perlu menjual mobil Anda. Mulailah dari satu perjalanan, karena satu perjalanan yang diganti sudah berarti."
+        ]
+      ],
+      "rapat": [
+        [
+          "Kesimpulan dulu",
+          "Kesimpulannya, mendorong orang berjalan kaki dan bersepeda benar-benar menurunkan emisi, karena perjalanan itu menggantikan perjalanan bermotor."
+        ],
+        [
+          "Latar singkat",
+          "Ini penting dibahas karena manfaat jalur sepeda dan trotoar sering diragukan. Ada anggapan bahwa pengguna sepeda tetap memakai mobil seperti biasa."
+        ],
+        [
+          "Temuan 1 dan bukti",
+          "Saya sampaikan tiga temuan. Pertama, sumber emisi terbesar adalah mobil. Dari rata-rata 3,18 kilogram CO2 per orang per hari, 2,23 kilogram berasal dari mobil."
+        ],
+        [
+          "Temuan 2 dan bukti",
+          "Kedua, beralih satu perjalanan per hari dari mobil ke sepeda, selama 200 hari setahun, menurunkan emisi sekitar 0,5 ton per orang per tahun."
+        ],
+        [
+          "Temuan 3 dan bukti",
+          "Ketiga, manfaat terbesar datang dari perjalanan dinas, lalu perjalanan sosial dan rekreasi, baru perjalanan ke tempat kerja atau sekolah. Jadi sasaran program tidak cukup hanya pekerja yang pulang pergi."
+        ],
+        [
+          "Dampak bagi pekerjaan",
+          "Artinya bagi kita, usulan fasilitas pejalan kaki dan pesepeda bisa dinilai juga dari sisi emisi, bukan hanya dari sisi kenyamanan."
+        ],
+        [
+          "Usulan",
+          "Usulan saya, kita mulai dari satu langkah kecil: mencatat tujuan perjalanan dalam survei berikutnya, supaya kita tahu perjalanan mana yang paling mungkin dialihkan."
+        ],
+        [
+          "Risiko dan batas",
+          "Yang perlu diwaspadai, datanya dari tujuh kota Eropa, 79% pesertanya setidaknya lulusan sekolah menengah, dan pesepeda sengaja diambil lebih banyak. Angka 0,5 ton tadi tidak bisa langsung dipakai untuk kota di Indonesia. Arahnya bisa kita jadikan acuan, besarannya perlu kita ukur sendiri."
+        ]
+      ]
+    },
+    {
+      "id": "W4309577990",
+      "tipis": {
+        "teks": "Paper ini membahas transformasi digital di industri pelayaran. Industri pelayaran masih tertinggal dibanding industri lain karena banyak hambatan, terutama organisasi dan budaya. Karena itu, perusahaan pelayaran perlu memperbaiki budaya kerja supaya digitalisasi berhasil.",
+        "kurang": [
+          "Kata \"banyak hambatan\" terlalu umum. Hambatan apa, dan seperti apa bentuknya di tempat kerja?",
+          "Tidak ada suara orang yang diwawancarai, padahal itu bagian paling hidup dari paper ini.",
+          "Tidak disebut dari mana kesimpulannya, jadi terdengar seperti pendapat."
+        ]
+      },
+      "umum": [
+        [
+          "Pembuka",
+          "Mana yang lebih sulit diubah: mesin atau manusia? Simpan jawaban Anda sebentar."
+        ],
+        [
+          "Inti",
+          "Hari ini saya ingin menunjukkan bahwa dalam dunia digital, yang sulit diubah bukan mesinnya, tetapi orangnya."
+        ],
+        [
+          "Masalah",
+          "Contohnya industri pelayaran peti kemas. Bank, media, dan toko sudah lebih dulu digital. Pelayaran masih jauh tertinggal. Banyak yang mengira sebabnya teknologi."
+        ],
+        [
+          "Cara penelitian",
+          "Peneliti lalu bertanya langsung kepada para eksekutif senior perusahaan pelayaran. Dari wawancara itu ditemukan 9 hambatan utama."
+        ],
+        [
+          "Temuan 1 dan bukti",
+          "Pertama, teknologinya sudah ada. Seorang eksekutif mengatakan, kurang lebih, tidak ada hambatan teknologi untuk mendigitalkan pelayaran dalam tiga tahun ke depan. Persoalannya adalah bagaimana memakainya."
+        ],
+        [
+          "Temuan 2 dan bukti",
+          "Kedua, orang menolak berubah, dan alasannya manusiawi. Mereka takut kehilangan pekerjaan dan takut kehilangan kendali atas proses yang selama ini mereka kelola."
+        ],
+        [
+          "Temuan 3 dan bukti",
+          "Ketiga, bagian-bagian perusahaan bekerja sendiri-sendiri. Setiap bagian punya caranya sendiri, dan keputusan menjadi lambat. Seorang eksekutif lain mengeluh bahwa orang kadang lebih sulit diubah daripada benda."
+        ],
+        [
+          "Keterbatasan",
+          "Perlu diingat, ini hasil wawancara di satu jenis industri. Penelitian lain pada perusahaan jasa logistik justru menemukan bahwa budaya bukan hambatan teratas."
+        ],
+        [
+          "Dampak bagi pendengar",
+          "Tetapi coba lihat tempat kerja Anda. Adakah aplikasi baru yang akhirnya tidak dipakai? Mungkin aplikasinya tidak salah."
+        ],
+        [
+          "Penutup",
+          "Jadi, sebelum membeli teknologi baru, ajak bicara dulu orang yang akan memakainya. Karena yang sulit diubah bukan mesinnya, tetapi orangnya."
+        ]
+      ],
+      "rapat": [
+        [
+          "Kesimpulan dulu",
+          "Kesimpulannya, hambatan terbesar digitalisasi pelayaran ada pada organisasi dan cara kerja, bukan pada teknologinya."
+        ],
+        [
+          "Latar singkat",
+          "Ini penting dibahas karena pembicaraan tentang digitalisasi biasanya langsung menuju aplikasi dan anggaran. Paper ini menunjukkan ada hal lain yang perlu dibereskan lebih dulu."
+        ],
+        [
+          "Temuan 1 dan bukti",
+          "Dasarnya wawancara dengan eksekutif senior perusahaan pelayaran peti kemas. Ada tiga temuan yang saya anggap paling penting. Pertama, hambatannya terbagi dalam tiga bidang: organisasi, operasional, dan teknologi. Dua yang pertama paling sering disebut."
+        ],
+        [
+          "Temuan 2 dan bukti",
+          "Kedua, penolakan terhadap perubahan dan budaya organisasi menjadi penghalang utama. Sebabnya antara lain ketakutan kehilangan pekerjaan dan keterikatan pada sistem lama."
+        ],
+        [
+          "Temuan 3 dan bukti",
+          "Ketiga, unit kerja yang terkotak-kotak membuat keputusan lambat. Teknologi baru yang dipasang pada proses lama, menurut salah satu eksekutif, jarang membawa perubahan besar."
+        ],
+        [
+          "Dampak bagi pekerjaan",
+          "Artinya bagi kita, kesiapan digital mitra di sektor pelayaran tidak cukup dinilai dari sistem yang mereka miliki. Cara kerja dan koordinasi antarunitnya juga perlu dilihat."
+        ],
+        [
+          "Usulan",
+          "Usulan saya, sebelum program digital berikutnya dimulai, kita petakan dulu proses kerja yang akan berubah dan siapa saja yang terdampak. Setelah itu baru kita pilih aplikasinya."
+        ],
+        [
+          "Risiko dan batas",
+          "Yang perlu diwaspadai, temuan ini berasal dari wawancara di satu segmen industri, jadi tidak otomatis berlaku untuk lembaga pemerintah. Penelitian lain pada perusahaan jasa logistik juga menemukan bahwa budaya bukan hambatan teratas. Jadi, ini bahan untuk memeriksa kondisi kita sendiri, bukan jawaban akhir."
+        ]
+      ]
+    },
+    {
+      "id": "W3033940652",
+      "tipis": {
+        "teks": "Paper ini membandingkan berbagai ukuran kemacetan lalu lintas. Setiap ukuran punya kelebihan dan kekurangan. Hasilnya menunjukkan tren yang serupa. Jadi, pemilihan ukuran kemacetan penting untuk pengelolaan lalu lintas yang berkelanjutan.",
+        "kurang": [
+          "\"Kelebihan dan kekurangan\" tidak dijelaskan. Satu contoh saja sudah membantu.",
+          "Pendengar tidak bisa membayangkan apa yang diukur dan di mana.",
+          "Kalimat terakhir terlalu umum. Lalu apa yang harus dilakukan?"
+        ]
+      },
+      "umum": [
+        [
+          "Pembuka",
+          "Coba ingat perjalanan Anda pagi ini. Macet? Sekarang pertanyaan yang lebih sulit: seberapa macet?"
+        ],
+        [
+          "Inti",
+          "Kita semua bisa merasakan macet, tetapi mengukurnya tidak punya satu jawaban. Itu ide yang ingin saya bagikan."
+        ],
+        [
+          "Masalah",
+          "Mengapa ini penting? Karena macet yang tidak bisa diukur sulit diperbaiki. Pengambil keputusan perlu tahu jalan mana yang harus didahulukan."
+        ],
+        [
+          "Cara penelitian",
+          "Peneliti mengambil satu ruas jalan di Chicago dan mengamatinya selama satu minggu. Kecepatannya diperkirakan dari jejak GPS bus kota. Lalu tujuh ukuran kemacetan dipakai pada jalan yang sama."
+        ],
+        [
+          "Temuan 1 dan bukti",
+          "Pertama, macet itu terasa nyata dalam menit. Saat lengang, ruas itu ditempuh dalam dua menit. Saat jam sibuk, tiga sampai empat menit. Bayangkan itu terjadi di setiap ruas sepanjang perjalanan Anda."
+        ],
+        [
+          "Temuan 2 dan bukti",
+          "Kedua, ketujuh ukuran itu sepakat soal kapan macet terjadi. Jam puncaknya serupa."
+        ],
+        [
+          "Temuan 3 dan bukti",
+          "Ketiga, mereka tidak sepakat soal seberapa parah. Ada ukuran yang mudah dipahami orang awam, tetapi hanya memberi tingkatan, bukan angka yang rinci. Ada juga yang mudah dipahami, tetapi tidak memperhitungkan macet mendadak, misalnya karena kecelakaan."
+        ],
+        [
+          "Keterbatasan",
+          "Perlu diingat, yang diuji hanya satu ruas jalan. Kota lain bisa berbeda."
+        ],
+        [
+          "Penutup",
+          "Jadi, kalau besok Anda membaca berita bahwa sebuah kota makin macet, ajukan satu pertanyaan: diukur dengan cara apa? Karena kita semua bisa merasakan macet, tetapi mengukurnya tidak punya satu jawaban."
+        ]
+      ],
+      "rapat": [
+        [
+          "Kesimpulan dulu",
+          "Kesimpulannya, satu ukuran kemacetan tidak cukup. Kita perlu memilih ukuran sesuai tujuan laporan."
+        ],
+        [
+          "Latar singkat",
+          "Ini penting dibahas karena angka kemacetan sering dipakai untuk menentukan prioritas. Kalau ukurannya berbeda, hasil perbandingannya juga bisa berbeda."
+        ],
+        [
+          "Temuan 1 dan bukti",
+          "Paper ini menguji tujuh ukuran pada data satu ruas jalan di Chicago selama satu minggu, 14 sampai 20 Maret 2018. Ada tiga temuan. Pertama, semua ukuran menunjukkan periode puncak yang serupa. Untuk mengetahui kapan macet terjadi, ukuran apa pun cukup."
+        ],
+        [
+          "Temuan 2 dan bukti",
+          "Kedua, tingkat keparahannya berbeda antarukuran. Untuk membandingkan seberapa parah, kita tidak boleh mencampur ukuran."
+        ],
+        [
+          "Temuan 3 dan bukti",
+          "Ketiga, tiap ukuran punya titik lemah. Ukuran berbasis kecepatan mudah dipahami, tetapi kurang cocok untuk kemacetan yang tidak rutin. Planning time index menggambarkan keandalan waktu tempuh, tetapi perkiraan waktu tambahannya belum tentu selalu andal."
+        ],
+        [
+          "Dampak bagi pekerjaan",
+          "Artinya bagi kita, setiap laporan kemacetan perlu menyebut ukuran yang dipakai. Tanpa itu, angka dari dua daerah tidak bisa dibandingkan."
+        ],
+        [
+          "Usulan",
+          "Usulan saya, kita pakai dua ukuran yang saling melengkapi: satu yang mudah dipahami masyarakat, dan satu yang menggambarkan keandalan waktu tempuh. Kita coba dulu pada satu ruas jalan."
+        ],
+        [
+          "Risiko dan batas",
+          "Yang perlu diwaspadai, paper ini hanya menguji satu ruas jalan non-tol di satu kota, dan penulisnya sendiri menyebut perlu lebih banyak lokasi. Kondisi lalu lintas kita juga berbeda, jadi uji coba kecil tadi memang perlu dilakukan sebelum kita menetapkan ukuran bersama."
+        ]
+      ]
+    }
+  ],
+  TANYA: [
+    {
+      "id": "u1",
+      "situasi": "umum",
+      "t": "Apa artinya ini bagi orang biasa seperti saya?",
+      "balik": "Apakah ini ada gunanya untuk saya?",
+      "cara": "Sebut satu hal yang bisa mereka lakukan atau perhatikan mulai besok."
+    },
+    {
+      "id": "u2",
+      "situasi": "umum",
+      "t": "Dari mana penelitinya tahu? Bagaimana cara mengukurnya?",
+      "balik": "Bisakah saya percaya?",
+      "cara": "Sebut siapa atau apa yang diteliti, berapa banyak, dan di mana, dalam satu kalimat tanpa istilah teknis."
+    },
+    {
+      "id": "u3",
+      "situasi": "umum",
+      "t": "Bukankah hal ini sudah jelas? Apa yang baru?",
+      "balik": "Mengapa saya harus peduli?",
+      "cara": "Sebut satu temuan yang berlawanan dengan dugaan umum atau yang sebelumnya diragukan."
+    },
+    {
+      "id": "u4",
+      "situasi": "umum",
+      "t": "Apakah hasilnya berlaku di Indonesia?",
+      "balik": "Kondisi kita berbeda.",
+      "cara": "Jujur soal lokasi datanya. Pisahkan arah temuan yang mungkin berlaku dari angka yang perlu diukur ulang."
+    },
+    {
+      "id": "u5",
+      "situasi": "umum",
+      "t": "Bisa beri satu contoh nyata?",
+      "balik": "Penjelasannya masih mengambang.",
+      "cara": "Ambil satu kasus dari Hasil atau Pembahasan. Ceritakan sebagai kejadian: siapa, di mana, apa yang terjadi."
+    },
+    {
+      "id": "u6",
+      "situasi": "umum",
+      "t": "Apa kelemahan penelitian ini?",
+      "balik": "Apakah Anda menutupi sesuatu?",
+      "cara": "Sebut satu keterbatasan dengan tenang, lalu jelaskan mengapa kesimpulannya tetap berguna."
+    },
+    {
+      "id": "u7",
+      "situasi": "umum",
+      "t": "Kalau saya hanya boleh mengingat satu hal, apa itu?",
+      "balik": "Terlalu banyak informasi.",
+      "cara": "Ulangi ide utama Anda dalam satu kalimat pendek, lalu berhenti."
+    },
+    {
+      "id": "r1",
+      "situasi": "rapat",
+      "t": "Seberapa yakin kita dengan angka ini?",
+      "balik": "Apakah buktinya cukup kuat?",
+      "cara": "Sebut sumber dan jumlah datanya. Katakan bagian mana yang pasti dan bagian mana yang masih perkiraan."
+    },
+    {
+      "id": "r2",
+      "situasi": "rapat",
+      "t": "Jadi, apa yang harus kita lakukan setelah ini?",
+      "balik": "Laporan ini mengarah ke mana?",
+      "cara": "Sebut satu tindakan kecil yang jelas dan siapa yang sebaiknya memulainya."
+    },
+    {
+      "id": "r3",
+      "situasi": "rapat",
+      "t": "Mengapa ini perlu dibahas sekarang?",
+      "balik": "Apakah ini mendesak?",
+      "cara": "Hubungkan dengan pekerjaan yang sedang berjalan atau kerugian bila ditunda."
+    },
+    {
+      "id": "r4",
+      "situasi": "rapat",
+      "t": "Apa risikonya kalau usulan ini dijalankan?",
+      "balik": "Apakah Anda realistis?",
+      "cara": "Sebut satu risiko terbesar dan satu cara menguranginya. Jangan mengatakan tidak ada risiko."
+    },
+    {
+      "id": "r5",
+      "situasi": "rapat",
+      "t": "Apa bedanya dengan yang sudah kita kerjakan?",
+      "balik": "Jangan-jangan ini pekerjaan ganda.",
+      "cara": "Akui dulu yang sudah ada, lalu sebut satu hal yang belum dicakup."
+    },
+    {
+      "id": "r6",
+      "situasi": "rapat",
+      "t": "Adakah pilihan lain yang lebih murah atau lebih sederhana?",
+      "balik": "Apakah Anda sudah membandingkan?",
+      "cara": "Sebut satu pilihan lain dan alasan Anda memilih yang ini. Bila paper tidak membahas biaya, katakan begitu."
+    },
+    {
+      "id": "r7",
+      "situasi": "rapat",
+      "t": "Data ini dari negara lain. Apa relevansinya dengan kondisi kita?",
+      "balik": "Jangan memaksakan hasil luar negeri.",
+      "cara": "Sebut persamaan dan perbedaannya. Tawarkan cara menguji dalam skala kecil di sini."
+    }
+  ],
+  DRILL: [
+    {
+      "id": "jeda",
+      "judul": "Berhenti di setiap titik",
+      "detik": 45,
+      "cara": "Baca teks ini dengan suara keras. Di setiap titik, berhenti selama satu tarikan napas.",
+      "target": "Tidak ada titik yang terlewati, dan Anda tidak kehabisan napas.",
+      "teks": "Setiap pagi, jalan di depan rumah saya penuh. Bukan oleh mobil. Oleh orang yang menunggu. Mereka menunggu bus yang datang terlambat. Saya bertanya, berapa lama biasanya? Jawabannya selalu sama. Tidak tentu. Di situlah masalahnya. Orang bisa bersabar menunggu lama. Yang sulit adalah menunggu tanpa kepastian."
+    },
+    {
+      "id": "diam",
+      "judul": "Ganti \"eh\" dengan diam",
+      "detik": 60,
+      "cara": "Ceritakan pekerjaan Anda minggu ini selama 60 detik sambil merekam. Setiap kali ingin berkata \"eh\", \"jadi\", atau \"nah\", tutup mulut selama satu detik.",
+      "target": "Dengarkan rekamannya dan hitung kata pengisi. Ulangi sampai jumlahnya tinggal setengah."
+    },
+    {
+      "id": "tekan",
+      "judul": "Pindahkan tekanan kata",
+      "detik": 30,
+      "cara": "Ucapkan kalimat ini tiga kali. Tekan kata \"satu\", lalu \"diganti\", lalu \"berarti\".",
+      "target": "Orang lain bisa menebak kata mana yang Anda tekan.",
+      "teks": "Satu perjalanan yang diganti sudah berarti."
+    },
+    {
+      "id": "akhir",
+      "judul": "Tenaga sampai kata terakhir",
+      "detik": 45,
+      "cara": "Bayangkan pendengar berdiri tiga meter di depan Anda. Ucapkan tiap kalimat tanpa mengecilkan suara di akhir.",
+      "target": "Pada rekaman, kata terakhir tiap kalimat terdengar sejelas kata pertama.",
+      "teks": "Kesimpulannya, kita perlu data sendiri. Usulan saya, kita mulai dari satu ruas jalan. Risikonya kecil, manfaatnya jelas."
+    },
+    {
+      "id": "spontan",
+      "judul": "Jawab tanpa persiapan",
+      "detik": 45,
+      "cara": "Baca pertanyaan ini, tarik napas, lalu langsung jawab: jawaban dulu, alasan, lalu artinya.",
+      "target": "Kalimat pertama Anda sudah menjawab pertanyaannya.",
+      "acak": true
+    }
+  ],
   STARTER: [
+  {
+    "id": "W7154959358",
+    "title": "Causal Drivers of Sinking and Capsizing Accidents Involving Passenger Ships and Roll-on/Roll-off Ferries in Indonesia",
+    "year": 2026,
+    "topik": "pelayaran",
+    "url": "https://doi.org/10.18280/ijsse.160211",
+    "license": "cc-by",
+    "abstract": "This study examined the causal pathways underlying passenger-ship sinking and capsizing/listing accidents in Indonesia during 2018–2021 using the official National Transportation Safety Committee (NTSC) maritime accident database. Of 1,635 recorded incidents across all vessel categories, 586 involved passenger ships, including Roll-on/Roll-off (Ro-Ro) ferries; among these, 265 cases (45%) ended in sinking/capsizing and constituted the analytic dataset. A mixed-method content-analysis design was employed by integrating the Human Factors Analysis and Classification System for Maritime Accidents (HFACS-MA), the Casualty Analysis Support Method for Effective Training (CASMET), and the Systems-Theoretic Accident Model and Processes (STAMP) into a three-domain codebook covering technical/equipment, human/operational, and environmental factors. Cross-case coding of the full passenger-ship sinking/capsizing subset (n = 265) showed that a large share of records contained insufficient narrative detail to assign a specific initiating trigger (T0; n = 127, 47.9%). Among cases with an identifiable trigger, adverse weather/wave/current trigger was the most frequent category (T6; n = 45, 17.0%), followed by hull breach/water ingress/structural failure (T3; n = 32, 12.1%) and instability/cargo shift/capsize without prior mechanical trigger (T7; n = 28, 10.6%). Power-related failures, including blackout/power loss (T1; n = 8, 3.0%) and propulsion/engine/steering failure (T2; n = 3, 1.1%), were less frequent but remained operationally significant as potential initiating triggers in high-consequence accident sequences. However, the KMP Yunicee reconstruction showed that such failures can become highly consequential in high-current corridors by eliminating maneuvering control and narrowing the response window. The dominant pattern was a cascading pathway from an initiating technical trigger to maneuvering-control loss, environmental loading amplification, stability loss, and ultimately sinking/capsizing. These findings indicate that maritime safety interventions should prioritize technical resilience, enforced maintenance and redundancy standards, and condition-based operational limits rather than geographically localized responses alone.",
+    "bagian": {
+      "metode": "The design combined (i) quantitative descriptive summaries (counts and proportions of coded causal factors and outcomes) with (ii) qualitative reconstruction of representative sinking/capsizing narratives to explain how interacting factors form recurrent causal chains. The primary data source was an official maritime accident database covering incidents in Indonesian waters from January 2018 to December 2021, compiled from investigation reports and public records. Each record provided, at a minimum, vessel type, vessel name, incident date, location, and an incident description. Stage 1 (passenger-ship screening): All records were screened to identify incidents involving passenger ships (including Ro-Ro ferries), yielding 586 incidents across accident types. Stage 2 (catastrophic outcome inclusion): The passenger-ship set was then filtered to retain only cases with outcomes explicitly classified as sinking, resulting in 265 incidents. The Human Factors Analysis and Classification System for Maritime Accidents (HFACS-MA) was used to structure human/operational and organizational contributors across levels—including unsafe acts, preconditions, and supervisory/organizational influences; while the Casualty Analysis Support Method for Effective Training (CASMET) supported consistent identification of accident type, initiating event, and outcome descriptors for cross-case comparison.",
+      "hasil": "Of 586 recorded passenger-ship incidents (all accident types), 265 resulted in sinking/capsizing, equivalent to 45% of passenger-ship incidents in the period. The geographic distribution of passenger-ship sinking/capsizing incidents was widely dispersed across the Indonesian archipelago, rather than concentrated in a few fixed locations. The largest single category was T0 (not stated/insufficient information), accounting for 127 cases (47.9%), indicating an important reporting-completeness limitation in the source database. Among cases with an identifiable initiating trigger, the most frequent category was T6 (adverse weather/wave/current trigger) with 45 cases (17.0%), followed by T3 (hull breach/water ingress/structural failure) with 32 cases (12.1%), and T7 (instability/cargo shift/capsize without a prior mechanical trigger) with 28 cases (10.6%). This is particularly important for blackout/power loss and propulsion/engine/steering failure, which together account for only 11 cases (4.2%), but may rapidly create a high-risk vessel state when they occur in narrow waterways, under strong current exposure, or during adverse sea conditions. The blackout itself did not automatically produce sinking; rather, it created a vulnerable vessel state. That state was then amplified by strong currents, limited maneuvering space, and reduced recovery capacity under environmental loading.",
+      "bahas": "Taken together, the cross-case coding and the KMP Yunicee reconstruction indicate that the dominant safety problem is not simply the recurrence of one specific trigger, but the repeated emergence of vulnerable vessel states that can rapidly escalate under environmental loading. Human and organizational factors remain important upstream contributors to these accident pathways. The coded trigger categories should not be interpreted as purely immediate technical events detached from the broader management context. Many initiating conditions are shaped by antecedent decisions related to maintenance regimes, inspection quality, loading control, route planning, and weather-based operational judgment. First, technical and structural resilience should be strengthened to reduce the occurrence and consequences of initiating triggers, including blackout/power loss, propulsion or steering failure, and hull breach/water ingress, through consistently enforced maintenance, inspection, watertight integrity, and redundancy standards for both primary and auxiliary systems. Second, escalation control should be improved by implementing nationwide, condition-based operational limits (weather/sea-state/current thresholds) for passenger-ship routes, supported by real-time environmental information and clear go/no-go decision rules. Future research should quantitatively evaluate the effectiveness of vessel maintenance programs and structured crew training in interrupting this failure sequence."
+    },
+    "tr": {
+      "abstrak": "Studi ini mengkaji jalur penyebab kecelakaan kapal penumpang yang tenggelam dan terbalik/miring di Indonesia selama 2018–2021, dengan memakai basis data resmi kecelakaan laut Komite Nasional Keselamatan Transportasi (KNKT/NTSC). Dari 1.635 insiden yang tercatat untuk semua jenis kapal, 586 melibatkan kapal penumpang, termasuk feri Roll-on/Roll-off (Ro-Ro); 265 di antaranya (45%) berakhir tenggelam/terbalik dan menjadi data yang dianalisis. Penelitian memakai analisis isi dengan metode campuran, yang menggabungkan Human Factors Analysis and Classification System for Maritime Accidents (HFACS-MA), Casualty Analysis Support Method for Effective Training (CASMET), dan Systems-Theoretic Accident Model and Processes (STAMP) ke dalam buku kode tiga ranah: faktor teknis/peralatan, manusia/operasional, dan lingkungan. Pengodean lintas kasus atas seluruh 265 kejadian menunjukkan bahwa banyak catatan tidak memuat uraian yang cukup untuk menentukan pemicu awalnya (T0; n = 127, 47,9%). Di antara kasus yang pemicunya dapat dikenali, cuaca buruk/gelombang/arus paling sering muncul (T6; n = 45, 17,0%), disusul kebocoran lambung/air masuk/kerusakan struktur (T3; n = 32, 12,1%) dan ketidakstabilan/muatan bergeser/terbalik tanpa pemicu mekanis sebelumnya (T7; n = 28, 10,6%). Gangguan tenaga, termasuk mati listrik/hilang daya (T1; n = 8, 3,0%) dan kegagalan propulsi/mesin/kemudi (T2; n = 3, 1,1%), lebih jarang terjadi, tetapi tetap penting secara operasional sebagai pemicu awal pada rangkaian kecelakaan berdampak besar. Rekonstruksi kasus KMP Yunicee memperlihatkan bahwa kegagalan semacam itu dapat berakibat sangat besar di jalur berarus kuat karena menghilangkan kendali olah gerak dan mempersempit waktu untuk merespons. Pola yang dominan adalah rangkaian beruntun: pemicu teknis awal, hilangnya kendali olah gerak, beban lingkungan yang memperparah, hilangnya stabilitas, lalu kapal tenggelam/terbalik. Temuan ini menunjukkan bahwa upaya keselamatan pelayaran perlu mengutamakan ketahanan teknis, penegakan standar perawatan dan sistem cadangan, serta batas operasi berdasarkan kondisi, bukan hanya penanganan di lokasi tertentu.",
+      "metode": "Rancangan penelitian menggabungkan (i) ringkasan deskriptif kuantitatif (jumlah dan proporsi faktor penyebab serta akibat yang sudah dikodekan) dengan (ii) rekonstruksi kualitatif atas narasi kejadian tenggelam/terbalik yang representatif, untuk menjelaskan bagaimana faktor-faktor yang saling berinteraksi membentuk rantai sebab yang berulang. Sumber data utamanya adalah basis data resmi kecelakaan laut yang mencakup insiden di perairan Indonesia dari Januari 2018 sampai Desember 2021, disusun dari laporan investigasi dan catatan publik. Setiap catatan setidaknya memuat jenis kapal, nama kapal, tanggal kejadian, lokasi, dan uraian kejadian. Tahap 1 (penyaringan kapal penumpang): semua catatan disaring untuk menemukan insiden yang melibatkan kapal penumpang (termasuk feri Ro-Ro), dan diperoleh 586 insiden dari berbagai jenis kecelakaan. Tahap 2 (pemilihan akibat yang fatal): kumpulan data kapal penumpang itu disaring lagi sehingga hanya tersisa kasus yang akibatnya secara tegas digolongkan sebagai tenggelam, yaitu 265 insiden. Human Factors Analysis and Classification System for Maritime Accidents (HFACS-MA) dipakai untuk menyusun faktor manusia/operasional dan organisasi di berbagai tingkat, termasuk tindakan tidak aman, prakondisi, serta pengaruh pengawasan/organisasi. Sementara itu, Casualty Analysis Support Method for Effective Training (CASMET) membantu mengenali jenis kecelakaan, kejadian awal, dan uraian akibat secara konsisten agar kasus dapat dibandingkan.",
+      "hasil": "Dari 586 insiden kapal penumpang yang tercatat (semua jenis kecelakaan), 265 berakhir tenggelam/terbalik, setara dengan 45% insiden kapal penumpang pada periode itu. Sebaran geografis kejadian kapal penumpang tenggelam/terbalik sangat luas di seluruh kepulauan Indonesia, bukan terpusat di beberapa lokasi tetap. Kategori tunggal terbesar adalah T0 (tidak disebutkan/informasi tidak cukup), yaitu 127 kasus (47,9%), yang menunjukkan keterbatasan penting pada kelengkapan pelaporan di basis data sumber. Di antara kasus yang pemicu awalnya dapat dikenali, kategori yang paling sering adalah T6 (pemicu cuaca buruk/gelombang/arus) dengan 45 kasus (17,0%), disusul T3 (kebocoran lambung/air masuk/kerusakan struktur) dengan 32 kasus (12,1%), dan T7 (ketidakstabilan/muatan bergeser/terbalik tanpa pemicu mekanis sebelumnya) dengan 28 kasus (10,6%). Hal ini terutama penting untuk mati listrik/hilang daya dan kegagalan propulsi/mesin/kemudi. Keduanya hanya berjumlah 11 kasus (4,2%), tetapi dapat dengan cepat membuat kapal berada dalam keadaan berisiko tinggi bila terjadi di perairan sempit, di bawah arus kuat, atau saat kondisi laut buruk. Mati listrik itu sendiri tidak otomatis membuat kapal tenggelam; yang terjadi, kapal menjadi rentan. Keadaan rentan itu lalu diperparah oleh arus kuat, ruang olah gerak yang terbatas, dan berkurangnya kemampuan pulih di bawah beban lingkungan.",
+      "bahas": "Secara keseluruhan, pengodean lintas kasus dan rekonstruksi KMP Yunicee menunjukkan bahwa masalah keselamatan yang dominan bukan sekadar berulangnya satu pemicu tertentu, melainkan berulangnya keadaan kapal yang rentan, yang dapat memburuk dengan cepat di bawah beban lingkungan. Faktor manusia dan organisasi tetap menjadi penyumbang penting di hulu jalur kecelakaan ini. Kategori pemicu yang dikodekan tidak boleh ditafsirkan semata-mata sebagai kejadian teknis sesaat yang terlepas dari konteks pengelolaan yang lebih luas. Banyak kondisi awal dibentuk oleh keputusan sebelumnya mengenai pola perawatan, mutu inspeksi, pengendalian muatan, perencanaan rute, dan pertimbangan operasional berdasarkan cuaca. Pertama, ketahanan teknis dan struktur perlu diperkuat untuk mengurangi kemunculan dan dampak pemicu awal, termasuk mati listrik/hilang daya, kegagalan propulsi atau kemudi, dan kebocoran lambung/air masuk, melalui penegakan yang konsisten atas standar perawatan, inspeksi, kekedapan air, dan sistem cadangan, baik untuk sistem utama maupun bantu. Kedua, pengendalian agar keadaan tidak memburuk perlu ditingkatkan dengan menerapkan batas operasi berbasis kondisi secara nasional (ambang cuaca/keadaan laut/arus) untuk rute kapal penumpang, didukung informasi lingkungan waktu nyata dan aturan yang jelas tentang boleh atau tidaknya berlayar. Penelitian selanjutnya perlu menilai secara kuantitatif seberapa efektif program perawatan kapal dan pelatihan awak yang terstruktur dalam memutus rangkaian kegagalan ini."
+    }
+  },
+  {
+    "id": "W4396722443",
+    "title": "Revealing the impact of losses on flexible pavement due to vehicle overloading",
+    "year": 2024,
+    "topik": "jalan",
+    "url": "https://doi.org/10.15587/1729-4061.2024.299653",
+    "license": "cc-by",
+    "abstract": "Pavement overload has become a significant concern in Indonesia due to its damaging effects on the pavement system, where most roads use flexible pavements. Meanwhile, overloading is also typical in other developing countries, causing everything from damage to accidents to the detriment of road users and operators. The current problem is that there is no definite knowledge of handling these overloaded vehicles, which has adverse effects. Therefore, this study aims to reveal the impact of losses caused by overloaded vehicles on flexible pavement. This research uses vehicle traffic load data to examine actual conditions in the field, which are converted to axle load values for each vehicle and used to determine pavement condition using the truck factor approach, mechanistic-empirical design, pavement smoothness level, and the impact of overloading due to fuel consumption by vehicles on flexible pavement. The results show that overloaded vehicles harm the flexible pavement. The increase in truck factor values for all vehicles in overloaded vehicles beyond the maximum allowable load results in more damage to the flexible pavement with an increase in truck factor values up to 83 %. The effect of overloading can be mitigated by increasing the thickness of the asphalt layer and the modulus of asphalt, so it is essential to pay attention to the quality of asphalt in anticipation of this overloading. To anticipate the overload phenomenon, it was found that the thickness of the asphalt overlay in the range of 170–205 mm could mitigate this detrimental effect. In addition, overloading affects the flexible pavement roughness and vehicle fuel consumption. Increased roughness and fuel consumption will increase road maintenance costs and affect driving comfort and safety. In addition, excessive fuel consumption can pollute the surrounding environment",
+    "bagian": {
+      "metode": "The research methodology employs a mechanistic approach that leverages load data from heavy vehicles traversing the pavement and elucidates the elements contributing to flexible pavement degradation. The Equivalent Single Axle Load (ESAL) model is employed for vehicles, the MEPDG model for predicting damage, and the RSI model for predicting excess fuel consumption. The investigation was carried out on Indonesia’s national highways, and Table 1 presents the prescribed upper limit for the load capacity of each truck category. Data from the WIM tool was used to determine the weight of each passing vehicle obtained from the relevant Department of Public Works and Highways displayed in Fig. 1, which is used to recognize the load distribution of each type of heavy vehicle, and the IRI value is used to describe the pavement condition.",
+      "hasil": "The occurrence of overloading contributes to an increase in the truck factor, exceeding 80 %, as depicted in Fig. 4 for vehicle 7B. In contrast, for vehicles 6B, 7A, and 7C, the truck factor ranges from 60 % to 70 %. Typically, a thickness of approximately 83 mm supports normal loads. However, an overloaded vehicle load at the start of the year necessitates a thickness of 89 mm, which increases to 102 mm by year 10, representing a 16 % increase. The cost has a maximum increase of 24 % due to overloading of vehicles. After evaluating four thickness variations for the 10-year design plan, only two thicknesses meet the criteria, 173 mm and 203 mm. Therefore, to ensure the thickness of the additional layer, it is advisable to use a layer thickness range of 170–205 mm on road sections with overload conditions. From an initial 6.37 m/km in the 10th year due to normal load, the difference in the increase in IRI values for all segments averaged overload increased to 11.95 m/km, while the rise due to normal load was 10.55 m/km. This excess fuel consumption reaches 22 % at year 10, with a 6 % difference from the standard vehicle load.",
+      "bahas": "Increasing the number of vehicle axles and wheels evenly distributes the vehicle’s weight over a larger area of the road surface, thereby reducing the stress at the point of contact between the tires and the pavement that results in road damage. Overloaded vehicles significantly increase the damage to the road, which affects the driving comfort and safety of road users. This is confirmed by the correlation between vehicle overloading and accidents and their severity. The limitation of this research is that traffic calculations still use the Equivalent Single Axle concept, resulting in the weakness of calculations that are less accurate than the Axle Load Spectra concept related to the use of MEPDG, and local calibration is needed to improve the accuracy of its application at each location. The overloading of vehicles traveling on flexible pavements dramatically influences the thickness of the asphalt layer and the material strength of the asphalt compared to the granular thickness and subgrade strength. So, to reduce the effect of overloading, it is necessary to focus on asphalt quality in new road construction and maintenance. The need for additional layer thickness and increased costs on flexible pavements increases by more than 7 % due to overloading; an alternative solution for recommending different layer thicknesses due to overloading is 170–205 mm."
+    },
+    "tr": {
+      "abstrak": "Beban berlebih pada perkerasan jalan menjadi masalah besar di Indonesia karena merusak sistem perkerasan, yang sebagian besar berupa perkerasan lentur. Muatan berlebih juga umum terjadi di negara berkembang lain dan menimbulkan berbagai akibat, dari kerusakan sampai kecelakaan, yang merugikan pengguna dan penyelenggara jalan. Masalahnya saat ini, belum ada pengetahuan yang pasti tentang cara menangani kendaraan bermuatan lebih ini, padahal dampaknya buruk. Karena itu, studi ini bertujuan mengungkap besarnya kerugian yang ditimbulkan kendaraan bermuatan lebih pada perkerasan lentur. Penelitian ini memakai data beban lalu lintas kendaraan untuk memeriksa kondisi nyata di lapangan. Data itu diubah menjadi nilai beban sumbu untuk tiap kendaraan, lalu dipakai untuk menentukan kondisi perkerasan dengan pendekatan truck factor, desain mekanistik-empiris, tingkat kerataan perkerasan, serta dampak muatan berlebih terhadap konsumsi bahan bakar kendaraan di perkerasan lentur. Hasilnya menunjukkan bahwa kendaraan bermuatan lebih merusak perkerasan lentur. Nilai truck factor naik pada semua kendaraan yang muatannya melebihi batas maksimum, sehingga perkerasan lentur makin rusak, dengan kenaikan truck factor sampai 83%. Dampak muatan berlebih dapat dikurangi dengan menambah tebal lapisan aspal dan modulus aspal, sehingga mutu aspal perlu diperhatikan untuk mengantisipasinya. Untuk mengantisipasi fenomena ini, lapis tambah aspal setebal 170–205 mm ditemukan dapat meredam dampak buruk tersebut. Selain itu, muatan berlebih memengaruhi kekasaran perkerasan lentur dan konsumsi bahan bakar kendaraan. Kekasaran dan konsumsi bahan bakar yang meningkat akan menaikkan biaya pemeliharaan jalan serta memengaruhi kenyamanan dan keselamatan berkendara. Konsumsi bahan bakar yang berlebihan juga dapat mencemari lingkungan sekitar.",
+      "metode": "Metode penelitian ini memakai pendekatan mekanistik yang memanfaatkan data beban kendaraan berat yang melintasi perkerasan dan menjelaskan unsur-unsur yang menyebabkan menurunnya mutu perkerasan lentur. Model Equivalent Single Axle Load (ESAL) dipakai untuk kendaraan, model MEPDG untuk memprediksi kerusakan, dan model RSI untuk memprediksi kelebihan konsumsi bahan bakar. Penelitian dilakukan di jalan nasional Indonesia, dan Tabel 1 menyajikan batas atas daya angkut yang ditetapkan untuk setiap golongan truk. Data dari alat WIM (weigh-in-motion, penimbang kendaraan yang sedang bergerak) dipakai untuk menentukan berat setiap kendaraan yang melintas. Data ini diperoleh dari dinas pekerjaan umum dan jalan yang terkait, ditampilkan di Gambar 1, dan dipakai untuk mengenali sebaran beban tiap jenis kendaraan berat. Nilai IRI (indeks kekasaran jalan) dipakai untuk menggambarkan kondisi perkerasan.",
+      "hasil": "Muatan berlebih ikut menaikkan truck factor hingga lebih dari 80% pada kendaraan 7B, seperti terlihat di Gambar 4. Sementara itu, untuk kendaraan 6B, 7A, dan 7C, kisarannya 60% sampai 70%. Umumnya, tebal sekitar 83 mm cukup untuk menahan beban normal. Namun, beban kendaraan berlebih sudah membutuhkan tebal 89 mm pada awal tahun, lalu naik menjadi 102 mm pada tahun ke-10, atau bertambah 16%. Biaya naik paling tinggi 24% akibat kendaraan bermuatan lebih. Setelah empat variasi tebal untuk rencana desain 10 tahun dievaluasi, hanya dua yang memenuhi kriteria, yaitu 173 mm dan 203 mm. Karena itu, untuk memastikan tebal lapis tambah, disarankan memakai kisaran 170–205 mm pada ruas jalan yang mengalami muatan berlebih. Dari nilai awal 6,37 m/km, rata-rata IRI semua segmen pada tahun ke-10 naik menjadi 11,95 m/km dengan muatan berlebih, sedangkan dengan beban normal menjadi 10,55 m/km. Kelebihan konsumsi bahan bakar mencapai 22% pada tahun ke-10, dengan selisih 6% dari beban kendaraan standar.",
+      "bahas": "Menambah jumlah sumbu dan roda kendaraan membuat berat kendaraan terbagi rata ke permukaan jalan yang lebih luas, sehingga mengurangi tegangan di titik kontak antara ban dan perkerasan yang menyebabkan kerusakan jalan. Kendaraan bermuatan lebih secara signifikan memperparah kerusakan jalan, yang memengaruhi kenyamanan dan keselamatan pengguna jalan. Hal ini diperkuat oleh adanya hubungan antara muatan berlebih dengan kecelakaan dan tingkat keparahannya. Keterbatasan penelitian ini adalah perhitungan lalu lintasnya masih memakai konsep Equivalent Single Axle, sehingga hasilnya kurang akurat dibandingkan konsep Axle Load Spectra yang terkait dengan penggunaan MEPDG. Kalibrasi lokal juga diperlukan agar penerapannya lebih akurat di setiap lokasi. Muatan berlebih pada kendaraan yang melintasi perkerasan lentur sangat memengaruhi tebal lapisan aspal dan kekuatan bahan aspal, dibandingkan dengan tebal lapisan berbutir dan kekuatan tanah dasar. Jadi, untuk mengurangi dampak muatan berlebih, mutu aspal perlu menjadi perhatian dalam pembangunan jalan baru dan pemeliharaan. Kebutuhan tebal lapisan tambahan dan kenaikan biaya pada perkerasan lentur bertambah lebih dari 7% akibat muatan berlebih; solusi alternatif yang disarankan untuk tebal lapisan akibat muatan berlebih adalah 170–205 mm."
+    }
+  },
+  {
+    "id": "W4387783303",
+    "title": "Spatial Analysis of Accessibility for Public Transportation, A Case Study in Jakarta, Bus Rapid Transit System (Transjakarta), Indonesia",
+    "year": 2023,
+    "topik": "angkutan kota",
+    "url": "https://doi.org/10.3844/jcssp.2023.1190.1202",
+    "license": "cc-by",
+    "abstract": "Integrating public transportation has become a prevalent aspect of urban expansion in developed and developing countries. There are numerous benefits associated with implementing public transportation systems within urban areas, which may serve as a viable solution to address various traffic-related issues. Nevertheless, certain nations that have adopted public transportation encounter accessibility issues affecting the efficiency of such services. The authors have conducted a case study on the public transportation system of Jakarta, explicitly focusing on the Bus Rapid Transit (BRT)/Transjakarta. The mode above of transportation is widely recognised as a prominent public transit system in Jakarta, frequently utilised by a significant portion of the populace to address. The authors applied spatial analysis techniques to evaluate the accessibility of public transportation in Jakarta. The assessment was conducted using the city concept of 5, 10, and 15 min and relied on open spatial data provided by the Jakarta Government. The results demonstrate that the accessibility evaluates the nearby BRT stations' roads and walkways on a standard scale. It revealed that just 41% of Jakarta's network could be used to access public transit (BRT), while over 58% of BRT stations are inaccessible or have a poor network connection. Furthermore, according to the analysis of accessibility overlaid by district (area/Ha), 33,37 Ha (51%) of Jakarta's total area is described as being inaccessible for BRT services, compared to 24% for the accessible region. At last, the authors conduct a K-means clustering analysis on the districts to identify clusters of accessible and inaccessible districts.",
+    "bagian": {
+      "metode": "To evaluate the impact of bus rapid transit on station accessibility, the authors use the GIS method combining spatial analysis and network analysis (García-Palomares et al., 2018; Targa, 2003; Torinos-Aguado et al., 2022). Based on research by (Chen, 2018; Kaszczyszyn and Sypion-Dutkowska, 2019; Tiran et al., 2022), a distance of 400 m was selected for this study as the separation between bus stop points for a range of accessibility, necessitating a 5-minute walk to the next public transportation stop (Table 2). Then, network distance analysis will be used to assess the people's accessibility to reach the bus station within a four-time classification, 0-5 min (accessible), 5-10 min (moderate), 10-15 min (poor accessibility), and >15 min is inaccessible. Besides, the accessibility map based on served service will describe a coverage area using the distance analysis and proximity analysis (buffer) based on standard (Table 2), <400 m (accessible), 400-800 m (adequate), 800-1200 m (poor), and >1200 m (not accessible).",
+      "hasil": "A total of 15822 km of roads and trails were examined; of them, 3914 km (or 25%) were rated as being very accessible to bus stop stations, while 2614 km (16%) were rated as being moderately accessible. 1987 km (13%) of streets and walkways had poor accessibility, while 7307 km (46%) of those were classed as having inadequate bus access. For instance, the Senen district has 355 Ha of the highest accessible area for BRT services from the total area of Senen, 435 Ha (81,61%), and it is followed by Gambir and Setia Budi districts, around 70 and 64%, respectively. Nevertheless, more than 50% of BRT services are currently provided in the following locations: Senen, Sawah Besar, Gambir, Matraman, Setia Budi, Jatinegara, Taman Sari, and Cempaka Putih. Less than 50% of the territory is covered by BRT services in the other districts. Out of the 42 districts in Jakarta (Table 6), 25 districts are within walking distance of less than 10 min to reach BRT stations and accessible services within a distance of fewer than 800 meters. Conversely, there exist 17 districts that are not easily accessible in terms of reaching BRT stops and go.",
+      "bahas": "This generally implies that the majority of Jakarta's roadways are too challenging (inaccessible) to be accessed by foot for public transportation (BRT). Overall, these results mean that many roads/ networks are inaccessible for walking to the BRT station because people need more time >15 mins to walk to the nearest station. Due to this, some individuals may prefer using their automobiles to go to their destinations or activities than using public transportation of BRT. BRT accessibility can be improved by integrating all modes of public transportation or evaluating, adding, and revising the bus station to meet the new demand for public transportation accessible. For instance, Cilincing, Cakung, Kalideres, Cengkareng, Jagakarsa, Kembangan, and Pesanggrahan may have a high population and limited accessibility to the BRT system as public transportation, which might be potential demand for BRT passengers, and depending on the potential access (0-10 min by walking time), the Jakarta Government can strengthen and improve the accessibility via road/network access or improve the BRT stations close to demand access. The drawback of this strategy is that the kind of network layers are lacking. However, the authors will study more to improve the accuracy of this analysis."
+    },
+    "tr": {
+      "abstrak": "Integrasi angkutan umum telah menjadi bagian yang lazim dari perluasan kota di negara maju maupun berkembang. Penerapan sistem angkutan umum di perkotaan membawa banyak manfaat dan dapat menjadi solusi yang layak untuk berbagai masalah lalu lintas. Namun, sejumlah negara yang sudah menerapkannya menghadapi masalah aksesibilitas yang memengaruhi efisiensi layanan. Penulis melakukan studi kasus pada sistem angkutan umum Jakarta, khususnya Bus Rapid Transit (BRT)/Transjakarta. Moda ini dikenal luas sebagai sistem angkutan umum utama di Jakarta dan sering dipakai oleh sebagian besar penduduk. Penulis memakai teknik analisis spasial untuk menilai aksesibilitas angkutan umum di Jakarta. Penilaian dilakukan dengan konsep kota 5, 10, dan 15 menit, berdasarkan data spasial terbuka dari Pemerintah Jakarta. Aksesibilitas dinilai dari jalan dan jalur pejalan kaki di sekitar stasiun BRT dengan skala standar. Hasilnya, hanya 41% jaringan jalan Jakarta yang dapat dipakai untuk mengakses angkutan umum (BRT), sedangkan lebih dari 58% tidak terjangkau atau koneksi jaringannya buruk. Selain itu, menurut analisis aksesibilitas per kecamatan (luas/Ha), 33,37 Ha (51%) dari total wilayah Jakarta tergolong tidak terjangkau layanan BRT [angka hektare ditulis persis seperti di abstrak aslinya; pegang persentasenya], dibandingkan 24% untuk wilayah yang terjangkau. Terakhir, penulis melakukan analisis klaster K-means atas kecamatan untuk mengenali kelompok kecamatan yang terjangkau dan yang tidak.",
+      "metode": "Untuk menilai dampak bus rapid transit terhadap aksesibilitas stasiun, penulis memakai metode GIS yang menggabungkan analisis spasial dan analisis jaringan (García-Palomares dkk., 2018; Targa, 2003; Torinos-Aguado dkk., 2022). Berdasarkan penelitian Chen (2018), Kaszczyszyn dan Sypion-Dutkowska (2019), serta Tiran dkk. (2022), jarak 400 m dipilih dalam studi ini sebagai jarak antartitik pemberhentian bus untuk kisaran aksesibilitas, yang setara dengan 5 menit berjalan kaki ke pemberhentian angkutan umum berikutnya (Tabel 2). Selanjutnya, analisis jarak jaringan dipakai untuk menilai kemudahan orang mencapai stasiun bus dalam empat kelas waktu: 0–5 menit (terjangkau), 5–10 menit (sedang), 10–15 menit (aksesibilitas buruk), dan lebih dari 15 menit (tidak terjangkau). Selain itu, peta aksesibilitas berdasarkan wilayah layanan menggambarkan daerah cakupan dengan analisis jarak dan analisis kedekatan (buffer) menurut standar di Tabel 2: kurang dari 400 m (terjangkau), 400–800 m (memadai), 800–1.200 m (buruk), dan lebih dari 1.200 m (tidak terjangkau).",
+      "hasil": "Sebanyak 15.822 km jalan dan jalur diperiksa. Dari jumlah itu, 3.914 km (25%) dinilai sangat mudah menjangkau halte bus, sedangkan 2.614 km (16%) dinilai cukup terjangkau. Sepanjang 1.987 km (13%) jalan dan jalur pejalan kaki memiliki aksesibilitas buruk, sedangkan 7.307 km (46%) digolongkan tidak memiliki akses bus yang memadai. Sebagai contoh, Kecamatan Senen memiliki 355 Ha wilayah dengan akses tertinggi ke layanan BRT dari total luas 435 Ha (81,61%), disusul Kecamatan Gambir dan Setia Budi, masing-masing sekitar 70% dan 64%. Layanan BRT mencakup lebih dari 50% wilayah di Senen, Sawah Besar, Gambir, Matraman, Setia Budi, Jatinegara, Taman Sari, dan Cempaka Putih. Di kecamatan lainnya, kurang dari 50% wilayah yang tercakup layanan BRT. Dari 42 kecamatan di Jakarta (Tabel 6), 25 kecamatan berada dalam jarak jalan kaki kurang dari 10 menit ke stasiun BRT, dengan layanan yang terjangkau dalam jarak kurang dari 800 meter. Sebaliknya, ada 17 kecamatan yang tidak mudah menjangkau halte BRT.",
+      "bahas": "Secara umum, ini berarti sebagian besar jalan di Jakarta terlalu sulit (tidak terjangkau) untuk dilalui dengan berjalan kaki menuju angkutan umum (BRT). Secara keseluruhan, hasil ini menunjukkan bahwa banyak jalan/jaringan tidak memungkinkan orang berjalan kaki ke stasiun BRT karena butuh waktu lebih dari 15 menit untuk mencapai stasiun terdekat. Akibatnya, sebagian orang mungkin lebih suka memakai mobil sendiri ke tujuan atau kegiatan mereka daripada naik BRT. Aksesibilitas BRT dapat ditingkatkan dengan mengintegrasikan semua moda angkutan umum, atau dengan mengevaluasi, menambah, dan menata ulang stasiun bus agar memenuhi kebutuhan baru akan angkutan umum yang terjangkau. Misalnya, Cilincing, Cakung, Kalideres, Cengkareng, Jagakarsa, Kembangan, dan Pesanggrahan mungkin berpenduduk banyak tetapi aksesnya ke sistem BRT terbatas, sehingga bisa menjadi permintaan potensial penumpang BRT. Bergantung pada potensi akses (0–10 menit berjalan kaki), Pemerintah Jakarta dapat memperkuat dan memperbaiki aksesibilitas lewat akses jalan/jaringan atau membenahi stasiun BRT yang dekat dengan permintaan itu. Kelemahan strategi ini adalah jenis lapisan jaringannya masih kurang. Namun, penulis akan meneliti lebih lanjut untuk meningkatkan akurasi analisis ini."
+    }
+  },
+  {
+    "id": "W4407659896",
+    "title": "Factors Influencing Electric Motorcycle Adoption in Indonesia: Comprehensive Psychological, Situational, and Contextual Perspectives",
+    "year": 2025,
+    "topik": "kendaraan listrik",
+    "url": "https://doi.org/10.3390/wevj16020106",
+    "license": "cc-by",
+    "abstract": "The adoption of electric motorcycles is critical for reducing transportation-related greenhouse gas emissions in Indonesia, which reached 674.54 million t of CO2 in 2023. This study integrates the Theory of Planned Behavior with situational, contextual, and demographic factors to explore the determinants of electric motorcycle adoption intentions and actual usage. Data were collected from 1602 respondents across ten provinces with the highest motorcycle sales using purposive sampling and analyzed through Partial Least Squares—Structural Equation Modeling. Findings reveal that psychological factors—attitude, subjective norms, and perceived behavioral control—significantly influence purchase intentions, while personal moral norms do not. Situational factors such as technology and cost indirectly affect adoption intentions through attitude and perceived behavioral control. Contextual factors show mixed results; government policies effectively shape attitudes and perceived behavioral control, but infrastructure remains inadequate to influence attitudes directly. Demographic analysis highlights gender as a moderating factor, with men showing higher moral-driven adoption intentions. These results imply that the government and manufacturers need to develop the appropriate strategy to foster public interest in adopting electric motorcycles to increase the adoption rate of pro-environmental vehicles. Government policies such as purchase price subsidies, tax reductions, and charging rate discounts can motivate the intention to adopt electric motorcycles. In addition, manufacturers could improve technical performance and reduce the total cost of ownership, such as the purchase price and battery replacement costs.",
+    "bagian": {
+      "metode": "This research used 10 constructs with 41 measurement items to analyze the factors influencing the adoption of electric motorcycles. Each item is adapted from previous studies and modified to align with the objectives of this research. Hypothesis testing in this study was conducted using PLS-SEM with a bootstrapping procedure, where a t-statistic value above 1.96 or a p-value below 0.05 indicates a significant effect between variables. In addition, PLS-SEM was chosen because this method does not require the assumption of normal distribution.",
+      "hasil": "Most respondents are between the ages of 17 and 30 years, accounting for 55%, and are predominantly male, making up approximately 51.5%. Most respondents, with 67.7%, are married and have completed high school education, comprising around 57.6%. Regarding occupation, the majority are entrepreneurs, representing 31.5%, followed by private sector employees at 30.6%. The most significant proportion of monthly income ranges within IDR 2,000,000–5,999,999 at about 45.6%. Most respondents are from West Java, accounting for 28.8%, Central Java at 19.2%, and Jakarta at 16.4%. The bootstrap analysis results in Table 6 show that AT, SN, and PBC significantly influence PI, which also strongly affects AA. However, PMN does not significantly affect PI, as the p-value > 0.05 indicates. The mediation effect from IN -> AT -> PI is insignificant, with a p-value of 0.167, indicating that this factor does not significantly affect shaping attitudes and PI through mediation.",
+      "bahas": "Hypothesis 4, which states that PMN significantly influences the decision to adopt EM, is rejected. This finding contradicts Schwartz’s view, which emphasizes the importance of moral norms in promoting environmentally friendly behaviors. This result suggests that individual responsibility toward the environment is not a significant aspect of the purchase decision in Indonesia. It indicates the need to raise awareness about moral responsibility toward the environment through public education. This result indicates that the charging infrastructure in Indonesia is insufficient to shape positive attitudes toward EMs. Without sufficient and reliable infrastructure, consumers may hesitate and not be encouraged to change their attitudes toward EMs. This result means that consumers may not consider the existing infrastructure adequate to influence their attitudes, but they feel more confident controlling their purchase decisions when infrastructure is available. For example, when consumers know that there are sufficient charging stations at strategic locations, they feel more confident that their basic EM needs can be met. The stronger the individual’s intention to switch to an EM, the more likely they will turn that intention into actual behavior, such as purchasing or using the EM in daily activities. Psychological factors are crucial in influencing consumers’ decisions to switch to EMs. Manufacturers must realize that many consumers feel anxious or unsure about the effectiveness and safety of using EMs."
+    },
+    "tr": {
+      "abstrak": "Penggunaan sepeda motor listrik sangat penting untuk mengurangi emisi gas rumah kaca dari transportasi di Indonesia, yang mencapai 674,54 juta ton CO2 pada 2023. Studi ini memadukan Theory of Planned Behavior dengan faktor situasional, kontekstual, dan demografis untuk menelusuri penentu niat membeli dan penggunaan nyata sepeda motor listrik. Data dikumpulkan dari 1.602 responden di sepuluh provinsi dengan penjualan sepeda motor tertinggi melalui purposive sampling, lalu dianalisis dengan Partial Least Squares—Structural Equation Modeling. Temuannya, faktor psikologis, yaitu sikap, norma subjektif, dan persepsi kendali perilaku, berpengaruh signifikan terhadap niat membeli, sedangkan norma moral pribadi tidak. Faktor situasional seperti teknologi dan biaya memengaruhi niat secara tidak langsung melalui sikap dan persepsi kendali perilaku. Faktor kontekstual memberi hasil beragam: kebijakan pemerintah efektif membentuk sikap dan persepsi kendali perilaku, tetapi infrastruktur masih belum memadai untuk memengaruhi sikap secara langsung. Analisis demografis menunjukkan gender sebagai faktor moderasi: niat yang didorong moral lebih tinggi pada laki-laki. Hasil ini mengisyaratkan bahwa pemerintah dan produsen perlu menyusun strategi yang tepat untuk menumbuhkan minat masyarakat pada sepeda motor listrik agar penggunaan kendaraan ramah lingkungan meningkat. Kebijakan pemerintah seperti subsidi harga beli, keringanan pajak, dan potongan tarif pengisian daya dapat mendorong niat tersebut. Selain itu, produsen dapat memperbaiki kinerja teknis dan menekan total biaya kepemilikan, misalnya harga beli dan biaya penggantian baterai.",
+      "metode": "Penelitian ini memakai 10 konstruk dengan 41 butir pengukuran untuk menganalisis faktor-faktor yang memengaruhi penggunaan sepeda motor listrik. Setiap butir diadaptasi dari studi terdahulu dan diubah agar sesuai dengan tujuan penelitian ini. Uji hipotesis dilakukan dengan PLS-SEM memakai prosedur bootstrapping; nilai t-statistik di atas 1,96 atau p-value di bawah 0,05 menandakan pengaruh yang signifikan antarvariabel. Selain itu, PLS-SEM dipilih karena metode ini tidak mensyaratkan asumsi distribusi normal.",
+      "hasil": "Sebagian besar responden berusia 17 sampai 30 tahun (55%) dan sedikit lebih banyak laki-laki (sekitar 51,5%). Kebanyakan responden sudah menikah (67,7%) dan berpendidikan sekolah menengah atas (sekitar 57,6%). Dari segi pekerjaan, kelompok terbesar adalah wirausaha (31,5%), disusul karyawan swasta (30,6%). Penghasilan bulanan terbanyak berada di kisaran Rp2.000.000–5.999.999, yaitu sekitar 45,6%. Responden paling banyak berasal dari Jawa Barat (28,8%), Jawa Tengah (19,2%), dan Jakarta (16,4%). Hasil analisis bootstrap di Tabel 6 menunjukkan bahwa sikap (AT), norma subjektif (SN), dan persepsi kendali perilaku (PBC) berpengaruh signifikan terhadap niat membeli (PI), yang juga berpengaruh kuat terhadap penggunaan nyata (AA). Namun, norma moral pribadi (PMN) tidak berpengaruh signifikan terhadap niat membeli, seperti ditunjukkan oleh p-value > 0,05. Efek mediasi dari infrastruktur (IN) ke sikap lalu ke niat membeli tidak signifikan, dengan p-value 0,167. Artinya, faktor ini tidak berpengaruh signifikan dalam membentuk sikap dan niat membeli melalui mediasi.",
+      "bahas": "Hipotesis 4, yang menyatakan bahwa norma moral pribadi (PMN) berpengaruh signifikan terhadap keputusan memakai sepeda motor listrik, ditolak. Temuan ini bertentangan dengan pandangan Schwartz, yang menekankan pentingnya norma moral dalam mendorong perilaku ramah lingkungan. Hasil ini mengisyaratkan bahwa tanggung jawab pribadi terhadap lingkungan bukan pertimbangan yang signifikan dalam keputusan membeli di Indonesia. Ini menunjukkan perlunya meningkatkan kesadaran akan tanggung jawab moral terhadap lingkungan melalui pendidikan masyarakat. Hasil lain menunjukkan bahwa infrastruktur pengisian daya di Indonesia belum cukup untuk membentuk sikap positif terhadap sepeda motor listrik. Tanpa infrastruktur yang memadai dan andal, konsumen mungkin ragu dan tidak terdorong mengubah sikapnya. Artinya, konsumen mungkin tidak menganggap infrastruktur yang ada cukup untuk memengaruhi sikap mereka, tetapi mereka merasa lebih yakin mengendalikan keputusan membeli ketika infrastruktur tersedia. Misalnya, ketika konsumen tahu ada cukup stasiun pengisian di lokasi strategis, mereka lebih yakin bahwa kebutuhan dasar sepeda motor listriknya dapat terpenuhi. Makin kuat niat seseorang beralih ke sepeda motor listrik, makin besar kemungkinan niat itu menjadi perilaku nyata, seperti membeli atau memakainya dalam kegiatan sehari-hari. Faktor psikologis sangat menentukan dalam memengaruhi keputusan konsumen untuk beralih. Produsen harus menyadari bahwa banyak konsumen merasa cemas atau tidak yakin akan efektivitas dan keamanan sepeda motor listrik."
+    }
+  },
+  {
+    "id": "W2986940686",
+    "title": "Public Perceptions of a New MRT Service: a Pre-launch Study in Jakarta",
+    "year": 2019,
+    "topik": "kereta",
+    "url": "https://doi.org/10.1007/s40864-019-00116-0",
+    "license": "cc-by",
+    "abstract": "Jakarta Mass Rapid Transit (MRT) is the first rapid transit system in Indonesia, built with the aim of alleviating the severe congestion in Jakarta by offering a travel alternative to people using private vehicles. Although Jakarta MRT is the most sophisticated inland transport mode in Jakarta, prior to its launch, there was no evidence or guarantee that the local community was willing to use it. Hence, the pre-launch study of a non-operational public transport system was introduced to better understand perceptions of the new MRT service in Jakarta from its potential future customers’ perspective as well as their willingness to use it. A survey was conducted on 516 respondents in Jakarta and three surrounding areas of Depok, Tangerang, and Bekasi. The collected data was divided into two respondent groups: ‘MRT corridor areas’ (the MRT group), which includes Central and South Jakarta residents, and ‘other areas’ (the other group), which includes residents from all the other surrounding areas. The key finding of the study is that a great majority of the respondents from both groups declared a willingness to undertake a mode shift to Jakarta MRT services in the future. Various statistically significant differences were identified between the two groups. Moreover, respondents ranked six factors in the order of priority when selecting a transport mode, with reliability and safety issues identified as the most important. A set of key recommendations, addressed to the Jakarta MRT operator, is listed in order to optimize the MRT’s role in alleviating congestion in Jakarta. The study approach presented in this paper could be applied by other cities considering introduction of a new (transport or) metro system in order to understand its potential customers’ perceptions and expectations toward the new service.",
+    "bagian": {
+      "metode": "A questionnaire was designed to accommodate perceptions of Jakarta residents towards the new MRT service. The key information that would be explored in this questionnaire was the willingness to use the MRT and expectations from its development. The questionnaire was divided into three sections: one on socio-demographics; one on travel behaviour; and one on views of Jakarta MRT. Stratified random sampling was employed to distribute the sample size into eight regencies, as shown in Table 1. The data-collection process was undertaken from 1 February to 7 March 2019. There were three approaches in data collection: (a) personal networking; (b) social media; and (c) online forum discussion. Overall, the study collected data from 516 respondents.",
+      "hasil": "A great majority of the respondents from both groups (84% vs. 91%) believe that Jakarta MRT plays an important role in relieving congestion in the city. Furthermore, the development of phase 1 attracts most of the respondents to use it in the future (75% vs. 63%). The MRT group respondents are more willing to use MRT in the future, while many of respondents in the other group appear not to be decided yet. Both groups have a small proportion of respondents who did not own any private transport (28% vs. 24%). The results show that both groups had very high expectations from the MRT regarding all factors listed, as shown in Fig. 2. The aspects of reliability (4.87 for the MRT group vs. 4.88 for the other group) and security (4.85 vs. 4.87, respectively) score the highest. In the willingness category, the respondents who believe that MRT’s role is important in alleviating congestion tend to be willing to use the MRT in the future by four times.",
+      "bahas": "In practice, online transport is often a feeder system for BRT in reaching small areas. In the following years, the online transport mode could become a new feeder system for MRT and BRT. Hence, integration of different public transport services (MRT, BRT, and online transport) could become a selling point in providing a flexibility aspect and compete with private vehicles. The results of the logistic regression analysis show that the respondents who do not understand the important role of MRT in alleviating congestion tend not to choose MRT as an option. Therefore, the MRT operator would be advised to actively campaign for the MRT’s important role in reducing the level of congestion in Jakarta as well as highlighting other benefits the service brings to the city. Based on the outcomes of the study, a key policy and operation priority should therefore be to plan for a long-term high standard of Jakarta MRT reliability and security, as the respondents gave these two factors the highest expectations. Moreover, connectivity of Jakarta MRT with other modes of transport should be another priority, which could be achieved by not only adding new MRT routes, but also integrating different modes of transport (e.g. interchanges, transport hubs), introducing information systems (e.g. smart cards), and updating infrastructure (e.g. bridges, station points, pedestrian zones, and pedestrian crossings)."
+    },
+    "tr": {
+      "abstrak": "Mass Rapid Transit (MRT) Jakarta adalah sistem angkutan cepat pertama di Indonesia, dibangun untuk mengurangi kemacetan parah di Jakarta dengan menawarkan pilihan perjalanan lain bagi pengguna kendaraan pribadi. Meskipun MRT Jakarta adalah moda angkutan darat tercanggih di Jakarta, sebelum diluncurkan tidak ada bukti atau jaminan bahwa masyarakat setempat bersedia memakainya. Karena itu, studi pra-peluncuran atas sistem angkutan umum yang belum beroperasi ini dilakukan untuk lebih memahami persepsi terhadap layanan baru MRT di Jakarta dari sudut pandang calon penggunanya, serta kesediaan mereka memakainya. Survei dilakukan terhadap 516 responden di Jakarta dan tiga wilayah sekitarnya: Depok, Tangerang, dan Bekasi. Data dibagi menjadi dua kelompok responden: 'wilayah koridor MRT' (kelompok MRT), yaitu penduduk Jakarta Pusat dan Jakarta Selatan, serta 'wilayah lain' (kelompok lain), yaitu penduduk dari semua wilayah sekitarnya. Temuan utamanya, sebagian besar responden dari kedua kelompok menyatakan bersedia beralih ke layanan MRT Jakarta di masa depan. Beberapa perbedaan yang signifikan secara statistik ditemukan di antara kedua kelompok. Selain itu, responden mengurutkan enam faktor menurut prioritas dalam memilih moda, dan keandalan serta keamanan dinilai paling penting. Sejumlah rekomendasi utama bagi operator MRT Jakarta dicantumkan untuk mengoptimalkan peran MRT dalam mengurangi kemacetan. Pendekatan studi ini dapat diterapkan oleh kota lain yang mempertimbangkan sistem angkutan atau metro baru, untuk memahami persepsi dan harapan calon pengguna terhadap layanan tersebut.",
+      "metode": "Kuesioner dirancang untuk menampung persepsi penduduk Jakarta terhadap layanan baru MRT. Informasi utama yang digali adalah kesediaan memakai MRT dan harapan terhadap pembangunannya. Kuesioner dibagi menjadi tiga bagian: satu tentang sosiodemografi, satu tentang perilaku perjalanan, dan satu tentang pandangan terhadap MRT Jakarta. Pengambilan sampel acak berstrata dipakai untuk membagi ukuran sampel ke delapan wilayah, seperti terlihat di Tabel 1. Pengumpulan data berlangsung dari 1 Februari sampai 7 Maret 2019. Ada tiga cara pengumpulan data yang dipakai: (a) jejaring pribadi; (b) media sosial; dan (c) diskusi forum daring. Secara keseluruhan, studi ini mengumpulkan data dari 516 responden.",
+      "hasil": "Sebagian besar responden dari kedua kelompok (84% di kelompok MRT dan 91% di kelompok lain) percaya bahwa MRT Jakarta berperan penting dalam mengurangi kemacetan kota. Selain itu, pembangunan fase 1 menarik minat sebagian besar responden untuk memakainya di masa depan (75% dan 63%). Responden kelompok MRT lebih bersedia memakai MRT, sedangkan banyak responden di kelompok lain tampaknya belum memutuskan. Di kedua kelompok, hanya sebagian kecil responden yang tidak memiliki kendaraan pribadi (28% dan 24%). Hasilnya menunjukkan bahwa kedua kelompok punya harapan yang sangat tinggi terhadap MRT untuk semua faktor yang ditanyakan, seperti terlihat di Gambar 2. Aspek keandalan (4,87 untuk kelompok MRT dan 4,88 untuk kelompok lain) serta keamanan (4,85 dan 4,87) mendapat nilai tertinggi. Dalam hal kesediaan, responden yang percaya bahwa peran MRT penting dalam mengurangi kemacetan cenderung empat kali lebih bersedia memakai MRT di masa depan.",
+      "bahas": "Dalam praktiknya, transportasi daring sering menjadi pengumpan bagi BRT untuk menjangkau wilayah kecil. Pada tahun-tahun berikutnya, moda ini dapat menjadi sistem pengumpan baru bagi MRT dan BRT. Karena itu, integrasi berbagai layanan angkutan umum (MRT, BRT, dan transportasi daring) dapat menjadi nilai jual karena memberi keluwesan dan mampu bersaing dengan kendaraan pribadi. Hasil analisis regresi logistik menunjukkan bahwa responden yang tidak memahami peran penting MRT dalam mengurangi kemacetan cenderung tidak memilih MRT. Oleh sebab itu, operator MRT disarankan aktif mengampanyekan peran penting MRT dalam menurunkan tingkat kemacetan di Jakarta, serta menonjolkan manfaat lain yang dibawa layanan ini bagi kota. Berdasarkan hasil studi, prioritas utama kebijakan dan operasi adalah merencanakan standar keandalan dan keamanan MRT Jakarta yang tinggi untuk jangka panjang, karena responden memberi harapan tertinggi pada kedua faktor ini. Selain itu, keterhubungan MRT Jakarta dengan moda lain perlu menjadi prioritas berikutnya. Ini dapat dicapai bukan hanya dengan menambah rute MRT, tetapi juga dengan mengintegrasikan berbagai moda (misalnya tempat perpindahan dan simpul transportasi), menerapkan sistem informasi (misalnya kartu pintar), dan memperbarui infrastruktur (misalnya jembatan, titik stasiun, kawasan pejalan kaki, dan penyeberangan)."
+    }
+  },
+  {
+    "id": "W4417112774",
+    "title": "A first look into congestion pricing in the United States: PM2.5 impacts after six months of New York City cordon pricing",
+    "year": 2025,
+    "topik": "kebijakan",
+    "url": "https://doi.org/10.1038/s44407-025-00037-2",
+    "license": "cc-by",
+    "abstract": "In January 2025, New York City became the first U.S. metropolis to implement cordon-based congestion pricing, establishing a toll zone in Manhattan’s core. The zone, which covers all local streets and avenues at or below 60th Street, is designated the Congestion Relief Zone (CRZ). While cordon pricing is theorized to reduce traffic and improve health, rigorous causal evidence in the U.S., particularly with environmental justice considerations, has been limited. To address this gap, we evaluate short-term impacts using daily PM2.5 data from 42 air quality monitors across the New York City metropolitan area, spanning 518 days and 17,758 observations. For the analysis, we divide the study area into three spatial units: the broader metropolitan area (Core-Based Statistical Area, CBSA), the five boroughs of New York City, and the CRZ itself. Using predictive models that incorporate meteorology, baseline pollution, and neighborhood demographics, we estimate counterfactual air quality for each station-day and compute treatment effects. We find that average daily maximum PM2.5 concentrations declined by 3.05 μg/m3 (SE = 0.022) within the CRZ during the first six months. This represents a 22% reduction from a projected average of 13.8 μg/m3 without the policy. Effects extend beyond Manhattan: average declines across New York City’s five boroughs were 1.07 μg/m3 (SE = 0.006), and the broader CBSA saw reductions of 0.70 μg/m3 (SE = 0.004). Moreover, treatment effects in the CRZ grew over time, rising from 0.8 μg/m3 in Week 1 to 4.9 μg/m3 by Week 20, indicating accumulating behavioral adaptation. These results provide the first zone-specific, quasi-experimental evidence of air-quality improvements following congestion pricing in the United States. As other American cities consider similar policies, our findings demonstrate that cordon pricing can deliver rapid, geographically broad environmental benefits.",
+    "bagian": {
+      "metode": "Our objective is to estimate the causal effect of congestion pricing on air quality. This design compares air-quality trends in the treated group (CRZ) with those in control groups (the five NYC boroughs and the CBSA), under the assumption that, absent the policy, concentrations would have followed business-as-usual trajectories. Controls for meteorology, baseline concentrations, and neighborhood demographics are explicitly included. In a dense metropolitan area like New York City, identifying a truly unaffected control group is infeasible because regional background pollution and traffic redistribution influence monitors across the region. We modeled air pollution outcomes for N = 42 monitors throughout New York City’s census-defined CBSA, spanning 518 days from January 1 2024 to June 1 2025. For each day, we calculated each monitor’s max hourly concentration of PM2.5.",
+      "hasil": "Average daily maximum PM2.5 concentrations within the CRZ decreased by 3.05 μg/m3 (SE = 0.022). For context, background levels in the New York City metropolitan area during the study period averaged ~8–9 μg/m3, meaning the observed reduction represents ~22% decline from the counterfactual mean of 13.8 μg/m3 that would have occurred in the absence of the policy. Across the five boroughs of New York City, average concentrations declined by 1.07 μg/m3 (SE = 0.006), while the broader CBSA region saw a more modest but statistically significant decrease of 0.70 μg/m3 (SE = 0.004). During the first week of implementation, we estimate an average PM2.5 reduction of 0.8 μg/m3 in the CRZ. These effects steadily increased, reaching an average weekly reduction of 4.9 μg/m3 by Week 20. Between January and June 2025, vehicle entries into the CRZ decreased substantially: heavy-duty truck entries fell by approximately 18%, car entries by about 9%, and overall vehicle entries by around 11%. In contrast, outside the CRZ, net PM2.5 concentrations exhibited a mixed pattern: initial declines were followed by increases in later months, suggesting possible redistribution or displacement of emissions linked to traffic rerouting.",
+      "bahas": "This magnitude exceeds prior evidence from Stockholm, where congestion pricing reduced air pollution by 5–15% between 2006 and 2010, and London’s Ultra Low Emission Zone, which achieved about a 7% decline in PM2.5 citywide between 2019 and 2022. The comparatively larger effects in New York likely reflect both the intensity of travel demand and the greater modal flexibility of its commuters, supported by an extensive transit system and multi-modal system. We find no evidence of emissions displacement to neighboring areas; instead, the analysis reveals net reductions across the broader metropolitan region. These findings suggest that congestion pricing acts as a system-wide behavioral intervention rather than a geographically bounded one. The analysis covers only the first six months of implementation, limiting inferences about longer-term outcomes or potential rebound effects. Moreover, the absence of unaffected counterfactual monitors required reliance on predictive modeling rather than traditional difference-in-differences (DiD) methods."
+    },
+    "tr": {
+      "abstrak": "Pada Januari 2025, New York City menjadi kota metropolitan pertama di Amerika Serikat yang menerapkan tarif kemacetan (congestion pricing) berbasis kordon, dengan zona berbayar di pusat Manhattan. Zona itu, yang mencakup semua jalan lokal dan avenue di 60th Street ke bawah, dinamai Congestion Relief Zone (CRZ). Secara teori tarif kordon mengurangi lalu lintas dan memperbaiki kesehatan, tetapi bukti sebab-akibat yang kuat di AS masih terbatas, terutama yang memperhatikan keadilan lingkungan. Untuk mengisi kekosongan ini, kami menilai dampak jangka pendek dengan data harian PM2.5 dari 42 alat pemantau kualitas udara di wilayah metropolitan New York City, selama 518 hari dengan 17.758 pengamatan. Untuk analisis, wilayah studi dibagi menjadi tiga satuan ruang: wilayah metropolitan yang lebih luas (Core-Based Statistical Area, CBSA), lima borough New York City, dan CRZ itu sendiri. Dengan model prediktif yang memasukkan faktor cuaca, polusi dasar, dan demografi lingkungan, kami memperkirakan kualitas udara seandainya kebijakan ini tidak ada untuk setiap stasiun dan hari, lalu menghitung dampaknya. Rata-rata konsentrasi maksimum harian PM2.5 turun 3,05 μg/m3 (SE = 0,022) di dalam CRZ selama enam bulan pertama. Ini setara dengan penurunan 22% dari perkiraan rata-rata 13,8 μg/m3 tanpa kebijakan. Dampaknya meluas ke luar Manhattan: rata-rata penurunan di lima borough adalah 1,07 μg/m3 (SE = 0,006), dan di CBSA 0,70 μg/m3 (SE = 0,004). Dampak di CRZ juga membesar seiring waktu, dari 0,8 μg/m3 pada Minggu 1 menjadi 4,9 μg/m3 pada Minggu 20, yang menandakan penyesuaian perilaku yang terus bertambah. Hasil ini memberi bukti kuasi-eksperimental pertama per zona tentang perbaikan kualitas udara setelah tarif kemacetan di Amerika Serikat. Saat kota lain di Amerika mempertimbangkan kebijakan serupa, temuan kami menunjukkan bahwa tarif kordon dapat memberi manfaat lingkungan yang cepat dan luas.",
+      "metode": "Tujuan kami adalah memperkirakan pengaruh sebab-akibat tarif kemacetan terhadap kualitas udara. Rancangan ini membandingkan tren kualitas udara di kelompok yang terkena kebijakan (CRZ) dengan kelompok pembanding (lima borough NYC dan CBSA), dengan asumsi bahwa tanpa kebijakan ini konsentrasi akan mengikuti pola seperti biasa. Faktor cuaca, konsentrasi dasar, dan demografi lingkungan ikut dikendalikan secara eksplisit. Di wilayah metropolitan padat seperti New York City, kelompok pembanding yang benar-benar tidak terpengaruh tidak mungkin ditemukan, karena polusi latar regional dan perpindahan lalu lintas memengaruhi alat pemantau di seluruh wilayah. Kami memodelkan hasil polusi udara untuk N = 42 alat pemantau di seluruh CBSA New York City menurut definisi sensus, selama 518 hari dari 1 Januari 2024 sampai 1 Juni 2025. Untuk setiap hari, kami menghitung konsentrasi maksimum per jam PM2.5 di tiap alat pemantau.",
+      "hasil": "Rata-rata konsentrasi maksimum harian PM2.5 di dalam CRZ turun 3,05 μg/m3 (SE = 0,022). Sebagai gambaran, tingkat latar di wilayah metropolitan New York City selama masa studi rata-rata sekitar 8–9 μg/m3. Penurunan yang teramati setara dengan sekitar 22% dari rata-rata 13,8 μg/m3 yang akan terjadi bila kebijakan ini tidak ada. Di lima borough New York City, konsentrasi rata-rata turun 1,07 μg/m3 (SE = 0,006), sedangkan wilayah CBSA yang lebih luas mengalami penurunan yang lebih kecil tetapi signifikan secara statistik, yaitu 0,70 μg/m3 (SE = 0,004). Pada minggu pertama penerapan, kami memperkirakan rata-rata penurunan PM2.5 sebesar 0,8 μg/m3 di CRZ. Dampak ini terus membesar hingga rata-rata penurunan mingguan mencapai 4,9 μg/m3 pada Minggu 20. Antara Januari dan Juni 2025, kendaraan yang masuk ke CRZ berkurang banyak: truk berat turun sekitar 18%, mobil sekitar 9%, dan seluruh kendaraan sekitar 11%. Sebaliknya, di luar CRZ konsentrasi PM2.5 bersih menunjukkan pola campuran: penurunan di awal diikuti kenaikan pada bulan-bulan berikutnya, yang mengisyaratkan kemungkinan penyebaran ulang atau perpindahan emisi akibat pengalihan rute lalu lintas.",
+      "bahas": "Besarnya penurunan ini melampaui bukti sebelumnya dari Stockholm, tempat tarif kemacetan mengurangi polusi udara 5–15% antara 2006 dan 2010, serta dari Ultra Low Emission Zone London, yang mencapai penurunan PM2.5 sekitar 7% di seluruh kota antara 2019 dan 2022. Dampak yang relatif lebih besar di New York kemungkinan mencerminkan tingginya permintaan perjalanan dan lebih luwesnya pilihan moda para komuternya, yang didukung sistem angkutan umum yang luas dan multimoda. Kami tidak menemukan bukti perpindahan emisi ke wilayah tetangga; sebaliknya, analisis menunjukkan penurunan bersih di seluruh wilayah metropolitan yang lebih luas. Temuan ini mengisyaratkan bahwa tarif kemacetan bekerja sebagai intervensi perilaku untuk seluruh sistem, bukan intervensi yang terbatas pada satu wilayah. Analisis ini hanya mencakup enam bulan pertama penerapan, sehingga kesimpulan tentang hasil jangka panjang atau kemungkinan efek balik (rebound) masih terbatas. Selain itu, karena tidak ada alat pemantau pembanding yang tidak terpengaruh, studi ini harus mengandalkan pemodelan prediktif, bukan metode difference-in-differences (DiD) tradisional."
+    }
+  },
+  {
+    "id": "W4319159841",
+    "title": "Economic and environmental impact of electric vehicles production in Indonesia",
+    "year": 2023,
+    "topik": "kendaraan listrik",
+    "url": "https://doi.org/10.1007/s10098-023-02475-6",
+    "license": "cc-by",
+    "abstract": "The use of fossil fuel-based vehicles may gradually be replaced by electric vehicles in the future. The trend indicates that the number of users of electric vehicles, especially electric cars, continues to increase. Indonesia is well-positioned to take advantage of this opportunity as it has the world’s largest nickel reserves, an essential raw material for making electric vehicle batteries (EVB). The study examines the economic and environmental implications if Indonesia were to successfully set up electric vehicle (EV) production rather than exporting such raw materials overseas. We use an input–output model to estimate electric vehicle production’s economic and environmental impacts in Indonesia. This study assumes that nickel, which is usually exported, is absorbed by domestic economic activities, including being used in manufacturing batteries and electric vehicles in Indonesia. Our estimates include direct and indirect output, value-added, and employment changes. The same model is also used to estimate changes in emissions’ environmental costs. It is evident from the results that batteries and EV production are economically beneficial. Additional value-added is Rp. 100.57 trillion, 1.5% of GDP in 2010. At the same time, 538,658 additional jobs were created, which is about a 0.5% increase. Lastly, EV production will have extra external costs of emissions, around Rp. 2.23 trillion, or an increase of about 0.6%. Based on these findings, it is concluded that electric vehicle production increases productivity, gross value-added, and job creation with a relatively small impact on the environment. A limitation of this study is that we assumed EVs were produced for export only, and we did not assume a reduction in economic activities in the supply chain of conventional vehicles.",
+    "bagian": {
+      "metode": "We use the input–output analysis to examine the economic and environmental impacts of electric vehicle production in Indonesia. The economic impact can be seen in output, value-added, and employment changes. To estimate the environmental impact of this electric vehicle production, we add emission vectors based on the input–output sector classification. In addition, two new sectors were also included: the electric vehicle battery (EVB) sector and the electric vehicle (EV) sector, based on input coefficients, labor inputs, and emission levels found in previous reports and studies. The IO approach is the most commonly used of these models and the least expensive but suffers from the constraints of fixed prices, fixed coefficients for inputs, outputs, and extensions which can only be assumed in short-term time frames.",
+      "hasil": "To absorb nickel ore into domestic activities, including as an input in EV production, the economy must generate a final demand for EVs of around Rp. 135.35 trillion. The additional output created in the economy due to the final demand of the electric vehicle sector is Rp. 244.75 trillion (1.88%). More than half of the additional output came from the EV sector, contributing 135.35 trillion or almost 55% of the total additional output. In terms of added value, driven by the final demand for the EV sector, the additional value-added in the Indonesian economy was Rp. 100.57 trillion, or approximately 1.5%. EV production creates 538,658 new jobs in the economy, representing a 0.5% increase. The electric vehicle battery and the electric vehicle sector contributed 8% and 6%, respectively, to additional employment in the economy. The final demand for the EV sector turned out to cause additional external costs from emissions with a monetary value of Rp. 2.2 trillion or only 0.6%. Of the ten highest sectors, the top three consecutively are rubber and plastic products sector, the manufacturing of basic iron, steel, ferro-alloys, and first products thereof, and the electricity sector contributes to almost 75% of the total additional external costs.",
+      "bahas": "EVs have no direct emissions, which, if they replace traditional vehicles domestically, can potentially reduce external costs, depending on the carbon intensity of electricity used. Using EVs domestically may lead to lower production of conventional vehicles and lower the gains in jobs and value-added. However, the limitation of this study is related to the simulation scenario, which only looks at the impact of the production phase of electric vehicles, not with a simulation that accommodates the impact of the policy on the phase of using electric vehicles to replace/reduce the use of conventional vehicles. It should be noted that the simulation of this study uses the 2010 input–output tables. The Indonesian economy’s current outputs and value-added generated is about 2.25 times higher than in 2010. The ambition of the Indonesian government to use its large nickel reserves to stimulate fast-growing upstream user industries, like battery and EV production, to locate themselves in Indonesia hence makes sense. However, on the negative side, this study finds that additional battery and EV production lead to additional external costs from emissions, albeit in insignificant amounts."
+    },
+    "tr": {
+      "abstrak": "Pemakaian kendaraan berbahan bakar fosil mungkin berangsur-angsur digantikan oleh kendaraan listrik di masa depan. Trennya menunjukkan bahwa jumlah pengguna kendaraan listrik, terutama mobil listrik, terus bertambah. Indonesia berada pada posisi yang baik untuk memanfaatkan peluang ini karena memiliki cadangan nikel terbesar di dunia, bahan baku penting untuk membuat baterai kendaraan listrik. Studi ini mengkaji dampak ekonomi dan lingkungan jika Indonesia berhasil membangun produksi kendaraan listrik (EV), alih-alih mengekspor bahan mentahnya ke luar negeri. Kami memakai model input–output untuk memperkirakan dampak ekonomi dan lingkungan dari produksi kendaraan listrik di Indonesia. Studi ini mengasumsikan bahwa nikel yang biasanya diekspor diserap oleh kegiatan ekonomi dalam negeri, termasuk untuk membuat baterai dan kendaraan listrik di Indonesia. Perkiraan kami mencakup perubahan output, nilai tambah, dan lapangan kerja, baik langsung maupun tidak langsung. Model yang sama juga dipakai untuk memperkirakan perubahan biaya lingkungan akibat emisi. Hasilnya menunjukkan bahwa produksi baterai dan EV menguntungkan secara ekonomi. Tambahan nilai tambahnya Rp100,57 triliun, atau 1,5% dari PDB tahun 2010. Pada saat yang sama, tercipta 538.658 lapangan kerja tambahan, atau naik sekitar 0,5%. Terakhir, produksi EV menimbulkan tambahan biaya eksternal dari emisi sekitar Rp2,23 triliun, atau naik sekitar 0,6%. Berdasarkan temuan ini, disimpulkan bahwa produksi kendaraan listrik meningkatkan produktivitas, nilai tambah bruto, dan penciptaan lapangan kerja, dengan dampak yang relatif kecil terhadap lingkungan. Keterbatasan studi ini adalah kami mengasumsikan EV diproduksi hanya untuk ekspor, dan tidak mengasumsikan berkurangnya kegiatan ekonomi di rantai pasok kendaraan konvensional.",
+      "metode": "Kami memakai analisis input–output untuk mengkaji dampak ekonomi dan lingkungan dari produksi kendaraan listrik di Indonesia. Dampak ekonominya terlihat pada perubahan output, nilai tambah, dan lapangan kerja. Untuk memperkirakan dampak lingkungannya, kami menambahkan vektor emisi berdasarkan klasifikasi sektor input–output. Selain itu, dua sektor baru juga dimasukkan, yaitu sektor baterai kendaraan listrik (EVB) dan sektor kendaraan listrik (EV), berdasarkan koefisien input, input tenaga kerja, dan tingkat emisi yang ditemukan dalam laporan dan studi sebelumnya. Pendekatan input–output adalah model yang paling umum dipakai dan paling murah di antara model-model ini. Namun, pendekatan ini terkendala oleh asumsi harga tetap serta koefisien tetap untuk input, output, dan perluasannya, yang hanya dapat diterima untuk jangka pendek.",
+      "hasil": "Agar bijih nikel terserap ke dalam kegiatan dalam negeri, termasuk sebagai input produksi EV, perekonomian harus menghasilkan permintaan akhir EV sekitar Rp135,35 triliun. Tambahan output yang tercipta dalam perekonomian dari permintaan akhir sektor kendaraan listrik adalah Rp244,75 triliun (1,88%). Lebih dari separuh tambahan output itu berasal dari sektor EV, yaitu Rp135,35 triliun atau hampir 55% dari total tambahan output. Dari sisi nilai tambah, permintaan akhir sektor EV mendorong tambahan sebesar Rp100,57 triliun, atau sekitar 1,5%, bagi perekonomian Indonesia. Produksi EV menciptakan 538.658 lapangan kerja baru, atau naik 0,5%. Sektor baterai kendaraan listrik dan sektor kendaraan listrik masing-masing menyumbang 8% dan 6% dari tambahan lapangan kerja. Permintaan akhir sektor EV ternyata menimbulkan tambahan biaya eksternal dari emisi senilai Rp2,2 triliun, atau hanya 0,6%. Dari sepuluh sektor tertinggi, tiga teratas berturut-turut adalah sektor produk karet dan plastik, sektor pembuatan besi, baja, dan paduan besi dasar beserta produk pertamanya, serta sektor listrik. Ketiganya menyumbang hampir 75% dari total tambahan biaya eksternal.",
+      "bahas": "EV tidak menghasilkan emisi langsung. Jika menggantikan kendaraan konvensional di dalam negeri, EV berpotensi menurunkan biaya eksternal, bergantung pada intensitas karbon listrik yang dipakai. Pemakaian EV di dalam negeri dapat menurunkan produksi kendaraan konvensional, sehingga memperkecil kenaikan lapangan kerja dan nilai tambah. Namun, keterbatasan studi ini terkait dengan skenario simulasinya, yang hanya melihat dampak pada tahap produksi kendaraan listrik, bukan simulasi yang mencakup dampak kebijakan pada tahap pemakaian kendaraan listrik untuk menggantikan atau mengurangi kendaraan konvensional. Perlu dicatat bahwa simulasi dalam studi ini memakai tabel input–output tahun 2010. Output dan nilai tambah perekonomian Indonesia saat ini sekitar 2,25 kali lebih tinggi daripada tahun 2010. Karena itu, ambisi pemerintah Indonesia untuk memakai cadangan nikelnya yang besar guna mendorong industri pengguna yang tumbuh cepat, seperti produksi baterai dan EV, agar berlokasi di Indonesia dapat dimengerti. Namun, di sisi negatifnya, studi ini menemukan bahwa tambahan produksi baterai dan EV menimbulkan tambahan biaya eksternal dari emisi, meskipun jumlahnya tidak besar."
+    }
+  },
+  {
+    "id": "W4311633667",
+    "title": "An analysis of the harassments and challenges faced by the public transport users in a developing country of South Asia",
+    "year": 2022,
+    "topik": "angkutan kota",
+    "url": "https://doi.org/10.3389/fbuil.2022.1049121",
+    "license": "cc-by",
+    "abstract": "Bangladesh—located in south Asia and home to almost 167 M people, is one of the most densely populated countries in the world. Despite high population density, the country is yet to have a well-coordinated mass transit system. However, most people rely on public transportation due to comparatively low motorization. Public transport users, especially vulnerable cohorts (e.g., women), face enormous challenges, including molestations, assaults, and rape during their daily commute. Few studies that analyzed the state of harassment exclusively focused on women, which might not be comprehensive enough to understand the state of the problem and devise effective policies. Therefore, the current study explores the state of harassment in the three cities of Bangladesh, namely, Dhaka—the capital; Rajshahi; and Mymensingh across all genders. The study also investigates people’s perception of women’s mobility, the experience of using public transport, and the desirable safety precautions to understand the gender differences and the variability across the three cities. A detailed questionnaire survey was conducted to collect data from the three cities. The study found considerable gender differences regarding the perception of women’s mobility hindrances, the experience of using public transportation, and desirable safety precautions. The differences across the three cities were also noticeable. Contrary to the general belief, the study found that people from smaller towns like Mymensingh were more likely to get harassed than those from the bigger cities like Dhaka and Rajshahi—insinuating the lack of reporting from the smaller towns of the country. The findings from the study could be helpful for the transit and city planners in creating a conducive transit ambiance in Bangladesh. Based on the desirable safety precautions, female-only rides, especially at night, would be beneficial. City planners could also plan small and medium business activities around transit stops to attract the crowd and reduce the possibility of getting harassed while walking alone to access transit.",
+    "bagian": {
+      "metode": "The study conducted a detailed questionnaire survey in the three cities of Bangladesh, namely, Dhaka, the capital city; Rajshahi; and Mymensingh, between September and November 2021. The survey was distributed online and restricted to people over 16 years old. The data collection followed the convenience sampling technique since we used our social media network to augment the number of respondents. The answers to the perception questions (towards women’s mobility, public transportation, and safety measures) were collected on a five-point Likert scale ranging from strongly agree to disagree strongly. The survey collected information from 452 respondents. Almost 2/3rd respondents are female, and the rest are male. Additionally, multivariate analysis is conducted to understand the gender and geographic differences in the perception of women’s mobility, public transportation experience, and the desirable safety precautions.",
+      "hasil": "According to the model results, people from Dhaka and Rajshahi are less likely to get harassed than those from Mymensingh. One reason could be that in the bigger cities, harassers are often afraid to engage in widespread misconduct due to the availability of closed-circuit (CC) cameras. The study reveals that being a student or a female increases the likelihood of getting harassed. Being employed also increases the probability of getting harassed significantly. Interestingly, in terms of temporal distribution, in Dhaka—the capital city, the harassment is almost equally likely to happen between 11 a.m. and 11 p.m. In Rajshahi, the highest harassment occurs during the evening rush hours. On the other hand, in Mymensingh, the highest amount of harassment happen between 7 p.m. and 11 p.m. Irrespective of geography, women are more likely (than men) to agree that fear of victimization is a likely cause of their mobility impairment.",
+      "bahas": "While analyzing the barriers to women’s mobility, the study found that men are not as likely as women to agree about the challenges women face in transportation (for example, gender discrimination, unequal social status in terms of income and employment, and fear of victimization). Women are significantly more likely to avoid night travel and traveling alone than men to ensure safety. This could seriously limit women’s mobility and discourage women’s empowerment. City and transport planners should think of launching female-only services to ensure safe commutes for women who need to travel alone. Exceptional security could also be provided in selected services at night to safeguard lone female travelers. Therefore, adequate enforcement of the regulations and proper punishment of the harassers must be ensured. Due to the COVID-19 situation, the survey was conducted online, which might have limited the participation of the urban poor due to a lack of internet access."
+    },
+    "tr": {
+      "abstrak": "Bangladesh, yang terletak di Asia Selatan dan dihuni hampir 167 juta orang, adalah salah satu negara terpadat di dunia. Meskipun padat, negara ini belum memiliki sistem angkutan massal yang terkoordinasi dengan baik. Namun, kebanyakan orang mengandalkan angkutan umum karena kepemilikan kendaraan bermotor relatif rendah. Pengguna angkutan umum, terutama kelompok rentan (misalnya perempuan), menghadapi tantangan besar, termasuk pelecehan, penyerangan, dan pemerkosaan dalam perjalanan sehari-hari. Beberapa studi yang menganalisis keadaan pelecehan hanya berfokus pada perempuan, sehingga mungkin kurang menyeluruh untuk memahami masalah dan merancang kebijakan yang efektif. Karena itu, studi ini menelusuri keadaan pelecehan di tiga kota di Bangladesh, yaitu Dhaka (ibu kota), Rajshahi, dan Mymensingh, untuk semua gender. Studi ini juga menyelidiki persepsi orang tentang mobilitas perempuan, pengalaman memakai angkutan umum, dan tindakan pengamanan yang diinginkan, untuk memahami perbedaan antargender dan antarkota. Survei kuesioner terperinci dilakukan untuk mengumpulkan data dari ketiga kota. Studi ini menemukan perbedaan gender yang besar dalam persepsi tentang hambatan mobilitas perempuan, pengalaman memakai angkutan umum, dan tindakan pengamanan yang diinginkan. Perbedaan antara ketiga kota juga terlihat jelas. Berlawanan dengan anggapan umum, orang dari kota yang lebih kecil seperti Mymensingh lebih mungkin mengalami pelecehan daripada orang dari kota besar seperti Dhaka dan Rajshahi, yang mengisyaratkan kurangnya pelaporan dari kota-kota kecil. Temuan ini dapat membantu perencana angkutan dan kota menciptakan suasana angkutan yang nyaman di Bangladesh. Berdasarkan tindakan pengamanan yang diinginkan, layanan khusus perempuan, terutama pada malam hari, akan bermanfaat. Perencana kota juga dapat menata usaha kecil dan menengah di sekitar tempat pemberhentian agar ramai, sehingga mengurangi kemungkinan pelecehan saat orang berjalan sendirian menuju angkutan.",
+      "metode": "Studi ini melakukan survei kuesioner terperinci di tiga kota di Bangladesh, yaitu Dhaka (ibu kota), Rajshahi, dan Mymensingh, antara September dan November 2021. Survei disebarkan secara daring dan dibatasi untuk orang berusia di atas 16 tahun. Pengumpulan data memakai teknik convenience sampling, karena kami menggunakan jejaring media sosial kami untuk menambah jumlah responden. Jawaban atas pertanyaan persepsi (tentang mobilitas perempuan, angkutan umum, dan tindakan pengamanan) dikumpulkan dengan skala Likert lima poin, dari sangat setuju sampai sangat tidak setuju. Survei mengumpulkan informasi dari 452 responden. Hampir 2/3 responden adalah perempuan dan sisanya laki-laki. Selain itu, analisis multivariat dilakukan untuk memahami perbedaan gender dan wilayah dalam persepsi tentang mobilitas perempuan, pengalaman memakai angkutan umum, dan tindakan pengamanan yang diinginkan.",
+      "hasil": "Menurut hasil model, orang dari Dhaka dan Rajshahi lebih kecil kemungkinannya mengalami pelecehan daripada orang dari Mymensingh. Salah satu alasannya bisa jadi karena di kota besar pelaku sering takut berbuat tidak pantas secara luas akibat adanya kamera pengawas (CCTV). Studi ini mengungkap bahwa menjadi pelajar/mahasiswa atau perempuan meningkatkan kemungkinan mengalami pelecehan. Memiliki pekerjaan juga meningkatkan kemungkinan itu secara signifikan. Menariknya, dari segi waktu, di Dhaka pelecehan hampir sama mungkinnya terjadi kapan saja antara pukul 11.00 dan 23.00. Di Rajshahi, pelecehan terbanyak terjadi pada jam sibuk sore. Sebaliknya, di Mymensingh, pelecehan terbanyak terjadi antara pukul 19.00 dan 23.00. Di wilayah mana pun, perempuan lebih cenderung (daripada laki-laki) setuju bahwa rasa takut menjadi korban kemungkinan menjadi penyebab terhambatnya mobilitas mereka.",
+      "bahas": "Saat menganalisis hambatan mobilitas perempuan, studi ini menemukan bahwa laki-laki tidak sebanyak perempuan yang setuju tentang tantangan yang dihadapi perempuan dalam transportasi (misalnya diskriminasi gender, status sosial yang tidak setara dalam penghasilan dan pekerjaan, serta rasa takut menjadi korban). Perempuan secara signifikan lebih cenderung menghindari perjalanan malam dan bepergian sendirian daripada laki-laki demi keselamatan. Hal ini dapat sangat membatasi mobilitas perempuan dan menghambat pemberdayaan mereka. Perencana kota dan transportasi sebaiknya mempertimbangkan layanan khusus perempuan agar perjalanan aman bagi perempuan yang harus bepergian sendirian. Pengamanan khusus juga dapat disediakan pada layanan tertentu di malam hari untuk melindungi perempuan yang bepergian sendiri. Karena itu, penegakan aturan yang memadai dan hukuman yang pantas bagi pelaku harus dipastikan. Karena situasi COVID-19, survei dilakukan secara daring, yang mungkin membatasi keikutsertaan warga miskin kota akibat kurangnya akses internet."
+    }
+  },
   {
     "id": "W3033940652",
     "title": "A Survey of Road Traffic Congestion Measures towards a Sustainable and Resilient Transportation System",

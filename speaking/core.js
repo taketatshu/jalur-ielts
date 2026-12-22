@@ -106,28 +106,27 @@
   /* ---- Task 3: kerangka, perintah penilaian, pembaca NILAI, statistik ---- */
   K.KRITERIA = ["isi", "urutan", "detail", "jelas"];
 
-  K.buatKerangka = function (f, menit) {
+  /* Situasi bicara. [kunci isian, label di kerangka, sebutan bila kosong]; "temuan" = tiga temuan beserta buktinya. */
+  K.SITUASI = ["umum", "rapat"];
+  var SUSUNAN = {
+    umum: [["pembuka", "Pembuka", "pembuka"], ["inti", "Inti (satu kalimat)", "inti"], ["masalah", "Masalah", "masalah"], ["tujuan", "Tujuan", "tujuan"], ["metode", "Metode singkat", "metode"],
+      ["temuan"], ["batas", "Keterbatasan", "keterbatasan"], ["dampak", "Dampak bagi pendengar", "dampak"], ["penutup", "Penutup", "penutup"]],
+    rapat: [["inti", "Kesimpulan (satu kalimat)", "kesimpulan"], ["latar", "Latar singkat", "latar"], ["temuan"], ["dampak", "Dampak bagi pekerjaan", "dampak"],
+      ["usul", "Usulan atau tindak lanjut", "usulan"], ["batas", "Risiko dan batas temuan", "risiko"]]
+  };
+  K.buatKerangka = function (f, menit, situasi) {
     f = f || {};
-    var kosong = [], b = function (s) { return String(s == null ? "" : s).trim(); };
-    [["inti", "inti"], ["masalah", "masalah"], ["tujuan", "tujuan"], ["metode", "metode"], ["batas", "keterbatasan"], ["dampak", "dampak"]].forEach(function (p) {
-      if (!b(f[p[0]])) kosong.push(p[1]);
+    var kosong = [], b = function (s) { return String(s == null ? "" : s).trim(); }, isi = function (s) { return b(s) || "(belum diisi)"; };
+    var baris = (SUSUNAN[situasi] || SUSUNAN.umum).map(function (p) {
+      if (p[0] !== "temuan") { if (!b(f[p[0]])) kosong.push(p[2]); return p[1] + ": " + isi(f[p[0]]); }
+      return "Temuan:\n" + [0, 1, 2].map(function (i) {
+        var x = (f.temuan || [])[i] || {};
+        if (!b(x.klaim)) kosong.push("temuan " + (i + 1));
+        if (!b(x.bukti)) kosong.push("bukti temuan " + (i + 1));
+        return (i + 1) + ". " + isi(x.klaim) + "\n   Bukti: " + isi(x.bukti);
+      }).join("\n");
     });
-    var tm = f.temuan || [], baris = [];
-    for (var i = 0; i < 3; i++) {
-      var x = tm[i] || {};
-      if (!b(x.klaim)) kosong.push("temuan " + (i + 1));
-      if (!b(x.bukti)) kosong.push("bukti temuan " + (i + 1));
-      baris.push((i + 1) + ". " + (b(x.klaim) || "(belum diisi)") + "\n   Bukti: " + (b(x.bukti) || "(belum diisi)"));
-    }
-    var teks = "KERANGKA BICARA (" + menit + " menit)\n" +
-      "Inti (satu kalimat): " + (b(f.inti) || "(belum diisi)") + "\n" +
-      "Masalah: " + (b(f.masalah) || "(belum diisi)") + "\n" +
-      "Tujuan: " + (b(f.tujuan) || "(belum diisi)") + "\n" +
-      "Metode singkat: " + (b(f.metode) || "(belum diisi)") + "\n" +
-      "Temuan:\n" + baris.join("\n") + "\n" +
-      "Keterbatasan: " + (b(f.batas) || "(belum diisi)") + "\n" +
-      "Dampak bagi pekerjaan: " + (b(f.dampak) || "(belum diisi)");
-    return { teks: teks, kosong: kosong };
+    return { teks: "KERANGKA BICARA (" + menit + " menit)\n" + baris.join("\n"), kosong: kosong };
   };
 
   K.hitungKata = function (s) { return String(s == null ? "" : s).trim().split(/\s+/).filter(Boolean).length; };
@@ -186,32 +185,71 @@
     return n < 60 ? ["Penjelasan baru " + n + " kata. Kurang dari 60 kata biasanya terlalu ringkas untuk dinilai kedalamannya."] : [];
   };
 
-  K.spkPrompt = function (paper, bagian, kerangka, penjelasan) {
-    var p = "Anda pelatih presentasi ilmiah. Saya melatih diri menjelaskan sebuah paper kepada atasan di rapat kantor (Kementerian Perhubungan). Nilai penjelasan saya terhadap isi paper di bawah, dalam bahasa Indonesia.\n\n" +
-      "PAPER: " + paper.title + "\nABSTRAK: " + paper.abstract + "\n";
-    if (bagian && String(bagian).trim()) p += "\nBAGIAN TAMBAHAN DARI PAPER:\n" + String(bagian).trim() + "\n";
-    p += "\nKERANGKA YANG SAYA SUSUN:\n" + kerangka + "\n\nPENJELASAN SAYA (apa yang saya katakan):\n" + penjelasan + "\n\n" +
+  function isiPaper(paper, bagian) {
+    return "PAPER: " + paper.title + "\nABSTRAK: " + paper.abstract + "\n" +
+      (bagian && String(bagian).trim() ? "\nBAGIAN TAMBAHAN DARI PAPER:\n" + String(bagian).trim() + "\n" : "");
+  }
+  K.spkPrompt = function (paper, bagian, kerangka, penjelasan, situasi) {
+    var rapat = situasi === "rapat";
+    return "Anda pelatih public speaking. Saya berlatih memaparkan isi sebuah paper " +
+      (rapat ? "sebagai laporan di rapat. Pendengarnya peserta rapat dari berbagai bagian, yang perlu tahu kesimpulan, dampak, dan tindak lanjutnya."
+        : "di depan umum. Pendengarnya hadirin umum yang bukan ahli di bidang ini.") +
+      " Nilai penjelasan saya terhadap isi paper di bawah, dalam bahasa Indonesia.\n\n" + isiPaper(paper, bagian) +
+      "\nKERANGKA YANG SAYA SUSUN:\n" + kerangka + "\n\nPENJELASAN SAYA (apa yang saya katakan):\n" + penjelasan + "\n\n" +
       "Kriteria, skala 1 sampai 5:\n" +
-      "- ISI: apakah inti dan poin penting paper tersampaikan dengan benar\n" +
-      "- URUTAN: apakah alurnya runtut dan mudah diikuti\n" +
+      "- ISI: apakah inti dan poin penting paper tersampaikan dengan benar" + (rapat ? ", serta apakah dampak dan usulannya didukung isi paper" : "") + "\n" +
+      "- URUTAN: " + (rapat ? "apakah kesimpulan disebut lebih dulu, lalu diikuti temuan, dampak, usulan, dan risiko secara runtut" : "apakah pembukanya menarik, alurnya runtut dan mudah diikuti, dan penutupnya kembali ke ide utama") + "\n" +
       "- DETAIL: apakah poin dikembangkan dengan bukti, angka, dan contoh, tidak hanya kesimpulan\n" +
       "- JELAS: apakah bahasanya lugas dan mudah dipahami pendengar non-ahli\n\n" +
       "Balas dengan format ini:\n" +
       "Baris pertama: NILAI: ISI x | URUTAN x | DETAIL x | JELAS x | OVERALL x   (kriteria bilangan bulat 1 sampai 5; OVERALL rata-rata keempatnya, dibulatkan ke 0.5 terdekat)\n" +
-      "Lalu: (1) bagian yang terlalu tipis, (2) detail penting dari paper yang terlewat, (3) dua pertanyaan yang mungkin diajukan atasan, (4) satu perbaikan paling berpengaruh untuk latihan berikutnya.";
-    return p;
+      "Lalu: (1) bagian yang terlalu tipis, (2) detail penting dari paper yang terlewat, (3) contoh satu poin saya yang ditulis ulang menjadi lebih detail dan menarik, (4) satu perbaikan paling berpengaruh untuk latihan berikutnya.";
   };
 
-  K.spkParse = function (teks) {
+  /* ---- Tempo bicara: patokan kasar 110 sampai 150 kata per menit ---- */
+  K.hitungTempo = function (teks, detik) {
+    var n = K.hitungKata(teks), d = Number(detik);
+    if (!isFinite(d) || d < 20 || n < 20) return null;
+    var kpm = Math.round(n / d * 60);
+    return { kpm: kpm, status: kpm < 110 ? "lambat" : kpm > 150 ? "cepat" : "wajar" };
+  };
+
+  /* ---- Tanya jawab ---- */
+  K.pilihTanya = function (bank, situasi, n, acak) {
+    var a = (bank || []).filter(function (q) { return q.situasi === situasi; }).map(function (q) { return q.id; }), out = [];
+    while (a.length && out.length < n) out.push(a.splice(Math.floor((acak || Math.random)() * a.length), 1)[0]);
+    return out;
+  };
+  K.tanyaPrompt = function (paper, bagian, situasi, items) {
+    var isi = (items || []).filter(function (x) { return String(x.j || "").trim(); });
+    if (!isi.length) return "";
+    return "Anda pelatih public speaking. Saya berlatih menjawab pertanyaan " + (situasi === "rapat" ? "peserta rapat setelah memberi laporan" : "hadirin setelah berbicara di depan umum") +
+      " tentang paper di bawah. Nilai jawaban saya dalam bahasa Indonesia.\n\n" + isiPaper(paper, bagian) + "\n" +
+      isi.map(function (x, i) { return "PERTANYAAN " + (i + 1) + ": " + x.t + "\nJAWABAN SAYA: " + String(x.j).trim(); }).join("\n\n") + "\n\n" +
+      "Kriteria, skala 1 sampai 5, untuk semua jawaban sekaligus:\n" +
+      "- LANGSUNG: apakah pertanyaan dijawab di kalimat pertama\n" +
+      "- BUKTI: apakah jawaban didukung isi paper, dan jujur bila datanya tidak ada\n" +
+      "- ARTI: apakah arti jawaban bagi pendengar disebutkan\n\n" +
+      "Balas dengan format ini:\n" +
+      "Baris pertama: TANYA: LANGSUNG x | BUKTI x | ARTI x | OVERALL x   (kriteria bilangan bulat 1 sampai 5; OVERALL rata-rata ketiganya, dibulatkan ke 0.5 terdekat)\n" +
+      "Lalu: komentar singkat untuk tiap jawaban, contoh perbaikan untuk jawaban yang paling lemah, dan satu pertanyaan lanjutan untuk saya jawab.";
+  };
+
+  /* Baca baris nilai seperti "NILAI: ISI 3 | URUTAN 4 | ... | OVERALL 3,5". Kriteria 1 sampai 5 bulat, OVERALL kelipatan 0.5. */
+  function bacaNilai(teks, awal, nama) {
     if (teks == null) return null;
-    var m = /NILAI\s*:\s*ISI\s*([\d.,]+)\s*\|\s*URUTAN\s*([\d.,]+)\s*\|\s*DETAIL\s*([\d.,]+)\s*\|\s*JELAS\s*([\d.,]+)\s*\|\s*OVERALL\s*([\d.,]+)/i.exec(String(teks));
+    var m = new RegExp(awal + "\\s*:\\s*" + nama.map(function (n) { return n + "\\s*([\\d.,]+)"; }).join("\\s*\\|\\s*"), "i").exec(String(teks));
     if (!m) return null;
-    var v = m.slice(1, 6).map(function (x) { return parseFloat(x.replace(",", ".")); });
-    for (var i = 0; i < 5; i++) {
-      if (!isFinite(v[i]) || v[i] < 1 || v[i] > 5) return null;
-      if (i < 4 ? v[i] !== Math.round(v[i]) : v[i] * 2 !== Math.round(v[i] * 2)) return null;
-    }
-    return { isi: v[0], urutan: v[1], detail: v[2], jelas: v[3], ov: v[4] };
+    var v = m.slice(1).map(function (x) { return parseFloat(x.replace(",", ".")); }), akhir = v.length - 1;
+    return v.every(function (x, i) { var y = i < akhir ? x : x * 2; return isFinite(x) && x >= 1 && x <= 5 && y === Math.round(y); }) ? v : null;
+  }
+  K.tanyaParse = function (teks) {
+    var v = bacaNilai(teks, "TANYA", ["LANGSUNG", "BUKTI", "ARTI", "OVERALL"]);
+    return v && { langsung: v[0], bukti: v[1], arti: v[2], ov: v[3] };
+  };
+  K.spkParse = function (teks) {
+    var v = bacaNilai(teks, "NILAI", ["ISI", "URUTAN", "DETAIL", "JELAS", "OVERALL"]);
+    return v && { isi: v[0], urutan: v[1], detail: v[2], jelas: v[3], ov: v[4] };
   };
 
   K.spkStat = function (riwayat) {
